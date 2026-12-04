@@ -49,3 +49,29 @@
   - `objdump -p` DLL imports: `kernel32.dll`, `bcryptprimitives.dll`, `advapi32.dll`, `api-ms-win-core-synch-l1-2-0.dll`, `ntdll.dll`, `ws2_32.dll`, `bcrypt.dll`, `msvcrt.dll`, `USERENV.dll` (**zero** `libgcc_s_seh-1.dll`, `libwinpthread-1.dll`, OpenSSL, or Python DLL dependencies).
 - **`rust-anything` Unit Gates**: **18/18 unit gates** maintained (`10,499/10,499` recorded cases per `rust/PORT_MAP.md`).
 - **Baseline HTTP Replay (`rust-anything app replay`)**: **76/76 cases passed** (`rust/app-cases/replay-report.md`).
+
+---
+
+## Phase A — `qwenpaw-agent` Core Runtime Crate (`15/17` Crates Complete)
+
+**Date**: 2026-12-04  
+**Branch**: `rust-rewrite`  
+**Crate**: `rust/crates/qwenpaw-agent/` (pure Rust, `edition = "2021"`, zero `[workspace]` inheritance, `#![forbid(unsafe_code)]` on all 14 `.rs` files).
+
+### Deliverables
+
+Implemented the complete agent orchestration, workspace runtime, context compaction, loop modes, portability, and ACP crate across 12 modules + embedded `src/md_files/{en,id,ru,zh}/*.md` templates + `tests/agent_suite.rs`:
+
+- **`types.rs` & `bridges.rs`**: HTTP DTOs (`AgentSummary`, `AgentListResponse`, `BackendCatalogEntry`, `AgentRuntimeStatus`, `ThinkingView`, `LoopModeInfo`, `LoopModeStatus`, `GateCatalogEntry`, `CodingModeState`, `AdvisorModeState`, `AvailableCommandInfo`), `AgentEvent`, and 6 cross-crate trait bridges (`SecurityValueCipher`, `SecuritySecretResolver`, `GuardCommandPolicyHook`, `ScannerSkillHook`, `ProviderMemoryEmbedder`/`ProviderMemoryReranker`, `AgentMemoryBackendCatalog`, `McpToolAdapter`).
+- **`prompt.rs` & `commands.rs`**: `PromptManager` + built-in prompt contributors, workspace `.md` bootstrap (`ensure_workspace_md_file`, `copy_workspace_md_files`, `default_heartbeat_md`), and `SlashCommandRegistry` registering all 37 default commands + `/plan` pass-through + `/<skill>` fallback injection.
+- **`context.rs` & `loops.rs`**: `ScrollHistoryStore` (SQLite + FTS5 external-content table), `EvictionIndex`, `ContinuationSummary`, `ToolResultPruner`, `ToolOutputOffloader`, `DecisionCompactor`, 3-stage overflow recovery, `NativeContextManager`, `ScrollContextManager`; all 7 `StopGate`s (`IterationGate`, `DoomLoopGate`, `TokenBudgetGate`, `TimeoutGate`, `ToolCallBudgetGate`, `QualitativeRubricGate`, `CompletionRubricGate`), `GateCatalog`, and all loop modes (`DefaultMode`, `CodingMode`, `GoalMode`, `MissionMode`, `AdvisorMode`, `CustomLoopMode`).
+- **`chat_service.rs` & `react.rs`**: `ChatService` (UUIDv4 `create_chat`, groups CRUD, CAS title patching, `fork_chat`, `resolve_chat`, `thinking_view`, steer queue, `AutoTitleGenerator`), `ModelFactory` (RateLimit/Retry/Fallback + `LlmRoutingConfig`), and streaming `AgentRuntime` / `ReActLoop` with native + tag-based tool calling, `ToolGuardEngine`, `StopHandler`, cancellation, and transcript/usage/stats persistence.
+- **`portability.rs` & `acp.rs`**: `CodexProvider` & `QoderProvider` inventory scanners, `TransactionJournal`, selective additive `ProviderImportService`, `ImportJobManager`, `AcpServer` JSON-RPC 2.0 stdio server, and `AcpService` spawning ACP children strictly via `qwenpaw_sandbox::ProcessSpawner`.
+- **`workspace.rs` & `multi_agent.rs`**: `TaskTracker` (SSE broadcast/replay + background tasks), `Workspace` (implementing `qwenpaw_channels::ProcessHandler`, `qwenpaw_scheduler::JobDispatcher`, and `AcpTurnExecutor`), and `MultiAgentManager` (implementing `qwenpaw_tools::AgentToolBridge`).
+
+### Verification Gate Summary (`@verifier` Gate `#37`)
+
+- **Progress**: **15/17 crates complete** (`14` foundation/engine/services + `qwenpaw-agent`; remaining: `qwenpaw-http`, `qwenpaw-cli`).
+- **`qwenpaw-agent` Tests**: **68/68 passed** (**62** unit tests + **6** integration tests in `tests/agent_suite.rs`; cumulative workspace total **227/227** tests passing).
+- **Formatting, Lints & Cross-Compile**: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo check --all-targets --target x86_64-pc-windows-gnu` **0 errors, 0 warnings**.
+- **Security**: 0 EscapeScan violations, 0 `todo!()`/`unimplemented!()`, `#![forbid(unsafe_code)]` across all 14 `.rs` files.

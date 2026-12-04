@@ -1,0 +1,49 @@
+[package]
+name = "qwenpaw-agent"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Core agent runtime, prompt builder, slash commands, context managers, loop modes, workspace orchestration, multi-agent manager, portability, and ACP transport for QwenPaw"
+
+[dependencies]
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+futures-core = "0.3"
+futures-util = "0.3"
+hex = "0.4"
+indexmap = { version = "2", features = ["serde"] }
+qwenpaw-browser = { path = "../qwenpaw-browser" }
+qwenpaw-channels = { path = "../qwenpaw-channels" }
+qwenpaw-config = { path = "../qwenpaw-config" }
+qwenpaw-hub = { path = "../qwenpaw-hub" }
+qwenpaw-memory = { path = "../qwenpaw-memory" }
+qwenpaw-providers = { path = "../qwenpaw-providers" }
+qwenpaw-sandbox = { path = "../qwenpaw-sandbox" }
+qwenpaw-scheduler = { path = "../qwenpaw-scheduler" }
+qwenpaw-security = { path = "../qwenpaw-security" }
+qwenpaw-skills-mcp = { path = "../qwenpaw-skills-mcp" }
+qwenpaw-storage = { path = "../qwenpaw-storage" }
+qwenpaw-tools = { path = "../qwenpaw-tools" }
+qwenpaw-types = { path = "../qwenpaw-types" }
+qwenpaw-utils = { path = "../qwenpaw-utils" }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+sha2 = "0.10"
+tokio = { version = "1", features = ["fs", "io-std", "io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-util = "0.7"
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"
