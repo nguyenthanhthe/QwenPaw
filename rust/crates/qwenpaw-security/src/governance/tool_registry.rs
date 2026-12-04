@@ -10,7 +10,10 @@ use std::path::Path;
 use serde_json::Value;
 use thiserror::Error;
 
-use crate::shell_norm::{expand_user, posix_normpath};
+use crate::shell_norm::{
+    expand_user, is_anchored_path, is_windows_style_path, join_with_base, posix_normpath,
+    windows_normpath_native,
+};
 
 /// Allowed governance tool types.
 pub const ALLOWED_TOOL_TYPES: &[&str] = &["file", "network", "shell", "internal"];
@@ -390,10 +393,16 @@ impl ToolRegistry {
         if self.get_type(tool_name) == "file" && !workspace_dir.is_empty() {
             if path.is_empty() {
                 path = workspace_dir.to_string();
-            } else if !Path::new(&path).is_absolute() {
-                path = format!("{}/{}", workspace_dir.trim_end_matches('/'), path);
+            } else if !is_anchored_path(&path) {
+                path = join_with_base(Path::new(workspace_dir), &path)
+                    .to_string_lossy()
+                    .into_owned();
             }
-            path = posix_normpath(&path);
+            path = if is_windows_style_path(&path) {
+                windows_normpath_native(&path)
+            } else {
+                posix_normpath(&path)
+            };
         }
 
         let pattern_param = self.get_pattern_param(tool_name);
@@ -407,8 +416,10 @@ impl ToolRegistry {
                 if !pat.is_empty() {
                     if path.is_empty() {
                         path = pat;
+                    } else if is_windows_style_path(&path) && !path.contains('/') {
+                        path = format!("{}\\{}", path.trim_end_matches(['/', '\\']), pat);
                     } else {
-                        path = format!("{}/{}", path.trim_end_matches('/'), pat);
+                        path = format!("{}/{}", path.trim_end_matches(['/', '\\']), pat);
                     }
                 }
             }

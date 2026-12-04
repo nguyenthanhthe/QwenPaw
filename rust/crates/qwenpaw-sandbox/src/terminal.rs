@@ -705,6 +705,21 @@ mod tests {
     use super::*;
 
     #[tokio::test]
+    async fn terminal_status_and_shutdown_rejects_create() {
+        let manager = TerminalManager::new();
+        assert!(!manager.status(false).enabled);
+        assert!(manager.status(true).enabled);
+        assert!(manager.list("owner1").is_empty());
+
+        manager.shutdown();
+        let err = manager
+            .create("owner1", &std::env::temp_dir(), 80, 24)
+            .await;
+        assert!(err.is_err());
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
     async fn terminal_lifecycle_create_write_output_resize_rename_close() {
         let manager = TerminalManager::new();
         assert!(!manager.status(false).enabled);
@@ -758,6 +773,7 @@ mod tests {
         assert!(manager.list("alice:default:g1").is_empty());
     }
 
+    #[cfg(unix)]
     #[tokio::test]
     async fn terminal_reap_and_shutdown() {
         let manager = TerminalManager::new().with_detached_ttl(Duration::from_millis(20));

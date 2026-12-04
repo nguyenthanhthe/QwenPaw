@@ -317,6 +317,14 @@ pub fn volume_root_paths(policy: &SandboxPolicy) -> Vec<PathBuf> {
     found
 }
 
+#[cfg(any(windows, test))]
+fn append_windows_ext(path: &Path, ext: &str) -> PathBuf {
+    let mut os = path.as_os_str().to_os_string();
+    os.push(".");
+    os.push(ext);
+    PathBuf::from(os)
+}
+
 /// Locate an executable file on `PATH` using pure filesystem inspection.
 pub fn find_on_path(binary: &str) -> Option<PathBuf> {
     let candidate = Path::new(binary);
@@ -332,7 +340,7 @@ pub fn find_on_path(binary: &str) -> Option<PathBuf> {
         #[cfg(windows)]
         {
             for ext in ["exe", "cmd", "bat"] {
-                let with_ext = full.with_extension(ext);
+                let with_ext = append_windows_ext(&full, ext);
                 if with_ext.is_file() {
                     return Some(with_ext);
                 }
@@ -849,8 +857,7 @@ impl SandboxChecker {
         overrides: &BTreeMap<String, String>,
     ) -> BTreeMap<String, String> {
         let mut env = if self.policy.env_mode == "allowlist" {
-            let mut filtered = BTreeMap::new();
-            for safe_key in [
+            const SAFE_KEYS: &[&str] = &[
                 "PATH",
                 "HOME",
                 "LANG",
@@ -858,9 +865,37 @@ impl SandboxChecker {
                 "TERM",
                 "COLORTERM",
                 "TMPDIR",
-            ] {
-                if let Some(val) = host_env.get(safe_key) {
-                    filtered.insert(safe_key.to_string(), val.clone());
+            ];
+            #[cfg(windows)]
+            const WINDOWS_SAFE_KEYS: &[&str] = &[
+                "SYSTEMROOT",
+                "COMSPEC",
+                "USERPROFILE",
+                "TEMP",
+                "TMP",
+                "PATHEXT",
+                "WINDIR",
+                "APPDATA",
+                "LOCALAPPDATA",
+                "HOMEDRIVE",
+                "HOMEPATH",
+            ];
+
+            let mut filtered = BTreeMap::new();
+            #[cfg(not(windows))]
+            for safe_key in SAFE_KEYS {
+                if let Some(val) = host_env.get(*safe_key) {
+                    filtered.insert((*safe_key).to_string(), val.clone());
+                }
+            }
+            #[cfg(windows)]
+            for (key, val) in host_env {
+                if SAFE_KEYS
+                    .iter()
+                    .chain(WINDOWS_SAFE_KEYS.iter())
+                    .any(|safe_key| key.eq_ignore_ascii_case(safe_key))
+                {
+                    filtered.insert(key.clone(), val.clone());
                 }
             }
             filtered
@@ -976,5 +1011,66 @@ mod tests {
                 .is_some()
         );
         assert!(detect_sandbox_violation(1, "cat: /root/x: Permission denied").is_some());
+    }
+
+    #[test]
+    fn append_windows_ext_preserves_existing_stem_dots() {
+        assert_eq!(
+            append_windows_ext(Path::new("python3.12"), "exe"),
+            PathBuf::from("python3.12.exe")
+        );
+        assert_eq!(
+            append_windows_ext(&PathBuf::from("tools").join("my.tool.v2"), "cmd"),
+            PathBuf::from("tools").join("my.tool.v2.cmd")
+        );
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_allowlist_preserves_essential_system_vars() {
+        assert!(is_volume_root(Path::new("C:\\")));
+        assert!(!is_volume_root(Path::new("C:\\Windows")));
+
+        let mut policy = SandboxPolicy::new("C:\\ws");
+        policy.env_mode = "allowlist".into();
+        let checker = SandboxChecker::new(policy);
+
+        let mut host = BTreeMap::new();
+        for (k, v) in [
+            ("Path", "C:\\Windows\\System32"),
+            ("SystemRoot", "C:\\Windows"),
+            ("COMSPEC", "C:\\Windows\\System32\\cmd.exe"),
+            ("USERPROFILE", "C:\\Users\\alice"),
+            ("TEMP", "C:\\Users\\alice\\AppData\\Local\\Temp"),
+            ("TMP", "C:\\Users\\alice\\AppData\\Local\\Temp"),
+            ("PATHEXT", ".COM;.EXE;.BAT;.CMD"),
+            ("WINDIR", "C:\\Windows"),
+            ("APPDATA", "C:\\Users\\alice\\AppData\\Roaming"),
+            ("LOCALAPPDATA", "C:\\Users\\alice\\AppData\\Local"),
+            ("HOMEDRIVE", "C:"),
+            ("HOMEPATH", "\\Users\\alice"),
+            ("SECRET_TOKEN", "strip-me"),
+        ] {
+            host.insert(k.to_string(), v.to_string());
+        }
+
+        let out = checker.build_environment(&host, &BTreeMap::new());
+        for expected in [
+            "Path",
+            "SystemRoot",
+            "COMSPEC",
+            "USERPROFILE",
+            "TEMP",
+            "TMP",
+            "PATHEXT",
+            "WINDIR",
+            "APPDATA",
+            "LOCALAPPDATA",
+            "HOMEDRIVE",
+            "HOMEPATH",
+        ] {
+            assert!(out.contains_key(expected), "missing {expected}");
+        }
+        assert!(!out.contains_key("SECRET_TOKEN"));
     }
 }

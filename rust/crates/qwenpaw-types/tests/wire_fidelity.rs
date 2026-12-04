@@ -1,5 +1,7 @@
 //! Comprehensive unit and wire-format parity tests for `qwenpaw-types`.
 
+#![forbid(unsafe_code)]
+
 use chrono::{TimeZone, Utc};
 use qwenpaw_types::channel::{
     ChannelAddress, ControlRequestBinding, ConversationRef, EventBatchAck, IdentityParams,
@@ -768,66 +770,140 @@ fn env_var_loader_and_working_dir_resolution() {
     assert_eq!(upload_max_size_mb_with(|_| Some("".into())), None);
 
     // Working / Secret / Backup dir priority
-    let home = Path::new("/tmp/qwenpaw_test_home_nonexistent");
-    let cwd = Path::new("/tmp");
+    #[cfg(unix)]
+    {
+        let home = Path::new("/tmp/qwenpaw_test_home_nonexistent");
+        let cwd = Path::new("/tmp");
 
-    // 1. Explicit QWENPAW_WORKING_DIR wins over legacy ~/.copaw
-    let wd_explicit = resolve_working_dir_with(
-        |k| {
-            if k == WORKING_DIR_ENV {
-                Some("~/custom_paw".into())
-            } else {
-                None
-            }
-        },
-        Some(home),
-        true,
-        Some(cwd),
-    );
-    assert_eq!(wd_explicit, home.join("custom_paw"));
-
-    // 2. Legacy ~/.copaw when exists and QWENPAW_WORKING_DIR unset
-    let wd_legacy = resolve_working_dir_with(|_| None, Some(home), true, Some(cwd));
-    assert_eq!(wd_legacy, home.join(".copaw"));
-
-    // 3. Default ~/.qwenpaw when neither set nor legacy exists
-    let wd_default = resolve_working_dir_with(|_| None, Some(home), false, Some(cwd));
-    assert_eq!(wd_default, home.join(".qwenpaw"));
-
-    // Secret & backup dirs default to <working_dir>.secret / <working_dir>.backups
-    assert_eq!(
-        resolve_secret_dir_with(&wd_default, |_| None, Some(home), Some(cwd)),
-        PathBuf::from(format!("{}.secret", wd_default.display()))
-    );
-    assert_eq!(
-        resolve_backup_dir_with(&wd_default, |_| None, Some(home), Some(cwd)),
-        PathBuf::from(format!("{}.backups", wd_default.display()))
-    );
-    assert_eq!(
-        resolve_secret_dir_with(
-            &wd_default,
-            |k| (k == SECRET_DIR_ENV).then(|| "~/my_sec".into()),
+        // 1. Explicit QWENPAW_WORKING_DIR wins over legacy ~/.copaw
+        let wd_explicit = resolve_working_dir_with(
+            |k| {
+                if k == WORKING_DIR_ENV {
+                    Some("~/custom_paw".into())
+                } else {
+                    None
+                }
+            },
             Some(home),
-            Some(cwd)
-        ),
-        home.join("my_sec")
-    );
-    assert_eq!(
-        resolve_backup_dir_with(
-            &wd_default,
-            |k| (k == BACKUP_DIR_ENV).then(|| "~/my_bak".into()),
-            Some(home),
-            Some(cwd)
-        ),
-        home.join("my_bak")
-    );
+            true,
+            Some(cwd),
+        );
+        assert_eq!(wd_explicit, home.join("custom_paw"));
 
-    let paths = RuntimePaths::resolve_with(|_| None, Some(home), false, Some(cwd));
-    assert_eq!(paths.config_file, wd_default.join("config.json"));
-    assert_eq!(paths.jobs_file, wd_default.join("jobs.json"));
-    assert_eq!(paths.chats_file, wd_default.join("chats.json"));
-    assert_eq!(paths.token_usage_file, wd_default.join("token_usage.json"));
-    assert_eq!(paths.memory_dir, wd_default.join("memory"));
+        // 2. Legacy ~/.copaw when exists and QWENPAW_WORKING_DIR unset
+        let wd_legacy = resolve_working_dir_with(|_| None, Some(home), true, Some(cwd));
+        assert_eq!(wd_legacy, home.join(".copaw"));
+
+        // 3. Default ~/.qwenpaw when neither set nor legacy exists
+        let wd_default = resolve_working_dir_with(|_| None, Some(home), false, Some(cwd));
+        assert_eq!(wd_default, home.join(".qwenpaw"));
+
+        // Secret & backup dirs default to <working_dir>.secret / <working_dir>.backups
+        assert_eq!(
+            resolve_secret_dir_with(&wd_default, |_| None, Some(home), Some(cwd)),
+            PathBuf::from(format!("{}.secret", wd_default.display()))
+        );
+        assert_eq!(
+            resolve_backup_dir_with(&wd_default, |_| None, Some(home), Some(cwd)),
+            PathBuf::from(format!("{}.backups", wd_default.display()))
+        );
+        assert_eq!(
+            resolve_secret_dir_with(
+                &wd_default,
+                |k| (k == SECRET_DIR_ENV).then(|| "~/my_sec".into()),
+                Some(home),
+                Some(cwd)
+            ),
+            home.join("my_sec")
+        );
+        assert_eq!(
+            resolve_backup_dir_with(
+                &wd_default,
+                |k| (k == BACKUP_DIR_ENV).then(|| "~/my_bak".into()),
+                Some(home),
+                Some(cwd)
+            ),
+            home.join("my_bak")
+        );
+
+        let paths = RuntimePaths::resolve_with(|_| None, Some(home), false, Some(cwd));
+        assert_eq!(paths.config_file, wd_default.join("config.json"));
+        assert_eq!(paths.jobs_file, wd_default.join("jobs.json"));
+        assert_eq!(paths.chats_file, wd_default.join("chats.json"));
+        assert_eq!(paths.token_usage_file, wd_default.join("token_usage.json"));
+        assert_eq!(paths.memory_dir, wd_default.join("memory"));
+    }
+
+    #[cfg(windows)]
+    {
+        let home = Path::new(r"C:\qwenpaw_test_home_nonexistent");
+        let cwd = Path::new(r"C:\");
+
+        // 1. Explicit QWENPAW_WORKING_DIR (tilde + backslash and explicit drive path)
+        let wd_explicit = resolve_working_dir_with(
+            |k| {
+                if k == WORKING_DIR_ENV {
+                    Some(r"~\custom_paw".into())
+                } else {
+                    None
+                }
+            },
+            Some(home),
+            true,
+            Some(cwd),
+        );
+        assert_eq!(wd_explicit, home.join("custom_paw"));
+
+        let wd_drive = resolve_working_dir_with(
+            |k| (k == WORKING_DIR_ENV).then(|| r"D:\qwenpaw_data\ws".into()),
+            Some(home),
+            true,
+            Some(cwd),
+        );
+        assert_eq!(wd_drive, PathBuf::from(r"D:\qwenpaw_data\ws"));
+
+        // 2. Legacy ~/.copaw when exists and QWENPAW_WORKING_DIR unset
+        let wd_legacy = resolve_working_dir_with(|_| None, Some(home), true, Some(cwd));
+        assert_eq!(wd_legacy, home.join(".copaw"));
+
+        // 3. Default ~/.qwenpaw when neither set nor legacy exists
+        let wd_default = resolve_working_dir_with(|_| None, Some(home), false, Some(cwd));
+        assert_eq!(wd_default, home.join(".qwenpaw"));
+
+        assert_eq!(
+            resolve_secret_dir_with(&wd_default, |_| None, Some(home), Some(cwd)),
+            PathBuf::from(format!("{}.secret", wd_default.display()))
+        );
+        assert_eq!(
+            resolve_backup_dir_with(&wd_default, |_| None, Some(home), Some(cwd)),
+            PathBuf::from(format!("{}.backups", wd_default.display()))
+        );
+        assert_eq!(
+            resolve_secret_dir_with(
+                &wd_default,
+                |k| (k == SECRET_DIR_ENV).then(|| "~/my_sec".into()),
+                Some(home),
+                Some(cwd)
+            ),
+            home.join("my_sec")
+        );
+        assert_eq!(
+            resolve_backup_dir_with(
+                &wd_default,
+                |k| (k == BACKUP_DIR_ENV).then(|| r"~\my_bak".into()),
+                Some(home),
+                Some(cwd)
+            ),
+            home.join("my_bak")
+        );
+
+        let paths = RuntimePaths::resolve_with(|_| None, Some(home), false, Some(cwd));
+        assert_eq!(paths.config_file, wd_default.join("config.json"));
+        assert_eq!(paths.jobs_file, wd_default.join("jobs.json"));
+        assert_eq!(paths.chats_file, wd_default.join("chats.json"));
+        assert_eq!(paths.token_usage_file, wd_default.join("token_usage.json"));
+        assert_eq!(paths.memory_dir, wd_default.join("memory"));
+    }
 }
 
 // ---------------------------------------------------------------------------

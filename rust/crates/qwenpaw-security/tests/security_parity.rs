@@ -309,12 +309,37 @@ fn safety_checks_cross_platform_edge_cases() {
     assert!(is_command_destructive("halt", Some(ws)));
     assert!(!is_command_destructive("echo halt", Some(ws)));
 
-    // Symlink escaping boundary
+    // Boundary traversal checks (cross-platform + Unix symlink escape)
     let tmp = tempfile::tempdir().unwrap();
     let inside = tmp.path().join("workspace");
     let outside = tmp.path().join("outside");
     fs::create_dir_all(&inside).unwrap();
     fs::create_dir_all(&outside).unwrap();
+    assert!(!is_path_outside_boundary(
+        inside.join("sub/../nested.txt"),
+        &inside,
+        false,
+        false
+    ));
+    assert!(is_path_outside_boundary(&outside, &inside, false, false));
+    assert!(!is_path_outside_boundary(
+        "sub/../inner/file.txt",
+        "/tmp/ws",
+        false,
+        false
+    ));
+    assert!(is_path_outside_boundary(
+        r"D:\evil\file.txt",
+        r"C:\workspace",
+        true,
+        true
+    ));
+    assert!(!is_path_outside_boundary(
+        r"\\?\C:\workspace\sub\file.txt",
+        r"C:\workspace",
+        true,
+        true
+    ));
     #[cfg(unix)]
     {
         std::os::unix::fs::symlink(&outside, inside.join("escape")).unwrap();
@@ -420,7 +445,7 @@ fn tool_guard_rules_evasion_file_guardian_and_formatters() {
         .iter()
         .any(|f| f.rule_id == "TOOL_CMD_OUTBOUND_HTTP"));
 
-    // Windows sensitive path detection via FileGuardian
+    // Windows & POSIX sensitive path detection via FileGuardian (without workspace-root mangling)
     let mut fp = BTreeMap::new();
     fp.insert("file_path".to_string(), json!(r"c:\secrets\token.txt"));
     let f_res = engine.guard("read_file", &fp, false).unwrap();
@@ -430,6 +455,26 @@ fn tool_guard_rules_evasion_file_guardian_and_formatters() {
     assert!(body.contains("Approval Required"));
     assert!(body.contains("/approval approve"));
     assert_eq!(f_res.to_dict()["is_safe"], json!(false));
+
+    let mut fp_verbatim = BTreeMap::new();
+    fp_verbatim.insert("file_path".to_string(), json!(r"\\?\C:\Secrets\token.txt"));
+    assert_eq!(
+        engine
+            .guard("read_file", &fp_verbatim, false)
+            .unwrap()
+            .max_severity(),
+        GuardSeverity::High
+    );
+
+    let mut fp_posix = BTreeMap::new();
+    fp_posix.insert("file_path".to_string(), json!("/etc/shadow"));
+    assert_eq!(
+        engine
+            .guard("read_file", &fp_posix, false)
+            .unwrap()
+            .max_severity(),
+        GuardSeverity::High
+    );
 
     // Execution level parsing
     assert_eq!(
@@ -624,7 +669,31 @@ fn governance_strict_mode_critical_override_extra_project_dirs_and_registry() {
         "s1",
     ));
     assert_eq!(extra_ok.action, GovernanceAction::Allow);
+    assert_eq!(extra_ok.source, "user_rules");
     assert_eq!(glob_escape("/tmp/project[1]"), r"/tmp/project\[1\]");
+
+    // Windows drive / verbatim extra project dirs deduplicate and match without mangling
+    let win_policy = GovernancePolicy::create_default(
+        r"C:\ws",
+        "",
+        &[r"\\?\C:\ws".to_string(), r"D:\repo\project[1]".to_string()],
+    );
+    assert_eq!(
+        win_policy
+            .user_rules
+            .iter()
+            .filter(|r| r.reason == EXTRA_PROJECT_DIR_RULE_REASON)
+            .count(),
+        1
+    );
+    let win_extra = win_policy.evaluate(&ToolCallSpec::new(
+        "Read",
+        r"D:\repo\project[1]\main.rs",
+        "a1",
+        "s1",
+    ));
+    assert_eq!(win_extra.action, GovernanceAction::Allow);
+    assert_eq!(win_extra.source, "user_rules");
 
     // Extra project dir rule is stripped when persisting policy.yaml
     save_governance_policy(&policy, &pol_dir, &ws_str, "").unwrap();

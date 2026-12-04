@@ -12,9 +12,12 @@ use qwenpaw_sandbox::SpawnSpec;
 use qwenpaw_types::{
     AudioContent, ContentBlock, ImageContent, QwenPawError, Result, TextContent, VideoContent,
 };
-use qwenpaw_utils::{html_to_markdown, normalize_posix_line_continuations};
+use qwenpaw_utils::html_to_markdown;
+#[cfg(not(windows))]
+use qwenpaw_utils::normalize_posix_line_continuations;
 use serde_json::{json, Value};
 
+use super::path_to_file_url;
 use crate::registry::{Tool, ToolContext, ToolDefinition, ToolOutput};
 
 fn req_str<'a>(args: &'a Value, key: &str) -> Result<&'a str> {
@@ -59,7 +62,10 @@ impl Tool for ExecuteShellCommandTool {
 
     async fn call(&self, ctx: &ToolContext, args: Value) -> Result<ToolOutput> {
         let raw_command = req_str(&args, "command")?;
+        #[cfg(not(windows))]
         let command = normalize_posix_line_continuations(raw_command);
+        #[cfg(windows)]
+        let command = raw_command.to_string();
         let timeout_secs = args
             .get("timeout")
             .and_then(Value::as_f64)
@@ -76,9 +82,17 @@ impl Tool for ExecuteShellCommandTool {
                     .unwrap_or_else(|| ctx.workspace_dir.clone())
             });
 
+        #[cfg(not(windows))]
         let spec = SpawnSpec::new("/bin/sh", vec!["-c".to_string(), command])
             .with_cwd(cwd)
             .with_timeout_ms((timeout_secs * 1000.0) as u64);
+        #[cfg(windows)]
+        let spec = {
+            let comspec = std::env::var("COMSPEC").unwrap_or_else(|_| "cmd.exe".to_string());
+            SpawnSpec::new(comspec, vec!["/C".to_string(), command])
+                .with_cwd(cwd)
+                .with_timeout_ms((timeout_secs * 1000.0) as u64)
+        };
 
         let res = ctx.spawner.execute(spec).await?;
         let mut combined = String::new();
@@ -502,7 +516,7 @@ impl Tool for ViewVideoTool {
         }
         let meta = fs::metadata(&path)?;
         let vid = VideoContent {
-            video_url: Some(format!("file://{}", path.display())),
+            video_url: Some(path_to_file_url(&path)),
             ..Default::default()
         };
         Ok(ToolOutput {

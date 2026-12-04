@@ -404,8 +404,12 @@ fn is_valid_plugin_id(id: &str) -> bool {
 fn check_entry_path(root: &Path, rel: &str, field: &str, errors: &mut Vec<String>) {
     let p = Path::new(rel);
     if p.is_absolute()
-        || p.components()
-            .any(|c| matches!(c, Component::ParentDir | Component::RootDir))
+        || p.components().any(|c| {
+            matches!(
+                c,
+                Component::ParentDir | Component::RootDir | Component::Prefix(_)
+            )
+        })
     {
         errors.push(format!("{field} contains unsafe path: {rel:?}"));
         return;

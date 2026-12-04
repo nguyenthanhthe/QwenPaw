@@ -151,17 +151,35 @@ pub fn normalize_screenshot_path(path: Option<&str>, base_dir: &Path) -> PathBuf
     }
 }
 
-fn expand_tilde(path: &str) -> PathBuf {
-    if let Some(rest) = path.strip_prefix("~/") {
-        if let Ok(home) = env::var("HOME") {
-            return PathBuf::from(home).join(rest);
+fn resolve_home_from(
+    home: Option<std::ffi::OsString>,
+    userprofile: Option<std::ffi::OsString>,
+) -> Option<PathBuf> {
+    home.filter(|v| !v.is_empty())
+        .or_else(|| userprofile.filter(|v| !v.is_empty()))
+        .map(PathBuf::from)
+}
+
+fn expand_tilde_with(path: &str, home: Option<&Path>) -> PathBuf {
+    if path == "~" {
+        if let Some(dir) = home {
+            return dir.to_path_buf();
         }
-    } else if path == "~" {
-        if let Ok(home) = env::var("HOME") {
-            return PathBuf::from(home);
+    } else if let Some(rest) = path.strip_prefix("~/").or_else(|| path.strip_prefix("~\\")) {
+        if let Some(dir) = home {
+            return if rest.is_empty() {
+                dir.to_path_buf()
+            } else {
+                dir.join(rest)
+            };
         }
     }
     PathBuf::from(path)
+}
+
+fn expand_tilde(path: &str) -> PathBuf {
+    let home = resolve_home_from(env::var_os("HOME"), env::var_os("USERPROFILE"));
+    expand_tilde_with(path, home.as_deref())
 }
 
 /// Persist encoded screenshot bytes to `path` (creating parent directories if needed).
@@ -279,5 +297,58 @@ impl DesktopScreenshotter {
             bytes,
             mime_type: format.mime_type().to_string(),
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::ffi::OsString;
+
+    #[test]
+    fn resolve_home_falls_back_from_home_to_userprofile() {
+        assert_eq!(
+            resolve_home_from(
+                Some(OsString::from("/home/u")),
+                Some(OsString::from("C:\\Users\\u"))
+            ),
+            Some(PathBuf::from("/home/u"))
+        );
+        assert_eq!(
+            resolve_home_from(None, Some(OsString::from("C:\\Users\\u"))),
+            Some(PathBuf::from("C:\\Users\\u"))
+        );
+        assert_eq!(
+            resolve_home_from(
+                Some(OsString::from("")),
+                Some(OsString::from("C:\\Users\\u"))
+            ),
+            Some(PathBuf::from("C:\\Users\\u"))
+        );
+        assert_eq!(resolve_home_from(None, Some(OsString::from(""))), None);
+    }
+
+    #[test]
+    fn expand_tilde_handles_slash_and_backslash() {
+        let home = Path::new("/tmp/testhome");
+        assert_eq!(expand_tilde_with("~", Some(home)), home);
+        assert_eq!(expand_tilde_with("~/", Some(home)), home);
+        assert_eq!(expand_tilde_with("~\\", Some(home)), home);
+        assert_eq!(
+            expand_tilde_with("~/shots/pic.png", Some(home)),
+            home.join("shots/pic.png")
+        );
+        assert_eq!(
+            expand_tilde_with("~\\shots\\pic.png", Some(home)),
+            home.join("shots\\pic.png")
+        );
+        assert_eq!(
+            expand_tilde_with("~/shots/pic.png", None),
+            PathBuf::from("~/shots/pic.png")
+        );
+        assert_eq!(
+            expand_tilde_with("relative/pic.png", Some(home)),
+            PathBuf::from("relative/pic.png")
+        );
     }
 }

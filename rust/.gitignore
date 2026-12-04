@@ -4,13 +4,16 @@ target/
 crates/*/target/
 app/target/
 
-# Compiled PyO3 native extensions
+# Compiled PyO3 native extensions & Windows build outputs
 **/_native*.so
 **/_native*.pyd
 **/_native*.dylib
 **/*.so
 **/*.pyd
 **/*.dylib
+**/*.exe
+**/*.dll
+**/*.pdb
 
 # Transient rust-anything locks & scratch dirs
 .app-record/

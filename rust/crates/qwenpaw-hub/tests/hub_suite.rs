@@ -1,5 +1,7 @@
 //! Comprehensive unit & live mock HTTP/WS integration tests for `qwenpaw-hub`.
 
+#![forbid(unsafe_code)]
+
 use async_trait::async_trait;
 use chrono::Utc;
 use futures_util::{SinkExt, StreamExt};

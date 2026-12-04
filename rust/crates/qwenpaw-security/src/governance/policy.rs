@@ -21,8 +21,8 @@ use uuid::Uuid;
 
 use crate::governance::tool_registry::ToolRegistry;
 use crate::shell_norm::{
-    expand_user, expand_vars, normalize_posix_line_continuations, resolve_posix_realpath,
-    shlex_split_posix,
+    dir_dedupe_key_str, expand_user, normalize_guard_like_path, normalize_posix_line_continuations,
+    shlex_split_platform,
 };
 use crate::tool_guard::guardians::{
     compile_python_regex, detect_shell_evasion, ensure_file_guard_paths, load_default_rules,
@@ -476,11 +476,51 @@ pub fn fnmatch(text: &str, pattern: &str) -> bool {
     Regex::new(&regex_str).is_ok_and(|re| re.is_match(text))
 }
 
+fn normalize_glob_pattern_separators(pattern: &str) -> String {
+    if !pattern.contains('\\') {
+        return pattern.to_string();
+    }
+    let chars: Vec<char> = pattern.chars().collect();
+    let len = chars.len();
+    let mut out = String::with_capacity(pattern.len());
+    let mut i = 0;
+    while i < len {
+        if chars[i] == '\\' {
+            if i + 1 < len {
+                let next = chars[i + 1];
+                if next == '\\' {
+                    // `glob_escape` doubles path backslashes (`C:\\Users` -> `C:/Users`).
+                    out.push('/');
+                    i += 2;
+                    continue;
+                }
+                if matches!(next, '*' | '?' | '[' | ']' | '{' | '}' | '!') {
+                    // Keep glob metacharacter escapes intact (`\[`, `\]`, etc.).
+                    out.push('\\');
+                    out.push(next);
+                    i += 2;
+                    continue;
+                }
+                // Unescaped Windows path separator (e.g. `C:\Users` -> `C:/Users`).
+                out.push('/');
+                i += 1;
+                continue;
+            }
+            out.push('/');
+            i += 1;
+            continue;
+        }
+        out.push(chars[i]);
+        i += 1;
+    }
+    out
+}
+
 /// `wcmatch.glob`-compatible path glob matching supporting `**`, `{a,b}`,
 /// `!negation`, `|` split, dotfiles, and `/**` directory self-match.
 pub fn glob_match(pattern: &str, target: &str) -> bool {
     let target_norm = target.replace('\\', "/");
-    let pattern_norm = pattern.replace('\\', "/");
+    let pattern_norm = normalize_glob_pattern_separators(pattern);
 
     let parts: Vec<&str> = split_unbraced(&pattern_norm, '|');
     let mut positive = Vec::new();
@@ -727,23 +767,8 @@ pub fn check_shell_danger_keywords(command: &str) -> Option<&'static str> {
 // ---------------------------------------------------------------------------
 
 fn normalize_detector_path(raw_path: &str) -> String {
-    let raw = raw_path.trim();
-    if raw.is_empty() {
-        return String::new();
-    }
-    let expanded = expand_user(&expand_vars(raw));
-    let p = PathBuf::from(&expanded);
-    let abs = if p.is_absolute() {
-        p
-    } else if let Ok(cwd) = env::current_dir() {
-        cwd.join(p)
-    } else {
-        return raw.to_string();
-    };
-    resolve_posix_realpath(&abs)
-        .unwrap_or(abs)
-        .to_string_lossy()
-        .into_owned()
+    let base = env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+    normalize_guard_like_path(raw_path, &base)
 }
 
 fn looks_like_detector_path(token: &str) -> bool {
@@ -814,13 +839,16 @@ pub fn detect_sensitive_paths(
 
     let mut findings = Vec::new();
     if tool_type == "shell" {
-        let normalized_cmd = normalize_posix_line_continuations(target);
-        let tokens = match shlex_split_posix(&normalized_cmd) {
+        let normalized_cmd;
+        let cmd = if cfg!(windows) {
+            target
+        } else {
+            normalized_cmd = normalize_posix_line_continuations(target);
+            &normalized_cmd
+        };
+        let tokens = match shlex_split_platform(cmd) {
             Ok(t) => t,
-            Err(()) => normalized_cmd
-                .split_whitespace()
-                .map(str::to_string)
-                .collect(),
+            Err(()) => cmd.split_whitespace().map(str::to_string).collect(),
         };
         let mut seen = HashSet::new();
         for tok in tokens {
@@ -1583,19 +1611,7 @@ fn unresolve_placeholders(
 }
 
 fn dir_dedupe_key(raw: &str) -> String {
-    if raw.is_empty() {
-        return String::new();
-    }
-    let expanded = expand_user(raw);
-    let resolved = resolve_posix_realpath(Path::new(&expanded))
-        .unwrap_or_else(|_| PathBuf::from(&expanded))
-        .to_string_lossy()
-        .into_owned();
-    if cfg!(windows) || cfg!(target_os = "macos") {
-        resolved.to_ascii_lowercase()
-    } else {
-        resolved
-    }
+    dir_dedupe_key_str(raw)
 }
 
 fn sync_extra_project_dir_rules(

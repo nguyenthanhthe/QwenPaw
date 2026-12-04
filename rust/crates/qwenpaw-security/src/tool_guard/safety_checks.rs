@@ -13,7 +13,9 @@ use qwenpaw_types::constants::resolve_working_dir;
 use regex::Regex;
 
 use crate::shell_norm::{
-    expand_user, expand_vars, posix_normpath, resolve_posix_realpath, shlex_split_posix,
+    expand_user, expand_vars, is_posix_absolute_path, is_windows_drive_prefix,
+    is_windows_style_path, join_with_base, posix_normpath, resolve_cross_platform_realpath,
+    shlex_split_posix, strip_windows_verbatim, windows_normpath_forward,
 };
 use crate::tool_guard::models::DestructiveKind;
 
@@ -215,10 +217,17 @@ fn pure_posix_parts(path: &str) -> Vec<String> {
 }
 
 fn path_to_parts(path: &Path) -> Vec<String> {
-    let mut out = Vec::new();
+    let mut out: Vec<String> = Vec::new();
     for comp in path.components() {
         match comp {
-            Component::RootDir => out.push("/".to_string()),
+            Component::RootDir => {
+                if !out
+                    .last()
+                    .is_some_and(|p| is_windows_drive_prefix(p) || p.starts_with(r"\\"))
+                {
+                    out.push("/".to_string());
+                }
+            }
             Component::CurDir => {}
             Component::ParentDir => out.push("..".to_string()),
             Component::Normal(os) => out.push(os.to_string_lossy().into_owned()),
@@ -593,13 +602,8 @@ fn is_literal_home_or_env_wipe(token: &str, pats: &CompiledPatterns) -> bool {
 
 fn resolve_path_token(token: &str, base: &Path) -> Option<PathBuf> {
     let expanded = expand_rm_path_token(token);
-    let candidate = PathBuf::from(&expanded);
-    let joined = if candidate.is_absolute() {
-        candidate
-    } else {
-        base.join(candidate)
-    };
-    resolve_posix_realpath(&joined).ok()
+    let joined = join_with_base(base, &expanded);
+    resolve_cross_platform_realpath(&joined).ok()
 }
 
 fn is_glob_parent_catastrophic(parent: &str, base: &Path, pats: &CompiledPatterns) -> bool {
@@ -665,11 +669,12 @@ fn token_is_catastrophic_after_normalize(
 
 fn resolve_base_dir(cwd: Option<&Path>) -> PathBuf {
     if let Some(dir) = cwd {
-        let expanded = PathBuf::from(expand_user(&dir.to_string_lossy()));
-        return match resolve_posix_realpath(&expanded) {
+        let expanded_str = expand_user(&dir.to_string_lossy());
+        let expanded = PathBuf::from(&expanded_str);
+        return match resolve_cross_platform_realpath(&expanded) {
             Ok(p) => p,
             Err(_) => {
-                if expanded.is_absolute() {
+                if expanded.is_absolute() || is_posix_absolute_path(&expanded_str) {
                     expanded
                 } else {
                     env::current_dir().unwrap_or_default().join(expanded)
@@ -678,7 +683,7 @@ fn resolve_base_dir(cwd: Option<&Path>) -> PathBuf {
         };
     }
     let wd = resolve_working_dir();
-    resolve_posix_realpath(&wd).unwrap_or_else(|_| env::current_dir().unwrap_or(wd))
+    resolve_cross_platform_realpath(&wd).unwrap_or_else(|_| env::current_dir().unwrap_or(wd))
 }
 
 fn extract_win_path_tokens(text: &str, pats: &CompiledPatterns) -> Vec<String> {
@@ -856,6 +861,63 @@ pub fn is_command_destructive(command: &str, cwd: Option<&Path>) -> bool {
     classify_destructive_command(command, cwd).is_some()
 }
 
+#[derive(Debug, PartialEq, Eq)]
+enum NormalizedBoundaryPath {
+    Windows { root: String, segments: Vec<String> },
+    Posix { root: String, segments: Vec<String> },
+    Relative { segments: Vec<String> },
+}
+
+fn to_boundary_path(path: &Path) -> NormalizedBoundaryPath {
+    let raw = path.to_string_lossy();
+    let stripped = strip_windows_verbatim(&raw);
+    if is_windows_style_path(&stripped) {
+        let norm = windows_normpath_forward(&stripped).to_ascii_lowercase();
+        if is_windows_drive_prefix(&norm) {
+            let root = norm[..2].to_string();
+            let segments = norm[2..]
+                .split('/')
+                .filter(|s| !s.is_empty() && *s != ".")
+                .map(str::to_string)
+                .collect();
+            return NormalizedBoundaryPath::Windows { root, segments };
+        }
+        if norm.starts_with("//") && !norm.starts_with("///") {
+            let mut parts = norm[2..].split('/').filter(|s| !s.is_empty());
+            if let (Some(server), Some(share)) = (parts.next(), parts.next()) {
+                let root = format!("//{server}/{share}");
+                let segments = parts.filter(|s| *s != ".").map(str::to_string).collect();
+                return NormalizedBoundaryPath::Windows { root, segments };
+            }
+        }
+        let segments = norm
+            .split('/')
+            .filter(|s| !s.is_empty() && *s != ".")
+            .map(str::to_string)
+            .collect();
+        return NormalizedBoundaryPath::Windows {
+            root: "/".to_string(),
+            segments,
+        };
+    }
+
+    if is_posix_absolute_path(&stripped) {
+        let norm = posix_normpath(&stripped);
+        let parts = pure_posix_parts(&norm);
+        let root = parts.first().cloned().unwrap_or_else(|| "/".to_string());
+        let segments = parts.into_iter().skip(1).collect();
+        return NormalizedBoundaryPath::Posix { root, segments };
+    }
+
+    let norm = posix_normpath(&stripped);
+    let segments = norm
+        .split('/')
+        .filter(|s| !s.is_empty() && *s != ".")
+        .map(str::to_string)
+        .collect();
+    NormalizedBoundaryPath::Relative { segments }
+}
+
 /// Return `true` if `path` resolves outside `cwd`.
 ///
 /// Uses component-wise comparison (mirroring `PurePath.relative_to`) to avoid
@@ -870,33 +932,52 @@ pub fn is_path_outside_boundary(
     let cwd_str = cwd.as_ref().to_string_lossy();
 
     let cwd_resolved = if cwd_is_resolved {
-        PathBuf::from(cwd_str.as_ref())
+        PathBuf::from(strip_windows_verbatim(cwd_str.as_ref()).into_owned())
     } else {
-        match resolve_posix_realpath(Path::new(cwd_str.as_ref())) {
+        match resolve_cross_platform_realpath(Path::new(cwd_str.as_ref())) {
             Ok(p) => p,
             Err(_) => return true,
         }
     };
 
     let resolved = if path_is_resolved {
-        PathBuf::from(path_str.as_ref())
+        PathBuf::from(strip_windows_verbatim(path_str.as_ref()).into_owned())
     } else {
         let expanded = expand_user(path_str.as_ref());
-        let candidate = PathBuf::from(&expanded);
-        let joined = if candidate.is_absolute() {
-            candidate
-        } else {
-            cwd_resolved.join(candidate)
-        };
-        match resolve_posix_realpath(&joined) {
+        let joined = join_with_base(&cwd_resolved, &expanded);
+        match resolve_cross_platform_realpath(&joined) {
             Ok(p) => p,
             Err(_) => return true,
         }
     };
 
-    let cwd_parts = pure_posix_parts(&cwd_resolved.to_string_lossy());
-    let res_parts = pure_posix_parts(&resolved.to_string_lossy());
-    let inside = res_parts.len() >= cwd_parts.len() && res_parts[..cwd_parts.len()] == cwd_parts;
+    let inside = match (to_boundary_path(&cwd_resolved), to_boundary_path(&resolved)) {
+        (
+            NormalizedBoundaryPath::Windows {
+                root: cr,
+                segments: cs,
+            },
+            NormalizedBoundaryPath::Windows {
+                root: rr,
+                segments: rs,
+            },
+        ) => cr == rr && rs.len() >= cs.len() && rs[..cs.len()] == cs[..],
+        (
+            NormalizedBoundaryPath::Posix {
+                root: cr,
+                segments: cs,
+            },
+            NormalizedBoundaryPath::Posix {
+                root: rr,
+                segments: rs,
+            },
+        ) => cr == rr && rs.len() >= cs.len() && rs[..cs.len()] == cs[..],
+        (
+            NormalizedBoundaryPath::Relative { segments: cs },
+            NormalizedBoundaryPath::Relative { segments: rs },
+        ) => rs.len() >= cs.len() && rs[..cs.len()] == cs[..],
+        _ => false,
+    };
     !inside
 }
 
@@ -986,6 +1067,56 @@ mod tests {
             "/tmp/ws",
             false,
             false
+        ));
+
+        // Cross-platform Windows drive / verbatim / UNC / mixed-style boundaries
+        assert!(!is_path_outside_boundary(
+            r"c:\ws\sub\file.txt",
+            r"C:\ws",
+            true,
+            true
+        ));
+        assert!(!is_path_outside_boundary(
+            r"\\?\C:\ws\sub\file.txt",
+            r"C:\ws",
+            true,
+            true
+        ));
+        assert!(!is_path_outside_boundary(
+            r"sub\..\inner\file.txt",
+            r"C:\ws",
+            false,
+            false
+        ));
+        assert!(is_path_outside_boundary(
+            r"D:\ws\file.txt",
+            r"C:\ws",
+            true,
+            true
+        ));
+        assert!(is_path_outside_boundary(
+            r"C:\ws_evil\file.txt",
+            r"C:\ws",
+            true,
+            true
+        ));
+        assert!(is_path_outside_boundary(
+            "/etc/shadow",
+            r"C:\ws",
+            false,
+            false
+        ));
+        assert!(!is_path_outside_boundary(
+            r"\\?\UNC\fileserver\share\ws\file.txt",
+            r"\\fileserver\share\ws",
+            true,
+            true
+        ));
+        assert!(is_path_outside_boundary(
+            r"\\fileserver\other\ws\file.txt",
+            r"\\fileserver\share\ws",
+            true,
+            true
         ));
     }
 }

@@ -4,9 +4,32 @@ pub mod exec_web_tools;
 pub mod file_tools;
 pub mod meta_agent_tools;
 
+use std::path::Path;
 use std::sync::Arc;
 
 use crate::registry::Toolkit;
+
+pub(crate) fn path_to_file_url(path: &Path) -> String {
+    let raw = path.to_string_lossy();
+    let stripped = if raw
+        .get(..8)
+        .is_some_and(|p| p.eq_ignore_ascii_case(r"\\?\UNC\"))
+    {
+        format!("//{}", &raw[8..])
+    } else if let Some(rest) = raw.strip_prefix(r"\\?\") {
+        rest.to_string()
+    } else {
+        raw.into_owned()
+    };
+    let slash = stripped.replace('\\', "/");
+    if slash.starts_with("//") {
+        format!("file:{slash}")
+    } else if slash.starts_with('/') {
+        format!("file://{slash}")
+    } else {
+        format!("file:///{slash}")
+    }
+}
 
 /// Return all 26 built-in QwenPaw tool names in canonical order.
 pub fn builtin_tool_names() -> Vec<&'static str> {
@@ -73,4 +96,34 @@ pub fn register_all_builtins(toolkit: &mut Toolkit) {
     toolkit.register(Arc::new(meta_agent_tools::DelegateExternalAgentTool));
     toolkit.register(Arc::new(meta_agent_tools::RunToolBatchTool));
     toolkit.register(Arc::new(meta_agent_tools::ActivateF1ExplorationModeTool));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::path_to_file_url;
+    use std::path::Path;
+
+    #[test]
+    fn path_to_file_url_formats_unix_and_windows_paths() {
+        assert_eq!(
+            path_to_file_url(Path::new("/tmp/clip.mp4")),
+            "file:///tmp/clip.mp4"
+        );
+        assert_eq!(
+            path_to_file_url(Path::new(r"C:\Users\Alice\clip.mp4")),
+            "file:///C:/Users/Alice/clip.mp4"
+        );
+        assert_eq!(
+            path_to_file_url(Path::new(r"\\?\C:\Users\Alice\clip.mp4")),
+            "file:///C:/Users/Alice/clip.mp4"
+        );
+        assert_eq!(
+            path_to_file_url(Path::new(r"\\server\share\clip.mp4")),
+            "file://server/share/clip.mp4"
+        );
+        assert_eq!(
+            path_to_file_url(Path::new(r"\\?\UNC\server\share\clip.mp4")),
+            "file://server/share/clip.mp4"
+        );
+    }
 }

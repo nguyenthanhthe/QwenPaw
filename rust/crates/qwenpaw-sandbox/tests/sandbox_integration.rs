@@ -5,12 +5,15 @@
 #![forbid(unsafe_code)]
 
 use std::path::Path;
+#[cfg(unix)]
 use std::time::{Duration, Instant};
 
 use qwenpaw_sandbox::{
-    find_on_path, probe_sandbox_status, MountSpec, PortablePtySpawner, ProcessSpawner,
-    SandboxChecker, SandboxMode, SandboxPolicy, SpawnSpec, TerminalManager,
-    MAX_TERMINALS_PER_OWNER,
+    find_on_path, probe_sandbox_status, MountSpec, SandboxChecker, SandboxMode, SandboxPolicy,
+};
+#[cfg(unix)]
+use qwenpaw_sandbox::{
+    PortablePtySpawner, ProcessSpawner, SpawnSpec, TerminalManager, MAX_TERMINALS_PER_OWNER,
 };
 use qwenpaw_types::QwenPawError;
 
@@ -75,8 +78,13 @@ fn symlink_escape_to_denied_path_is_blocked() {
 
 #[test]
 fn validate_mounts_rejects_volume_root() {
-    let mut policy = SandboxPolicy::new("/tmp/ws");
-    policy.mounts.push(MountSpec::read_write("/"));
+    let ws = std::env::temp_dir().join("qp-ws");
+    let mut policy = SandboxPolicy::new(&ws);
+    #[cfg(windows)]
+    let root = Path::new("C:\\");
+    #[cfg(not(windows))]
+    let root = Path::new("/");
+    policy.mounts.push(MountSpec::read_write(root));
     let checker = SandboxChecker::new(policy);
     assert!(matches!(
         checker.validate_mounts(),
@@ -84,6 +92,7 @@ fn validate_mounts_rejects_volume_root() {
     ));
 }
 
+#[cfg(unix)]
 #[tokio::test]
 async fn spawner_reports_nonzero_exit_code_and_bwrap_execution() {
     let spawner = PortablePtySpawner::new();
@@ -125,6 +134,7 @@ async fn spawner_reports_nonzero_exit_code_and_bwrap_execution() {
     }
 }
 
+#[cfg(unix)]
 #[tokio::test]
 async fn terminal_enforces_owner_limits_validation_and_exited_write() {
     let manager = TerminalManager::new();

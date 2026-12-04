@@ -1,5 +1,7 @@
 //! Comprehensive tests for all 10 modules of `qwenpaw-utils`.
 
+#![forbid(unsafe_code)]
+
 use qwenpaw_types::Result;
 use qwenpaw_utils::envs::{
     env_key_identity, is_bootstrap_protected_env_key, is_internal_env_key,
@@ -214,21 +216,56 @@ fn media_paths_url_parsing_and_basenames() {
 
 #[test]
 fn sqlite_uri_posix_and_windows_paths() {
-    assert_eq!(
-        sqlite_uri(Path::new("/tmp/my db#1?.sqlite"), SqliteOpenMode::Ro).unwrap(),
-        "file:///tmp/my%20db%231%3F.sqlite?mode=ro"
-    );
-    assert_eq!(
-        sqlite_uri(
-            Path::new("/var/lib/qwenpaw/history.db"),
-            SqliteOpenMode::Rwc
-        )
-        .unwrap(),
-        "file:///var/lib/qwenpaw/history.db?mode=rwc"
-    );
+    #[cfg(unix)]
+    {
+        assert_eq!(
+            sqlite_uri(Path::new("/tmp/my db#1?.sqlite"), SqliteOpenMode::Ro).unwrap(),
+            "file:///tmp/my%20db%231%3F.sqlite?mode=ro"
+        );
+        assert_eq!(
+            sqlite_uri(
+                Path::new("/var/lib/qwenpaw/history.db"),
+                SqliteOpenMode::Rwc
+            )
+            .unwrap(),
+            "file:///var/lib/qwenpaw/history.db?mode=rwc"
+        );
+    }
+    #[cfg(windows)]
+    {
+        assert_eq!(
+            sqlite_uri(
+                Path::new(r"C:\Users\me\my db#1?.sqlite"),
+                SqliteOpenMode::Ro
+            )
+            .unwrap(),
+            "file:///C:/Users/me/my%20db%231%3F.sqlite?mode=ro"
+        );
+        assert_eq!(
+            sqlite_uri(
+                Path::new(r"\\fileserver\share\qwenpaw.db"),
+                SqliteOpenMode::Rwc
+            )
+            .unwrap(),
+            "file:////fileserver/share/qwenpaw.db?mode=rwc"
+        );
+        assert_eq!(
+            sqlite_uri(Path::new(r"\\?\C:\Users\me\chat #1.db"), SqliteOpenMode::Rw).unwrap(),
+            "file:///C:/Users/me/chat%20%231.db?mode=rw"
+        );
+        assert_eq!(
+            sqlite_uri(
+                Path::new(r"\\?\UNC\fileserver\share\qwenpaw.db"),
+                SqliteOpenMode::Ro
+            )
+            .unwrap(),
+            "file:////fileserver/share/qwenpaw.db?mode=ro"
+        );
+        assert!(sqlite_uri(Path::new("/tmp/posix_only.db"), SqliteOpenMode::Ro).is_err());
+    }
     assert!(sqlite_uri(Path::new("relative/history.db"), SqliteOpenMode::Rw).is_err());
 
-    // Windows extended and UNC paths
+    // Windows extended and UNC paths (host-independent string API)
     assert_eq!(
         sqlite_uri_from_str(r"\\?\C:\Users\me\chat #1.db", true, SqliteOpenMode::Rw).unwrap(),
         "file:///C:/Users/me/chat%20%231.db?mode=rw"

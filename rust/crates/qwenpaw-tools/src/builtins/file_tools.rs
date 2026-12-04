@@ -14,6 +14,7 @@ use regex::RegexBuilder;
 use serde_json::{json, Value};
 use walkdir::WalkDir;
 
+use super::path_to_file_url;
 use crate::registry::{Tool, ToolContext, ToolDefinition, ToolOutput};
 
 const SKIPPED_DIRS: &[&str] = &[".git", "node_modules", "__pycache__", ".venv", "target"];
@@ -575,7 +576,7 @@ impl Tool for SendFileToUserTool {
             .and_then(|s| s.to_str())
             .unwrap_or("attachment")
             .to_string();
-        let file_url = format!("file://{}", path.display());
+        let file_url = path_to_file_url(&path);
         let fc = FileContent {
             filename: Some(filename.clone()),
             file_url: Some(file_url.clone()),

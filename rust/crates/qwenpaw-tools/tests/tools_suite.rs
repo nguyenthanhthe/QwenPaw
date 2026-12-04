@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 use std::collections::BTreeMap;
 use std::fs;
 use std::sync::atomic::Ordering;
@@ -155,12 +157,22 @@ async fn execute_shell_command_and_tool_guard_blocking() {
     let mut ctx = ToolContext::new("default", "sess-shell", dir.path());
     ctx.guard = Arc::new(guard);
 
-    // Safe command runs through PortablePtySpawner cleanly (with POSIX continuation inside double quotes).
+    // Safe command runs through PortablePtySpawner cleanly.
+    #[cfg(unix)]
     let ok_out = tk
         .execute(
             &ctx,
             "execute_shell_command",
             json!({ "command": "printf \"hello_\\\nrust_tools\"" }),
+        )
+        .await
+        .unwrap();
+    #[cfg(windows)]
+    let ok_out = tk
+        .execute(
+            &ctx,
+            "execute_shell_command",
+            json!({ "command": "echo hello_rust_tools" }),
         )
         .await
         .unwrap();

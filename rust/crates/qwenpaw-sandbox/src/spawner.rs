@@ -605,6 +605,21 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn enforces_command_policy_hook_before_spawn() {
+        let spawner = PortablePtySpawner::new().with_command_hook(Arc::new(DenyRmHook));
+        let blocked = spawner
+            .execute(SpawnSpec::new("rm", ["-rf", "target"]))
+            .await;
+        assert!(matches!(blocked, Err(QwenPawError::SandboxViolation(_))));
+
+        let empty = spawner
+            .execute(SpawnSpec::new("   ", Vec::<String>::new()))
+            .await;
+        assert!(matches!(empty, Err(QwenPawError::ProcessLaunch(_))));
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
     async fn executes_one_shot_command_and_captures_output() {
         let spawner = PortablePtySpawner::new();
         let spec = SpawnSpec::new("/bin/echo", ["hello-qwenpaw"])
@@ -616,6 +631,7 @@ mod tests {
         assert!(res.stdout.contains("hello-qwenpaw"));
     }
 
+    #[cfg(unix)]
     #[tokio::test]
     async fn enforces_timeout_on_hanging_command() {
         let spawner = PortablePtySpawner::new();
@@ -626,6 +642,7 @@ mod tests {
         assert!(res.stderr.contains("timed out"));
     }
 
+    #[cfg(unix)]
     #[tokio::test]
     async fn enforces_command_policy_hook_and_scrubs_runtime_env() {
         let spawner = PortablePtySpawner::new().with_command_hook(Arc::new(DenyRmHook));
@@ -652,6 +669,7 @@ mod tests {
         assert!(res.stdout.contains("TOK= OK=visible"));
     }
 
+    #[cfg(unix)]
     #[tokio::test]
     async fn spawns_interactive_pty_read_write_resize_kill() {
         let spawner = PortablePtySpawner::new();

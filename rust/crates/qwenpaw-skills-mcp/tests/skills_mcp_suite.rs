@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 use std::collections::{BTreeMap, VecDeque};
 use std::io::{Cursor, Write};
 use std::path::PathBuf;
@@ -28,6 +30,22 @@ use tokio::net::TcpListener;
 use uuid::Uuid;
 use zip::write::SimpleFileOptions;
 use zip::ZipWriter;
+
+fn find_repo_path(parts: &[&str]) -> PathBuf {
+    let mut dir = std::env::current_dir().expect("current_dir");
+    loop {
+        let mut candidate = dir.clone();
+        for part in parts {
+            candidate.push(part);
+        }
+        if candidate.exists() {
+            return candidate;
+        }
+        if !dir.pop() {
+            panic!("could not locate repo-relative path {parts:?} from current_dir");
+        }
+    }
+}
 
 fn build_zip(files: &[(&str, &str)]) -> Vec<u8> {
     let mut cursor = Cursor::new(Vec::new());
@@ -61,10 +79,15 @@ impl SkillScanHook for BlockingScanHook {
 #[tokio::test]
 async fn skills_frontmatter_zip_install_pool_and_scan_hook() {
     // Verify parsing a real upstream SKILL.md
-    let real_md = std::fs::read_to_string(
-        "/home/antigravity/QwenPaw/src/qwenpaw/agents/skills/browser-en/SKILL.md",
-    )
-    .expect("read browser-en SKILL.md");
+    let real_md_path = find_repo_path(&[
+        "src",
+        "qwenpaw",
+        "agents",
+        "skills",
+        "browser-en",
+        "SKILL.md",
+    ]);
+    let real_md = std::fs::read_to_string(&real_md_path).expect("read browser-en SKILL.md");
     let (fm, body) = parse_skill_md(&real_md).expect("parse browser-en");
     assert_eq!(fm.name.as_deref(), Some("browser"));
     assert_eq!(fm.version_text, "0.3");
@@ -502,8 +525,7 @@ async fn mcp_http_sse_stdio_and_manager_policy_oauth() {
 #[tokio::test]
 async fn plugins_validation_registry_and_market_service() {
     // 1. Validate real upstream hello plugin template
-    let template_dir =
-        PathBuf::from("/home/antigravity/QwenPaw/src/qwenpaw/plugins/templates/hello");
+    let template_dir = find_repo_path(&["src", "qwenpaw", "plugins", "templates", "hello"]);
     let report = PluginRegistry::validate_dir(&template_dir);
     assert!(report.valid, "errors: {:?}", report.errors);
     assert_eq!(report.manifest.as_ref().expect("manifest").id, "hello-sdk");
@@ -526,6 +548,29 @@ async fn plugins_validation_registry_and_market_service() {
     let bad_report = PluginRegistry::validate_dir(&bad_dir);
     assert!(!bad_report.valid);
     assert!(bad_report.errors.len() >= 3);
+
+    #[cfg(windows)]
+    {
+        let win_bad = tmp.join("win_bad_plugin");
+        std::fs::create_dir_all(&win_bad).expect("mkdir");
+        std::fs::write(
+            win_bad.join("plugin.json"),
+            json!({
+                "id": "win-bad",
+                "name": "Win Bad",
+                "version": "1.0.0",
+                "entry": { "backend": "C:escape.py" }
+            })
+            .to_string(),
+        )
+        .expect("write win bad");
+        let win_report = PluginRegistry::validate_dir(&win_bad);
+        assert!(!win_report.valid);
+        assert!(win_report
+            .errors
+            .iter()
+            .any(|e| e.contains("contains unsafe path")));
+    }
 
     let mut registry = PluginRegistry::new(Some(tmp.join("plugin_state.json")));
     let installed = registry

@@ -23,7 +23,10 @@ use crate::governance::policy::{
     GovernanceDecision, GovernancePolicy, GovernanceRule, ToolCallSpec, DEFAULT_SANDBOX_DENY_PATHS,
     FILE_READ_TOOLS, FILE_WRITE_TOOLS,
 };
-use crate::shell_norm::{expand_user, expand_vars, posix_normpath, resolve_posix_realpath};
+use crate::shell_norm::{
+    dir_dedupe_key_str, expand_user, expand_vars, is_anchored_path, is_windows_style_path,
+    join_with_base, posix_normpath, resolve_cross_platform_realpath, windows_normpath_native,
+};
 
 /// Platform sandbox isolation backend mode.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -187,7 +190,7 @@ impl ResourceGovernor {
         let governance_dir =
             governance_dir.unwrap_or_else(|| resolve_working_dir().join("governance"));
 
-        let ws_resolved = resolve_posix_realpath(&workspace_dir)
+        let ws_resolved = resolve_cross_platform_realpath(&workspace_dir)
             .unwrap_or_else(|_| workspace_dir.clone())
             .to_string_lossy()
             .into_owned();
@@ -464,21 +467,11 @@ impl ResourceGovernor {
 }
 
 fn dir_key(path: &Path) -> String {
-    let raw = path.to_string_lossy();
-    let expanded = expand_user(&raw);
-    let resolved = resolve_posix_realpath(Path::new(&expanded))
-        .unwrap_or_else(|_| PathBuf::from(&expanded))
-        .to_string_lossy()
-        .into_owned();
-    if cfg!(windows) || cfg!(target_os = "macos") {
-        resolved.to_ascii_lowercase()
-    } else {
-        resolved
-    }
+    dir_dedupe_key_str(&path.to_string_lossy())
 }
 
 fn resolve_mount_path(pattern: &str, workspace_dir: &str) -> String {
-    let trimmed = pattern.trim_end_matches('*').trim_end_matches('/');
+    let trimmed = pattern.trim_end_matches('*').trim_end_matches(['/', '\\']);
     if trimmed.is_empty() || trimmed == "." {
         return String::new();
     }
@@ -488,12 +481,18 @@ fn resolve_mount_path(pattern: &str, workspace_dir: &str) -> String {
         trimmed.to_string()
     };
     let expanded = expand_user(&expand_vars(&replaced));
-    let abs = if Path::new(&expanded).is_absolute() {
+    let abs = if is_anchored_path(&expanded) {
         expanded
     } else {
-        format!("{}/{}", workspace_dir.trim_end_matches('/'), expanded)
+        join_with_base(Path::new(workspace_dir), &expanded)
+            .to_string_lossy()
+            .into_owned()
     };
-    posix_normpath(&abs)
+    if is_windows_style_path(&abs) {
+        windows_normpath_native(&abs)
+    } else {
+        posix_normpath(&abs)
+    }
 }
 
 #[cfg(test)]

@@ -1,0 +1,9 @@
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc-win32"
+ar = "x86_64-w64-mingw32-ar"
+rustflags = ["-C", "link-arg=-static-libgcc"]
+
+[env]
+CC_x86_64_pc_windows_gnu = "x86_64-w64-mingw32-gcc-win32"
+CXX_x86_64_pc_windows_gnu = "x86_64-w64-mingw32-g++-win32"
+AR_x86_64_pc_windows_gnu = "x86_64-w64-mingw32-ar"

@@ -219,15 +219,9 @@ impl ToolContext {
     /// Resolve a user-supplied file path relative to `project_dir` (if set) or `workspace_dir`.
     pub fn resolve_path(&self, raw: &str) -> PathBuf {
         let trimmed = raw.trim();
-        let expanded = if let Some(rest) = trimmed.strip_prefix("~/") {
-            if let Ok(home) = std::env::var("HOME") {
-                PathBuf::from(home).join(rest)
-            } else {
-                PathBuf::from(trimmed)
-            }
-        } else {
-            PathBuf::from(trimmed)
-        };
+        let home = std::env::var("HOME").ok();
+        let userprofile = std::env::var("USERPROFILE").ok();
+        let expanded = expand_tilde_with(trimmed, home.as_deref(), userprofile.as_deref());
         if expanded.is_absolute() {
             expanded
         } else {
@@ -237,6 +231,22 @@ impl ToolContext {
                 .join(expanded)
         }
     }
+}
+
+fn expand_tilde_with(raw: &str, home: Option<&str>, userprofile: Option<&str>) -> PathBuf {
+    let resolved_home = home
+        .filter(|v| !v.is_empty())
+        .or_else(|| userprofile.filter(|v| !v.is_empty()));
+    if let Some(rest) = raw.strip_prefix("~/").or_else(|| raw.strip_prefix("~\\")) {
+        if let Some(h) = resolved_home {
+            return PathBuf::from(h).join(rest);
+        }
+    } else if raw == "~" {
+        if let Some(h) = resolved_home {
+            return PathBuf::from(h);
+        }
+    }
+    PathBuf::from(raw)
 }
 
 /// Trait implemented by every built-in, memory, or MCP tool.
@@ -506,5 +516,31 @@ fn json_args_to_btree(args: &Value) -> BTreeMap<String, Value> {
     match args {
         Value::Object(map) => map.iter().map(|(k, v)| (k.clone(), v.clone())).collect(),
         _ => BTreeMap::new(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::expand_tilde_with;
+    use std::path::PathBuf;
+
+    #[test]
+    fn expand_tilde_supports_home_userprofile_and_backslashes() {
+        assert_eq!(
+            expand_tilde_with("~/notes/a.md", Some("/home/alice"), None),
+            PathBuf::from("/home/alice").join("notes/a.md")
+        );
+        assert_eq!(
+            expand_tilde_with(r"~\notes\a.md", None, Some(r"C:\Users\Alice")),
+            PathBuf::from(r"C:\Users\Alice").join(r"notes\a.md")
+        );
+        assert_eq!(
+            expand_tilde_with("~/notes", Some(""), Some(r"C:\Users\Alice")),
+            PathBuf::from(r"C:\Users\Alice").join("notes")
+        );
+        assert_eq!(
+            expand_tilde_with("~", None, Some(r"C:\Users\Alice")),
+            PathBuf::from(r"C:\Users\Alice")
+        );
     }
 }

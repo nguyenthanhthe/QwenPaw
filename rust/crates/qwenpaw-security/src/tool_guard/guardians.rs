@@ -19,8 +19,9 @@ use serde_json::{json, Value};
 use uuid::Uuid;
 
 use crate::shell_norm::{
-    current_home_dir, expand_user, expand_vars, normalize_posix_line_continuations, posix_normpath,
-    resolve_posix_realpath, shlex_split_posix,
+    current_home_dir, expand_user, expand_vars, is_windows_style_path, join_with_base,
+    normalize_guard_like_path, normalize_posix_line_continuations, resolve_cross_platform_realpath,
+    shlex_split_platform,
 };
 use crate::tool_guard::models::{
     DestructiveKind, GuardFinding, GuardSeverity, GuardThreatCategory,
@@ -538,7 +539,7 @@ fn extract_rm_targets(command: &str) -> Vec<String> {
         return Vec::new();
     };
 
-    let tokens = match shlex_split_posix(&rm_part) {
+    let tokens = match shlex_split_platform(&rm_part) {
         Ok(t) => t,
         Err(()) => rm_part.split_whitespace().map(str::to_string).collect(),
     };
@@ -546,6 +547,7 @@ fn extract_rm_targets(command: &str) -> Vec<String> {
     let mut targets = Vec::new();
     let mut found_rm = false;
     for token in tokens {
+        let token = strip_surrounding_quotes(&token).to_string();
         if h.rm_token.is_match(&token) {
             found_rm = true;
             continue;
@@ -649,22 +651,17 @@ impl RuleGuardian {
             return (false, Vec::new());
         }
         let ws = self.effective_workspace_root();
-        let ws_resolved = resolve_posix_realpath(&ws).unwrap_or_else(|_| ws.clone());
+        let ws_resolved = resolve_cross_platform_realpath(&ws).unwrap_or_else(|_| ws.clone());
         let mut boundaries = vec![ws_resolved.clone()];
         for b in &self.extra_boundaries {
-            boundaries.push(resolve_posix_realpath(b).unwrap_or_else(|_| b.clone()));
+            boundaries.push(resolve_cross_platform_realpath(b).unwrap_or_else(|_| b.clone()));
         }
 
         let mut outside = Vec::new();
         for target in targets {
             let expanded = expand_user(&expand_vars(&target));
-            let p = PathBuf::from(&expanded);
-            let abs = if p.is_absolute() {
-                p
-            } else {
-                ws_resolved.join(p)
-            };
-            let resolved = resolve_posix_realpath(&abs).unwrap_or(abs);
+            let abs = join_with_base(&ws_resolved, &expanded);
+            let resolved = resolve_cross_platform_realpath(&abs).unwrap_or(abs);
             let is_inside = boundaries
                 .iter()
                 .any(|b| !is_path_outside_boundary(&resolved, b, true, true));
@@ -859,69 +856,8 @@ where
     out
 }
 
-fn is_windows_style_path(raw: &str) -> bool {
-    if raw.is_empty() {
-        return false;
-    }
-    let bytes = raw.as_bytes();
-    if bytes.len() >= 3
-        && bytes[0].is_ascii_alphabetic()
-        && bytes[1] == b':'
-        && (bytes[2] == b'\\' || bytes[2] == b'/')
-    {
-        return true;
-    }
-    if raw.starts_with(r"\\")
-        || raw.starts_with(r".\")
-        || raw.starts_with(r"..\")
-        || raw.starts_with('\\')
-    {
-        return true;
-    }
-    raw.contains('\\')
-}
-
-fn canonicalize_windows_path(raw: &str, workspace_root: &Path) -> String {
-    let expanded = expand_vars(raw);
-    let expanded = if expanded.starts_with('~') {
-        expand_user(&expanded)
-    } else {
-        expanded
-    };
-    let unified = expanded.replace('\\', "/");
-    let abs = if (unified.len() >= 3
-        && unified.as_bytes()[0].is_ascii_alphabetic()
-        && unified.as_bytes()[1] == b':'
-        && unified.as_bytes()[2] == b'/')
-        || unified.starts_with("//")
-    {
-        unified
-    } else {
-        let root = workspace_root.to_string_lossy().replace('\\', "/");
-        format!("{}/{}", root.trim_end_matches('/'), unified)
-    };
-    posix_normpath(&abs).to_ascii_lowercase()
-}
-
 pub(crate) fn normalize_guard_path(raw_path: &str, workspace_root: &Path) -> String {
-    let raw = raw_path.trim();
-    if raw.is_empty() {
-        return String::new();
-    }
-    if cfg!(windows) || is_windows_style_path(raw) {
-        return canonicalize_windows_path(raw, workspace_root);
-    }
-    let expanded = expand_user(&expand_vars(raw));
-    let p = PathBuf::from(&expanded);
-    let abs = if p.is_absolute() {
-        p
-    } else {
-        workspace_root.join(p)
-    };
-    resolve_posix_realpath(&abs)
-        .unwrap_or(abs)
-        .to_string_lossy()
-        .into_owned()
+    normalize_guard_like_path(raw_path, workspace_root)
 }
 
 fn looks_like_path_token(token: &str) -> bool {
@@ -986,10 +922,16 @@ fn extract_attached_redirect_path(token: &str) -> Option<String> {
 }
 
 pub(crate) fn extract_paths_from_shell_command(command: &str) -> Vec<String> {
-    let normalized = normalize_posix_line_continuations(command);
-    let tokens = match shlex_split_posix(&normalized) {
+    let normalized;
+    let cmd = if cfg!(windows) {
+        command
+    } else {
+        normalized = normalize_posix_line_continuations(command);
+        &normalized
+    };
+    let tokens = match shlex_split_platform(cmd) {
         Ok(t) => t,
-        Err(()) => normalized.split_whitespace().map(str::to_string).collect(),
+        Err(()) => cmd.split_whitespace().map(str::to_string).collect(),
     };
 
     let mut candidates = Vec::new();

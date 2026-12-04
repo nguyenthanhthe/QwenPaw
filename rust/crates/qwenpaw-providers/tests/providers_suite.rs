@@ -1,5 +1,7 @@
 //! Comprehensive unit & local mock HTTP/SSE integration tests for `qwenpaw-providers`.
 
+#![forbid(unsafe_code)]
+
 use async_trait::async_trait;
 use futures_util::StreamExt;
 use qwenpaw_providers::catalog::{

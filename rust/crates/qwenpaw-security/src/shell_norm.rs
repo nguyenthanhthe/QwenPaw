@@ -6,10 +6,13 @@
 
 #![forbid(unsafe_code)]
 
+use std::borrow::Cow;
 use std::collections::HashSet;
 use std::env;
 use std::fs;
 use std::io;
+#[cfg(windows)]
+use std::path::Component;
 use std::path::{Path, PathBuf};
 
 /// Remove POSIX `\` + newline continuations outside single quotes.
@@ -140,6 +143,62 @@ pub fn shlex_split_posix(input: &str) -> Result<Vec<String>, ()> {
     Ok(tokens)
 }
 
+/// Non-POSIX `shlex.split(..., posix=False)` equivalent for Windows commands,
+/// preserving literal backslashes such as `C:\Users\me\file`.
+#[cfg(any(windows, test))]
+pub fn shlex_split_non_posix(input: &str) -> Result<Vec<String>, ()> {
+    let mut tokens = Vec::new();
+    let mut current = String::new();
+    let mut has_token = false;
+    let mut quote: Option<char> = None;
+
+    for ch in input.chars() {
+        match quote {
+            None => {
+                if matches!(ch, ' ' | '\t' | '\r' | '\n') {
+                    if has_token {
+                        tokens.push(std::mem::take(&mut current));
+                        has_token = false;
+                    }
+                } else if ch == '\'' || ch == '"' {
+                    quote = Some(ch);
+                    current.push(ch);
+                    has_token = true;
+                } else {
+                    current.push(ch);
+                    has_token = true;
+                }
+            }
+            Some(q) => {
+                current.push(ch);
+                if ch == q {
+                    quote = None;
+                }
+            }
+        }
+    }
+
+    if quote.is_some() {
+        return Err(());
+    }
+    if has_token {
+        tokens.push(current);
+    }
+    Ok(tokens)
+}
+
+/// Platform-appropriate `shlex.split` (`posix=True` on Unix, `posix=False` on Windows).
+pub fn shlex_split_platform(input: &str) -> Result<Vec<String>, ()> {
+    #[cfg(windows)]
+    {
+        shlex_split_non_posix(input)
+    }
+    #[cfg(not(windows))]
+    {
+        shlex_split_posix(input)
+    }
+}
+
 /// Look up a user's home directory from `/etc/passwd` when available.
 pub fn lookup_passwd_home(username: Option<&str>) -> Option<String> {
     let content = fs::read_to_string("/etc/passwd").ok()?;
@@ -248,6 +307,175 @@ pub fn expand_vars(path: &str) -> String {
     out
 }
 
+/// Strip Windows verbatim prefixes (`\\?\`, `\\?\UNC\`, `//?/`, `//?/UNC/`)
+/// across all host platforms so Windows rules/paths compare uniformly.
+pub fn strip_windows_verbatim(raw: &str) -> Cow<'_, str> {
+    if raw.len() >= 8
+        && (raw[..8].eq_ignore_ascii_case(r"\\?\unc\") || raw[..8].eq_ignore_ascii_case("//?/unc/"))
+    {
+        if raw.starts_with("//?/") {
+            return Cow::Owned(format!("//{}", &raw[8..]));
+        }
+        return Cow::Owned(format!(r"\\{}", &raw[8..]));
+    }
+    if let Some(rest) = raw
+        .strip_prefix(r"\\?\")
+        .or_else(|| raw.strip_prefix("//?/"))
+    {
+        let bytes = rest.as_bytes();
+        if bytes.len() >= 2
+            && bytes[0].is_ascii_alphabetic()
+            && bytes[1] == b':'
+            && (bytes.len() == 2 || bytes[2] == b'\\' || bytes[2] == b'/')
+        {
+            return Cow::Borrowed(rest);
+        }
+    }
+    Cow::Borrowed(raw)
+}
+
+/// Return `true` for `C:`, `C:\...`, or `C:/...` drive prefixes.
+pub fn is_windows_drive_prefix(s: &str) -> bool {
+    let bytes = s.as_bytes();
+    bytes.len() >= 2
+        && bytes[0].is_ascii_alphabetic()
+        && bytes[1] == b':'
+        && (bytes.len() == 2 || bytes[2] == b'\\' || bytes[2] == b'/')
+}
+
+/// Return `true` for UNC prefixes (`\\server\share` or on Windows `//server/share`).
+pub fn is_windows_unc_prefix(s: &str) -> bool {
+    if s.starts_with(r"\\") && !s.starts_with(r"\\\") {
+        let rest = &s[2..];
+        let mut parts = rest.split(['\\', '/']).filter(|p| !p.is_empty());
+        return parts.next().is_some() && parts.next().is_some();
+    }
+    if cfg!(windows) && s.starts_with("//") && !s.starts_with("///") {
+        let rest = &s[2..];
+        let mut parts = rest.split(['\\', '/']).filter(|p| !p.is_empty());
+        return parts.next().is_some() && parts.next().is_some();
+    }
+    false
+}
+
+/// Return `true` when `raw` looks like a Windows-style path (drive letter,
+/// verbatim prefix, UNC, `.\`, `..\`, `\`, or contains `\`).
+pub fn is_windows_style_path(raw: &str) -> bool {
+    if raw.is_empty() {
+        return false;
+    }
+    if raw.starts_with(r"\\?\") || raw.starts_with("//?/") {
+        return true;
+    }
+    let s = strip_windows_verbatim(raw);
+    is_windows_drive_prefix(&s)
+        || is_windows_unc_prefix(&s)
+        || s.starts_with(r".\")
+        || s.starts_with(r"..\")
+        || s.starts_with('\\')
+        || s.contains('\\')
+}
+
+/// Return `true` when `raw` is a POSIX-rooted path (`/etc/shadow`, `/tmp/ws`),
+/// excluding Windows verbatim (`//?/...`) and UNC (`\\...`, or `//server/share` on Windows).
+pub fn is_posix_absolute_path(raw: &str) -> bool {
+    if raw.is_empty() || raw.starts_with("//?/") || is_windows_style_path(raw) {
+        return false;
+    }
+    raw.starts_with('/')
+}
+
+/// Return `true` when `raw` is non-relative (Windows drive/UNC/verbatim/rooted or POSIX `/...`).
+pub fn is_anchored_path(raw: &str) -> bool {
+    if raw.is_empty() {
+        return false;
+    }
+    if raw.starts_with(r"\\?\") || raw.starts_with("//?/") {
+        return true;
+    }
+    let s = strip_windows_verbatim(raw);
+    is_windows_drive_prefix(&s)
+        || is_windows_unc_prefix(&s)
+        || s.starts_with('\\')
+        || s.starts_with('/')
+}
+
+/// Normalize a Windows-style path lexically without ever popping drive or UNC roots.
+pub fn windows_normpath_with_sep(raw: &str, sep: char) -> String {
+    if raw.is_empty() {
+        return ".".to_string();
+    }
+    let stripped = strip_windows_verbatim(raw);
+    let unified = stripped.replace('\\', "/");
+    let sep_str = if sep == '\\' { "\\" } else { "/" };
+
+    if is_windows_drive_prefix(&unified) {
+        let drive = &unified[..2];
+        let has_root = unified.len() > 2;
+        let rest = if has_root { &unified[3..] } else { "" };
+        let mut segs: Vec<&str> = Vec::new();
+        for comp in rest.split('/') {
+            if comp.is_empty() || comp == "." {
+                continue;
+            }
+            if comp == ".." {
+                segs.pop();
+            } else {
+                segs.push(comp);
+            }
+        }
+        if segs.is_empty() {
+            return if has_root {
+                format!("{drive}{sep_str}")
+            } else {
+                drive.to_string()
+            };
+        }
+        return format!("{drive}{sep_str}{}", segs.join(sep_str));
+    }
+
+    if unified.starts_with("//") && !unified.starts_with("///") {
+        let after = &unified[2..];
+        let mut parts = after.split('/').filter(|s| !s.is_empty());
+        if let (Some(server), Some(share)) = (parts.next(), parts.next()) {
+            let root = format!("{sep_str}{sep_str}{server}{sep_str}{share}");
+            let mut segs: Vec<&str> = Vec::new();
+            for comp in parts {
+                if comp == "." {
+                    continue;
+                }
+                if comp == ".." {
+                    segs.pop();
+                } else {
+                    segs.push(comp);
+                }
+            }
+            return if segs.is_empty() {
+                root
+            } else {
+                format!("{root}{sep_str}{}", segs.join(sep_str))
+            };
+        }
+    }
+
+    let normed = posix_normpath(&unified);
+    if sep == '\\' {
+        normed.replace('/', "\\")
+    } else {
+        normed
+    }
+}
+
+/// Normalize a Windows-style path to forward-slash canonical form without popping drive/UNC roots.
+pub fn windows_normpath_forward(raw: &str) -> String {
+    windows_normpath_with_sep(raw, '/')
+}
+
+/// Normalize a Windows-style path to backslash form without popping drive/UNC roots.
+pub fn windows_normpath_native(raw: &str) -> String {
+    windows_normpath_with_sep(raw, '\\')
+}
+
 /// POSIX `posixpath.normpath` equivalent.
 pub fn posix_normpath(path: &str) -> String {
     if path.is_empty() {
@@ -290,6 +518,7 @@ pub fn posix_normpath(path: &str) -> String {
 
 /// Resolve a POSIX path like Python `Path.resolve(strict=False)`, following
 /// symlinks up to a loop cap while preserving non-existent trailing segments.
+#[cfg(unix)]
 pub fn resolve_posix_realpath(path: &Path) -> io::Result<PathBuf> {
     let raw = path.to_string_lossy();
     if raw.contains('\0') {
@@ -350,6 +579,304 @@ pub fn resolve_posix_realpath(path: &Path) -> io::Result<PathBuf> {
     Ok(resolved)
 }
 
+#[cfg(windows)]
+fn strip_verbatim_pathbuf(p: PathBuf) -> PathBuf {
+    let raw = p.to_string_lossy().into_owned();
+    PathBuf::from(strip_windows_verbatim(&raw).into_owned())
+}
+
+#[cfg(windows)]
+fn resolve_windows_realpath(path: &Path) -> io::Result<PathBuf> {
+    let raw = path.to_string_lossy();
+    if raw.contains('\0') {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "embedded null byte",
+        ));
+    }
+    let stripped = PathBuf::from(strip_windows_verbatim(&raw).into_owned());
+    let abs = if stripped.is_absolute() {
+        stripped
+    } else {
+        env::current_dir()?.join(stripped)
+    };
+
+    let mut resolved = PathBuf::new();
+    let mut root_depth = 0usize;
+    let mut tail_components: Vec<Component<'_>> = Vec::new();
+    for comp in abs.components() {
+        match comp {
+            Component::Prefix(_) | Component::RootDir if tail_components.is_empty() => {
+                resolved.push(comp.as_os_str());
+                root_depth += 1;
+            }
+            other => tail_components.push(other),
+        }
+    }
+
+    let mut stack: Vec<std::ffi::OsString> = tail_components
+        .into_iter()
+        .rev()
+        .filter_map(|c| match c {
+            Component::CurDir => None,
+            Component::ParentDir => Some(std::ffi::OsString::from("..")),
+            Component::Normal(s) => Some(s.to_os_string()),
+            Component::Prefix(p) => Some(p.as_os_str().to_os_string()),
+            Component::RootDir => None,
+        })
+        .collect();
+
+    let mut active_links: HashSet<PathBuf> = HashSet::new();
+    let mut link_depth = 0usize;
+
+    while let Some(comp) = stack.pop() {
+        if comp == "." {
+            continue;
+        }
+        if comp == ".." {
+            if resolved.components().count() > root_depth {
+                resolved.pop();
+            }
+            continue;
+        }
+        resolved.push(&comp);
+        if let Ok(meta) = fs::symlink_metadata(&resolved) {
+            if meta.file_type().is_symlink() {
+                if !active_links.insert(resolved.clone()) || link_depth > 40 {
+                    return Err(io::Error::other("Symlink loop"));
+                }
+                link_depth += 1;
+                let target = strip_verbatim_pathbuf(fs::read_link(&resolved)?);
+                if target.is_absolute() {
+                    resolved.clear();
+                    root_depth = 0;
+                    let mut remaining = Vec::new();
+                    for c in target.components() {
+                        match c {
+                            Component::Prefix(_) | Component::RootDir if remaining.is_empty() => {
+                                resolved.push(c.as_os_str());
+                                root_depth += 1;
+                            }
+                            Component::CurDir => {}
+                            Component::ParentDir => remaining.push(std::ffi::OsString::from("..")),
+                            Component::Normal(s) => remaining.push(s.to_os_string()),
+                            _ => {}
+                        }
+                    }
+                    for part in remaining.into_iter().rev() {
+                        stack.push(part);
+                    }
+                } else {
+                    resolved.pop();
+                    let parts: Vec<std::ffi::OsString> = target
+                        .components()
+                        .filter_map(|c| match c {
+                            Component::CurDir | Component::RootDir | Component::Prefix(_) => None,
+                            Component::ParentDir => Some(std::ffi::OsString::from("..")),
+                            Component::Normal(s) => Some(s.to_os_string()),
+                        })
+                        .collect();
+                    for part in parts.into_iter().rev() {
+                        stack.push(part);
+                    }
+                }
+            }
+        }
+    }
+
+    // Canonicalize the deepest existing ancestor so Windows junctions / 8.3 short names /
+    // canonical casing resolve consistently, while stripping `\\?\` / `\\?\UNC\`.
+    let mut existing: &Path = resolved.as_path();
+    let mut missing_tail: Vec<std::ffi::OsString> = Vec::new();
+    while !existing.exists() {
+        match existing.file_name() {
+            Some(name) => {
+                missing_tail.push(name.to_os_string());
+                match existing.parent() {
+                    Some(parent) => existing = parent,
+                    None => break,
+                }
+            }
+            None => break,
+        }
+    }
+    if let Ok(mut canon) = fs::canonicalize(existing) {
+        for part in missing_tail.into_iter().rev() {
+            canon.push(part);
+        }
+        return Ok(strip_verbatim_pathbuf(canon));
+    }
+    Ok(strip_verbatim_pathbuf(resolved))
+}
+
+/// Resolve either a native platform path OR a virtual POSIX/Windows path cleanly
+/// without mangling Windows drive letters or breaking POSIX rule/test paths.
+pub fn resolve_cross_platform_realpath(path: &Path) -> io::Result<PathBuf> {
+    let raw = path.to_string_lossy();
+    if raw.contains('\0') {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "embedded null byte",
+        ));
+    }
+    let stripped = strip_windows_verbatim(&raw);
+    if is_posix_absolute_path(&stripped) {
+        #[cfg(unix)]
+        {
+            return resolve_posix_realpath(Path::new(stripped.as_ref()));
+        }
+        #[cfg(not(unix))]
+        {
+            return Ok(PathBuf::from(posix_normpath(&stripped)));
+        }
+    }
+    if is_windows_style_path(&stripped) {
+        #[cfg(windows)]
+        {
+            return resolve_windows_realpath(Path::new(stripped.as_ref()));
+        }
+        #[cfg(not(windows))]
+        {
+            return Ok(PathBuf::from(windows_normpath_forward(&stripped)));
+        }
+    }
+
+    #[cfg(unix)]
+    {
+        resolve_posix_realpath(path)
+    }
+    #[cfg(windows)]
+    {
+        resolve_windows_realpath(path)
+    }
+}
+
+/// Join `candidate` onto `base` respecting `base`'s path syntax (POSIX `/` vs Windows `\`)
+/// when `candidate` is relative, and leaving anchored paths independent of `base`.
+pub fn join_with_base(base: &Path, candidate: &str) -> PathBuf {
+    let cand_stripped = strip_windows_verbatim(candidate);
+    if is_anchored_path(&cand_stripped) {
+        if cand_stripped.starts_with('\\') && !cand_stripped.starts_with(r"\\") {
+            let base_raw = base.to_string_lossy();
+            let base_stripped = strip_windows_verbatim(&base_raw);
+            if is_windows_drive_prefix(&base_stripped) {
+                return PathBuf::from(format!("{}{}", &base_stripped[..2], cand_stripped));
+            }
+        }
+        return PathBuf::from(cand_stripped.into_owned());
+    }
+
+    let base_raw = base.to_string_lossy();
+    let base_stripped = strip_windows_verbatim(&base_raw);
+    if is_posix_absolute_path(&base_stripped) {
+        let rel = if cfg!(windows) {
+            Cow::Owned(cand_stripped.replace('\\', "/"))
+        } else {
+            cand_stripped
+        };
+        if base_stripped == "/" {
+            return PathBuf::from(format!("/{rel}"));
+        }
+        return PathBuf::from(format!("{}/{rel}", base_stripped.trim_end_matches('/')));
+    }
+    if is_windows_style_path(&base_stripped) {
+        let sep = if cfg!(windows) { '\\' } else { '/' };
+        return PathBuf::from(format!(
+            "{}{}{}",
+            base_stripped.trim_end_matches(['/', '\\']),
+            sep,
+            cand_stripped
+        ));
+    }
+    base.join(cand_stripped.as_ref())
+}
+
+/// Normalize a sensitive-path / FileGuardian path string so both native Windows
+/// paths (`C:\...`, `\\?\...`) and POSIX rule paths (`/etc/shadow`, `/tmp/ws`)
+/// normalize cleanly against `base_root` without mangling drive letters.
+pub fn normalize_guard_like_path(raw_path: &str, base_root: &Path) -> String {
+    let raw = raw_path.trim();
+    if raw.is_empty() {
+        return String::new();
+    }
+    let expanded = expand_user(&expand_vars(raw));
+    let stripped = strip_windows_verbatim(&expanded);
+
+    if is_windows_style_path(&stripped) {
+        let joined = join_with_base(base_root, &stripped);
+        let resolved = resolve_cross_platform_realpath(&joined).unwrap_or(joined);
+        return windows_normpath_forward(&resolved.to_string_lossy()).to_ascii_lowercase();
+    }
+
+    if is_posix_absolute_path(&stripped) {
+        #[cfg(unix)]
+        {
+            return resolve_posix_realpath(Path::new(stripped.as_ref()))
+                .unwrap_or_else(|_| PathBuf::from(posix_normpath(&stripped)))
+                .to_string_lossy()
+                .into_owned();
+        }
+        #[cfg(not(unix))]
+        {
+            return posix_normpath(&stripped);
+        }
+    }
+
+    // Relative path without backslashes: follow `base_root` style.
+    let base_raw = base_root.to_string_lossy();
+    let base_stripped = strip_windows_verbatim(&base_raw);
+    let joined = join_with_base(base_root, &stripped);
+    if is_windows_style_path(&base_stripped)
+        || (cfg!(windows) && !is_posix_absolute_path(&base_stripped))
+    {
+        let resolved = resolve_cross_platform_realpath(&joined).unwrap_or(joined);
+        windows_normpath_forward(&resolved.to_string_lossy()).to_ascii_lowercase()
+    } else {
+        #[cfg(unix)]
+        {
+            resolve_posix_realpath(&joined)
+                .unwrap_or_else(|_| PathBuf::from(posix_normpath(&joined.to_string_lossy())))
+                .to_string_lossy()
+                .into_owned()
+        }
+        #[cfg(not(unix))]
+        {
+            posix_normpath(&joined.to_string_lossy())
+        }
+    }
+}
+
+/// Compute a platform-aware directory deduplication key for `raw`.
+pub fn dir_dedupe_key_str(raw: &str) -> String {
+    if raw.trim().is_empty() {
+        return String::new();
+    }
+    let expanded = expand_user(raw);
+    let stripped = strip_windows_verbatim(&expanded);
+    let resolved = resolve_cross_platform_realpath(Path::new(stripped.as_ref()))
+        .unwrap_or_else(|_| PathBuf::from(stripped.as_ref()));
+    let res_raw = resolved.to_string_lossy();
+    let res_stripped = strip_windows_verbatim(&res_raw);
+
+    if is_windows_style_path(&res_stripped) {
+        return windows_normpath_forward(&res_stripped).to_ascii_lowercase();
+    }
+    if is_posix_absolute_path(&res_stripped) {
+        let norm = posix_normpath(&res_stripped);
+        return if cfg!(windows) || cfg!(target_os = "macos") {
+            norm.to_ascii_lowercase()
+        } else {
+            norm
+        };
+    }
+    let out = res_stripped.into_owned();
+    if cfg!(windows) || cfg!(target_os = "macos") {
+        out.to_ascii_lowercase()
+    } else {
+        out
+    }
+}
+
 /// Return current user's home directory if determinable.
 pub fn current_home_dir() -> PathBuf {
     env::var("HOME")
@@ -359,4 +886,54 @@ pub fn current_home_dir() -> PathBuf {
         .or_else(|| lookup_passwd_home(None))
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("."))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn windows_and_posix_path_helpers_preserve_roots_and_parity() {
+        assert_eq!(windows_normpath_forward(r"C:\foo\..\.."), "C:/");
+        assert_eq!(windows_normpath_native(r"C:\foo\..\.."), r"C:\");
+        assert_eq!(
+            windows_normpath_forward(r"\\?\C:\Users\me\sub\..\ws"),
+            "C:/Users/me/ws"
+        );
+        assert_eq!(
+            windows_normpath_forward(r"\\?\UNC\fileserver\share\a\..\b"),
+            "//fileserver/share/b"
+        );
+        assert_eq!(
+            windows_normpath_forward(r"\\fileserver\share\..\.."),
+            "//fileserver/share"
+        );
+
+        // Dedupe keys treat Windows spellings identically without mangling drive letters
+        let k1 = dir_dedupe_key_str(r"C:\Users\me\ws\");
+        let k2 = dir_dedupe_key_str(r"\\?\C:\Users\me\sub\..\ws");
+        let k3 = dir_dedupe_key_str("c:/users/me/ws");
+        assert_eq!(k1, "c:/users/me/ws");
+        assert_eq!(k1, k2);
+        assert_eq!(k2, k3);
+
+        // Guard path keeps POSIX rule paths independent of Windows workspace root
+        let win_ws = Path::new(r"C:\Users\me\ws");
+        assert_eq!(
+            normalize_guard_like_path("/etc/shadow", win_ws),
+            "/etc/shadow"
+        );
+        assert_eq!(
+            normalize_guard_like_path(r"\\?\C:\Secrets\token.txt", win_ws),
+            "c:/secrets/token.txt"
+        );
+        assert_eq!(
+            normalize_guard_like_path(r"sub\..\secret.txt", win_ws),
+            "c:/users/me/ws/secret.txt"
+        );
+
+        // Non-POSIX shell split keeps Windows backslashes intact
+        let toks = shlex_split_non_posix(r#"cat <"C:\Users\a b\master.key""#).unwrap();
+        assert_eq!(toks, vec!["cat", r#"<"C:\Users\a b\master.key""#]);
+    }
 }

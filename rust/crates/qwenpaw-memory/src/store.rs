@@ -1369,9 +1369,148 @@ fn collect_md_recursive(workspace_dir: &Path, dir: &Path, out: &mut Vec<(String,
 }
 
 fn relative_posix_path(base: &Path, full: &Path) -> Option<String> {
-    let rel = full.strip_prefix(base).ok()?;
-    let s = rel.to_string_lossy().replace('\\', "/");
-    (!s.is_empty()).then_some(s)
+    if let Ok(rel) = full.strip_prefix(base) {
+        let s = rel.to_string_lossy().replace('\\', "/");
+        return (!s.is_empty()).then_some(s);
+    }
+    #[cfg(windows)]
+    {
+        let base_str = base.to_string_lossy();
+        let full_str = full.to_string_lossy();
+        if let Some(rel) = strip_windows_prefix_str(&base_str, &full_str) {
+            return Some(rel);
+        }
+        let canon_base = canonicalize_best_effort(base);
+        let canon_full = canonicalize_best_effort(full);
+        let canon_base_str = canon_base.to_string_lossy();
+        let canon_full_str = canon_full.to_string_lossy();
+        strip_windows_prefix_str(&canon_base_str, &canon_full_str)
+    }
+    #[cfg(not(windows))]
+    {
+        None
+    }
+}
+
+#[cfg(windows)]
+fn canonicalize_best_effort(path: &Path) -> PathBuf {
+    if let Ok(canon) = std::fs::canonicalize(path) {
+        return canon;
+    }
+    let mut existing = path;
+    let mut tail: Vec<std::ffi::OsString> = Vec::new();
+    while let Some(name) = existing.file_name() {
+        tail.push(name.to_os_string());
+        let Some(parent) = existing.parent() else {
+            break;
+        };
+        existing = parent;
+        if let Ok(mut canon) = std::fs::canonicalize(existing) {
+            for seg in tail.into_iter().rev() {
+                canon.push(seg);
+            }
+            return canon;
+        }
+    }
+    path.to_path_buf()
+}
+
+#[cfg(any(windows, test))]
+#[derive(Debug, PartialEq, Eq)]
+struct ParsedWindowsPath {
+    prefix: Option<String>,
+    rooted: bool,
+    components: Vec<String>,
+}
+
+#[cfg(any(windows, test))]
+fn parse_windows_path(raw: &str) -> ParsedWindowsPath {
+    let norm = raw.replace('/', "\\");
+    let (prefix, rooted, tail) = if norm
+        .get(..8)
+        .is_some_and(|p| p.eq_ignore_ascii_case(r"\\?\UNC\"))
+    {
+        parse_unc_prefix(&norm[8..])
+    } else if let Some(rest) = norm.strip_prefix(r"\\?\") {
+        parse_drive_or_plain(rest)
+    } else if let Some(rest) = norm.strip_prefix(r"\\") {
+        parse_unc_prefix(rest)
+    } else {
+        parse_drive_or_plain(&norm)
+    };
+
+    let mut components = Vec::new();
+    for part in tail.split('\\') {
+        if part.is_empty() || part == "." {
+            continue;
+        }
+        if part == ".." {
+            if components.last().is_some_and(|last| last != "..") {
+                components.pop();
+            } else if !rooted {
+                components.push("..".to_string());
+            }
+        } else {
+            components.push(part.to_string());
+        }
+    }
+
+    ParsedWindowsPath {
+        prefix,
+        rooted,
+        components,
+    }
+}
+
+#[cfg(any(windows, test))]
+fn parse_unc_prefix(after_slashes: &str) -> (Option<String>, bool, &str) {
+    let trimmed = after_slashes.trim_start_matches('\\');
+    let mut parts = trimmed.splitn(3, '\\');
+    let server = parts.next().unwrap_or("");
+    let share = parts.next().unwrap_or("");
+    let rest = parts.next().unwrap_or("");
+    if !server.is_empty() && !share.is_empty() {
+        let prefix = format!("unc:{}/{}", server.to_lowercase(), share.to_lowercase());
+        (Some(prefix), true, rest)
+    } else {
+        (None, true, trimmed)
+    }
+}
+
+#[cfg(any(windows, test))]
+fn parse_drive_or_plain(input: &str) -> (Option<String>, bool, &str) {
+    let bytes = input.as_bytes();
+    if bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' {
+        let drive = (bytes[0] as char).to_ascii_lowercase();
+        let after_colon = &input[2..];
+        let rooted = after_colon.starts_with('\\');
+        return (Some(format!("disk:{drive}")), rooted, after_colon);
+    }
+    let rooted = input.starts_with('\\');
+    (None, rooted, input)
+}
+
+#[cfg(any(windows, test))]
+fn strip_windows_prefix_str(base: &str, full: &str) -> Option<String> {
+    let parsed_base = parse_windows_path(base);
+    let parsed_full = parse_windows_path(full);
+    if parsed_base.prefix != parsed_full.prefix || parsed_base.rooted != parsed_full.rooted {
+        return None;
+    }
+    if parsed_full.components.len() <= parsed_base.components.len() {
+        return None;
+    }
+    for (b_comp, f_comp) in parsed_base
+        .components
+        .iter()
+        .zip(parsed_full.components.iter())
+    {
+        if b_comp.to_lowercase() != f_comp.to_lowercase() {
+            return None;
+        }
+    }
+    let rel = parsed_full.components[parsed_base.components.len()..].join("/");
+    (!rel.is_empty()).then_some(rel)
 }
 
 fn file_mtime_info(path: &Path) -> (i64, DateTime<Utc>) {
@@ -1391,4 +1530,39 @@ fn sha256_hex(data: &[u8]) -> String {
         out.push_str(&format!("{b:02x}"));
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::strip_windows_prefix_str;
+
+    #[test]
+    fn strip_windows_prefix_handles_case_and_unc_verbatim_prefixes() {
+        assert_eq!(
+            strip_windows_prefix_str(
+                r"c:\users\Alice\Workspace",
+                r"\\?\C:\Users\alice\workspace\memory\Note.md"
+            ),
+            Some("memory/Note.md".to_string())
+        );
+        assert_eq!(
+            strip_windows_prefix_str(
+                r"\\?\C:\Users\Alice\Workspace\",
+                r"C:/Users/Alice/Workspace/MEMORY.md"
+            ),
+            Some("MEMORY.md".to_string())
+        );
+        assert_eq!(
+            strip_windows_prefix_str(
+                r"\\server\share\ws",
+                r"\\?\UNC\SERVER\Share\ws\memory\2026-12-04.md"
+            ),
+            Some("memory/2026-12-04.md".to_string())
+        );
+        assert_eq!(
+            strip_windows_prefix_str(r"C:\ws", r"C:\ws2\MEMORY.md"),
+            None
+        );
+        assert_eq!(strip_windows_prefix_str(r"C:\ws", r"C:\ws"), None);
+    }
 }
