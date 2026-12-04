@@ -1,0 +1,14 @@
+[request]
+method = "POST"
+path = "/api/chats"
+body = '{"id":"chat-parity-001","storage_id":"chat-parity-001","name":"Parity Test Chat","session_id":"console:parity-user","user_id":"parity-user","channel":"console"}'
+
+[request.headers]
+Content-Type = "application/json"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"

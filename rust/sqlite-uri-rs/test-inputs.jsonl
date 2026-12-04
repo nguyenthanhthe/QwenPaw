@@ -1,0 +1,32 @@
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/history.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/history ?#%.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": {"$bytes": [47, 116, 109, 112, 47, 104, 105, 115, 116, 111, 114, 121, 45, 255, 46, 100, 98]}}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "C:\\Users\\runneradmin\\history.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\C:\\Users\\runneradmin\\history.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\C:\\记忆 #%.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\server\\share\\history.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\UNC\\server\\share\\history.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\unc\\server\\share\\history.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "history.db"}, "ro"]}
+{"fn": "sqlite_uri", "args": [{"$path": "logs\\history.db"}, "ro"]}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\Volume{dad3333c-0000-0000-0000-500600000000}\\history.db"}, "ro"]}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\GLOBALROOT\\Device\\HarddiskVolume3\\history.db"}, "ro"]}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\volume{lower-case-guid}\\history.db"}, "ro"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn0/history.db"}, "ro"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn0/history.db"}, "rwc"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn1/history.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn1/history.db"}, "rwc"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn2/history.db"}, "rwc"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/记忆 #%.db"}, "rwc"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/记忆 #%.db"}, "ro"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/记忆 #%.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/snapshot #%.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/worker snapshot #%.db"}, "ro"]}
+{"fn": "sqlite_uri", "args": [{"$path": {"$bytes": [47, 116, 109, 112, 47, 112, 121, 116, 101, 115, 116, 45, 111, 102, 45, 97, 110, 116, 105, 103, 114, 97, 118, 105, 116, 121, 47, 112, 121, 116, 101, 115, 116, 45, 53, 47, 116, 101, 115, 116, 95, 104, 105, 115, 116, 111, 114, 121, 95, 99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 115, 95, 115, 117, 112, 112, 111, 49, 47, 104, 105, 115, 116, 111, 114, 121, 45, 255, 46, 100, 98]}}, "rwc"]}
+{"fn": "sqlite_uri", "args": [{"$path": {"$bytes": [47, 116, 109, 112, 47, 112, 121, 116, 101, 115, 116, 45, 111, 102, 45, 97, 110, 116, 105, 103, 114, 97, 118, 105, 116, 121, 47, 112, 121, 116, 101, 115, 116, 45, 53, 47, 116, 101, 115, 116, 95, 104, 105, 115, 116, 111, 114, 121, 95, 99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 115, 95, 115, 117, 112, 112, 111, 49, 47, 104, 105, 115, 116, 111, 114, 121, 45, 255, 46, 100, 98]}}, "ro"]}
+{"fn": "sqlite_uri", "args": [{"$path": {"$bytes": [47, 116, 109, 112, 47, 112, 121, 116, 101, 115, 116, 45, 111, 102, 45, 97, 110, 116, 105, 103, 114, 97, 118, 105, 116, 121, 47, 112, 121, 116, 101, 115, 116, 45, 53, 47, 116, 101, 115, 116, 95, 104, 105, 115, 116, 111, 114, 121, 95, 99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 115, 95, 115, 117, 112, 112, 111, 49, 47, 104, 105, 115, 116, 111, 114, 121, 45, 255, 46, 100, 98]}}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo1/snapshot #%.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo1/worker snapshot #%.db"}, "ro"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_maintenance_open_0/missing.db"}, "rw"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_standalone_recall_and_bac0/history #%.db"}, "rwc"]}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_standalone_recall_and_bac0/snapshot.db"}, "ro"]}

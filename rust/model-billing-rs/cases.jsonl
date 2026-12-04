@@ -1,0 +1,284 @@
+{"fn": "normalize_pricing", "args": [0], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [true], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": ["x"], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [[]], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [["a", 1]], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [{"a": "b"}], "ok": {"a": "b"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"a": {"b": "c"}}], "ok": {"a": "{'b': 'c'}"}, "post": true}
+{"fn": "normalize_pricing", "args": [null], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [{}], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": {"zebra": "1", "apple": "2", "10": "3", "2": "4", "é": "5", "Apple": "6"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": {"n": "9007199254740993", "f": "1e+21", "t": "0.1", "neg": "-7"}, "post": true}
+{"fn": "normalize_pricing", "args": [[3, 1, 2]], "ok": {}, "post": true}
+{"fn": "classify_pricing", "args": [{}, "x"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": {"b": "c"}}, ["a", 1]], "error": "TypeError: conversion from dict to Decimal is not supported", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "ab", "ünï": "a..b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "a.b.c", "ünï": "﻿boma..b"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "hello world", "title": "{name} has {count} items", "10": "tab\tseparatedhello world"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "İstanbul", "b": "src/a/b.ts"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "a.b.c", "home": "a..b"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"b": "ünïcödé", "10": "straße", "2": "a😀b😀c😀"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "  padded  ünïcödé", "2": "﻿boma😀b😀c"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": ["x", {"a": {"b": "c"}}], "error": "AttributeError: 'str' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"10": "  padded  "}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": {"b": "c"}}, {"a": "b"}], "error": "TypeError: conversion from dict to Decimal is not supported", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "a..b", "😀": "key_name-1"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "ab", "a": "😀hello world"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "日本語のテキスト", "nav": "ünïcödé", "10": "Hello World"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"10": "straßens:key.path", "2": "ab", "😀": "a😀b😀c"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "﻿bom﻿bom"}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "key_name-1"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"title": "src/a/b.ts"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"10": "a:b:cΣΊΣΥΦΟΣ"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": ".leading", "😀": "trailing."}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "😀日本語のテキスト"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"b": ":", "a.b": "straße"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "", "10": "", "a": "straße"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"b": "😀"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "{name} has {count} items", "nav": "hello world", "home": "a.b.c"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "😀"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "hello", "home": "日本語のテキスト"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "日本語のテキスト", "nav": ".leading"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "emoji 👍🏽 mix", "a.b": "trailing.a:b:c", "home": "éa.b.c"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": ["x", null], "error": "AttributeError: 'str' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "./x/**/*.json", "b": "ab"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [0, "x"], "error": "AttributeError: 'int' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "日本語のテキスト", "b": "ünïcödé"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"b": "a:b:cstraße", "ünï": "straße", "2": "ünïcödéa.b.c"}, "x"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "abc"}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "ünïcödéemoji 👍🏽 mix"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": ".leading"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "a..b", "a.b": "日本語のテキスト", "😀": "﻿bom"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "Hello World"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "a😀b😀c", "ünï": "é"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "  padded  abc", "2": "line1\nline2"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "a", "title": "﻿bom", "😀": "a"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"b": "a.b.cstraße", "2": ".leading"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "﻿bom"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "src/a/b.ts", "a": "日本語のテキスト", "ünï": "ΣΊΣΥΦΟΣ"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "b"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [[], {"$undefined": true}], "error": "AttributeError: 'list' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "a😀b😀c"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [[], {}], "error": "AttributeError: 'list' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "Hello World"}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"b": ":", "2": "İstanbul", "10": "straße"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "./x/**/*.json", "title": "Hello Worldünïcödé", "a": "ünïcödé"}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"home": ".leading", "a": "emoji 👍🏽 mix"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "é"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "a..b", "home": "a..b", "nav": "a..b"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "a.b.c", "😀": ".leading", "home": "a.b.c"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "key_name-1ab"}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "trailing."}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"b": "a:b:c"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "é", "home": "line1\nline2straße", "title": "﻿bom"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "İstanbul"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "ab"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "line1\nline2", "nav": "a:b:c", "😀": "ΣΊΣΥΦΟΣ:"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "é", "ünï": "  padded  "}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [["a", 1], {}], "error": "AttributeError: 'list' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [["a", 1], {"a": {"b": "c"}}], "error": "AttributeError: 'list' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"b": "﻿bomé", "nav": "HELLOHello World", "a.b": "ΣΊΣΥΦΟΣ"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"title": "  padded  ", "home": "./x/**/*.json"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "", "😀": "HELLO﻿bom"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "hello", "a.b": "HELLO"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "Hello World", "home": "a..b"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": ".leading"}, "x"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": ["x", {"$undefined": true}], "error": "AttributeError: 'str' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"title": "a.b.c./x/**/*.json", "10": "src/a/b.ts"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [[], ["a", 1]], "error": "AttributeError: 'list' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "ΣΊΣΥΦΟΣ", "b": "  padded  ", "2": "HELLO"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"b": "emoji 👍🏽 mix"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "key_name-1", "a.b": "straßetab\tseparated"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "hello", "home": "ünïcödéstraße", "a.b": "İstanbul"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [[], "x"], "error": "AttributeError: 'list' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"title": "tab\tseparated", "nav": "key_name-1hello world"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "emoji 👍🏽 mixab"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": ["x", []], "error": "AttributeError: 'str' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [0, {"a": {"b": "c"}}], "error": "AttributeError: 'int' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "a😀b😀c", "😀": "ΣΊΣΥΦΟΣ"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "straße", "b": "é"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"title": ".leadingHello World", "home": "﻿bom"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "trailing.", "10": "abc"}, "x"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"title": "a😀b😀c", "home": "./x/**/*.json"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "src/a/b.ts", "home": "a😀b😀c"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "line1\nline2"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "hello", "a": "key_name-1"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"10": "İstanbul"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "ab", "a.b": "{name} has {count} items", "2": "key_name-1"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"title": "emoji 👍🏽 mix", "a.b": "İstanbul"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "﻿bom"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"10": "Hello World", "home": "straße"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "line1\nline2"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "key_name-1", "a.b": "{name} has {count} items"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"b": "ns:key.patha..b", "nav": "emoji 👍🏽 mix"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "﻿bom.leading"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "ΣΊΣΥΦΟΣ", "home": "a.b.c"}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "./x/**/*.json"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "ΣΊΣΥΦΟΣ", "b": "emoji 👍🏽 mix"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "./x/**/*.json"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": {"b": "c"}}, true], "error": "TypeError: conversion from dict to Decimal is not supported", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "HELLO"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"title": "straßea..b", "2": "tab\tseparated"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "a.b.c"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "ΣΊΣΥΦΟΣ😀", "😀": "ns:key.path", "nav": "emoji 👍🏽 mix"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "ΣΊΣΥΦΟΣ", "nav": "src/a/b.ts"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "a😀b😀cünïcödé"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": ".leading"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"title": "ns:key.path"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": ".leadingab"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [[]], "error": "AttributeError: 'list' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "😀"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": {"b": "c"}}, "x"], "error": "TypeError: conversion from dict to Decimal is not supported", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "a:b:c"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"10": "straßea😀b😀c", "home": "﻿bom", "a.b": "hello world"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [true, 0], "error": "AttributeError: 'bool' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "straße"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "aé", "nav": "{name} has {count} items", "home": "ΣΊΣΥΦΟΣ"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": ".leading"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "İstanbulHELLO"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "a.b.c", "😀": "hello"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [null, {"$undefined": true}], "error": "AttributeError: 'NoneType' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "src/a/b.ts日本語のテキスト"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "key_name-1", "ünï": "ab"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "./x/**/*.json"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "b"}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"title": "./x/**/*.json"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "src/a/b.ts", "nav": "ab"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": ["x", {"a": "b"}], "error": "AttributeError: 'str' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}], "error": "TypeError: conversion from dict to Decimal is not supported", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "a😀b😀c", "ünï": "{name} has {count} items", "a.b": ".leading{name} has {count} items"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": ":"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "b"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "é", "a.b": "😀", "10": "hello"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "", "a.b": ":line1\nline2"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"10": "asrc/a/b.ts", "b": "a..b"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "  padded  "}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"title": "ns:key.path😀", "a.b": "tab\tseparated", "nav": "ΣΊΣΥΦΟΣ"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "Hello World", "😀": "a😀b😀chello world"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"b": "a"}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "ns:key.path", "ünï": "a", "title": "ΣΊΣΥΦΟΣ"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "hello"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "a..bΣΊΣΥΦΟΣ", "10": "﻿bom"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "a", "home": "tab\tseparated.leading"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "", "ünï": "{name} has {count} items"}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "hello worldünïcödé"}, "x"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "straße", "b": "./x/**/*.json", "ünï": "😀straße"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "ünïcödé"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "{name} has {count} items", "a.b": "a.b.c日本語のテキスト"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [true, {"$undefined": true}], "error": "AttributeError: 'bool' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"10": "ns:key.path"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "line1\nline2ab", "a": "hello world"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"title": "﻿bom"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "é", "ünï": "tab\tseparated"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "key_name-1trailing."}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "HELLO", "b": "hellohello world"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "Hello World", "a.b": "  padded  😀"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "tab\tseparated"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "./x/**/*.json", "ünï": "aİstanbul"}, 0], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "ab", "home": "Hello World"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "ab"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"10": ":", "nav": "trailing.", "a": "  padded  "}, "x"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "﻿bom"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "ab"}, {"a": {"b": "c"}}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [0, {}], "error": "AttributeError: 'int' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "a{name} has {count} items", "😀": "{name} has {count} items", "10": "a.b.c"}, "x"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "a", "nav": "a..b", "😀": "a:b:c"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "ΣΊΣΥΦΟΣ", "😀": "a.b.c", "b": "😀"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "a..b", "2": "İstanbul"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "a:b:c"}, {}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "😀", "a.b": ":", "ünï": "tab\tseparated"}, "x"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [0, ["a", 1]], "error": "AttributeError: 'int' object has no attribute 'items'", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "{name} has {count} items"}, ["a", 1]], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": {"b": "c"}}, null], "error": "TypeError: conversion from dict to Decimal is not supported", "post": true}
+{"fn": "classify_pricing", "args": [{"nav": "a", "title": "a:b:c", "a.b": "a.b.c"}, "x"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a": "ab"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"2": "{name} has {count} items", "b": "﻿bom😀"}, {"$undefined": true}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"a.b": "line1\nline2😀", "b": "emoji 👍🏽 mix"}, "x"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"😀": "emoji 👍🏽 mix", "b": "日本語のテキスト", "a.b": "src/a/b.ts"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "aa..b"}, []], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"home": "emoji 👍🏽 mix", "a.b": "abns:key.path"}, "x"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"b": "ΣΊΣΥΦΟΣ"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"ünï": "😀", "a.b": "src/a/b.ts", "10": "Hello World"}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"10": "src/a/b.ts", "😀": "{name} has {count} items", "2": "line1\nline2"}, {"a": "b"}], "ok": "unknown", "post": true}
+{"fn": "normalize_pricing", "args": [null], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [0], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [42], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [-3.14], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [true], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [false], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": ["0"], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [""], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [[]], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [["prompt", "0"]], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [{}], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [{"prompt": "0", "completion": "0"}], "ok": {"prompt": "0", "completion": "0"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"prompt": 0, "completion": 0.001, "request": null}], "ok": {"prompt": "0", "completion": "0.001"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"prompt": null, "completion": null}], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [{"prompt": true, "completion": false}], "ok": {"prompt": "True", "completion": "False"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"prompt": 1.0, "completion": 0.0, "neg": -0.0}], "ok": {"prompt": "1.0", "completion": "0.0", "neg": "-0.0"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"prompt": 1e-05, "completion": 0.0001, "big": 1e+16, "mid": 1000000000000000.0}], "ok": {"prompt": "1e-05", "completion": "0.0001", "big": "1e+16", "mid": "1000000000000000.0"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"prompt": -1e-05, "completion": 0.00012345, "tiny": 5e-324}], "ok": {"prompt": "-1e-05", "completion": "0.00012345", "tiny": "5e-324"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"prompt": 1234567890123456, "completion": 12345678901234567}], "ok": {"prompt": "1234567890123456", "completion": "12345678901234567"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"prompt": "0.0005", "discount": 0.5, "image": 0}], "ok": {"prompt": "0.0005", "discount": "0.5", "image": "0"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"prompt": [1, "a", true, null], "nested": {"x": 1, "y": "hi"}}], "ok": {"prompt": "[1, 'a', True, None]", "nested": "{'x': 1, 'y': 'hi'}"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"a": 0.1, "b": 0.30000000000000004, "c": -7.5}], "ok": {"a": "0.1", "b": "0.30000000000000004", "c": "-7.5"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"$dict": [[1, 2], [true, false], [null, "x"], ["k", null]]}], "ok": {"1": "False", "None": "x"}, "post": true}
+{"fn": "normalize_pricing", "args": [{"$tuple": ["a", "b"]}], "ok": {}, "post": true}
+{"fn": "normalize_pricing", "args": [{"$set": ["a"]}], "ok": {}, "post": true}
+{"fn": "classify_pricing", "args": [{}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "1"}, true], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0", "request": "1"}, null], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "NaN", "completion": "0"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "-1", "completion": "-1"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "Infinity", "completion": "0"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "-Infinity", "completion": "0"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "sNaN", "completion": "0"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "Inf", "completion": "0"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{}, false], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0", "discount": "0.5"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0", "discount": "invalid"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0", "discount": "-5"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "-0", "completion": "-0.0"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0.00000000000000000001", "completion": "0"}, null], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": " 0.0 ", "completion": "+0e5"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "1_000", "completion": "0"}, null], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0_0", "completion": "0.0_0"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "1__0", "completion": "0"}, null], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "_0", "completion": "0"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0_", "completion": "0"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": ".5", "completion": "0"}, null], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "5.", "completion": "0"}, null], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": ".", "completion": "0"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "abc", "completion": "0"}, true], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "abc", "completion": "0.1"}, true], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "abc", "completion": "0"}, false], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0"}, 0], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0"}, 1], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0"}, "true"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0"}, "false"], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "", "completion": "0"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0", "extra": "-0.001"}, null], "ok": "unknown", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0", "extra": "0"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0", "extra": "0.00001"}, null], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "1e-50", "completion": "0"}, null], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0e-50", "completion": "0e+50"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "1e+1000", "completion": "0"}, null], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0.00", "completion": "0.00", "input_cache_read": "0"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0.00000015", "completion": "0.0000006"}, null], "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0"}, null], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0"}], "ok": "free", "post": true}
+{"fn": "classify_pricing", "args": [{"prompt": "0", "completion": "0"}], "kwargs": {"free_flag": false}, "ok": "paid", "post": true}
+{"fn": "classify_pricing", "args": [{}], "kwargs": {"free_flag": true}, "ok": "free", "post": true}

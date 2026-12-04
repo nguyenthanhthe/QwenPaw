@@ -1,0 +1,97 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/envs/registry.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "env_registry_rs",
+  "exports": [
+    {
+      "name": "env_key_identity",
+      "file": "src/qwenpaw/envs/registry.py",
+      "line": 180,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_internal_env_key",
+      "file": "src/qwenpaw/envs/registry.py",
+      "line": 185,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_bootstrap_protected_env_key",
+      "file": "src/qwenpaw/envs/registry.py",
+      "line": 190,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "validate_unique_env_keys",
+      "file": "src/qwenpaw/envs/registry.py",
+      "line": 195,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "validate_env_key",
+      "file": "src/qwenpaw/envs/registry.py",
+      "line": 208,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "validate_env_value",
+      "file": "src/qwenpaw/envs/registry.py",
+      "line": 224,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "is_managed_control_key",
+      "file": "src/qwenpaw/envs/registry.py",
+      "line": 244,
+      "reason": "kept on request"
+    },
+    {
+      "name": "EnvVarSpec",
+      "file": "src/qwenpaw/envs/registry.py",
+      "line": 24,
+      "reason": "class: `@property` method `editable`, decorated with `@dataclass`, public class attribute `default`, public class attribute `key`, public class attribute `mutability`, public class attribute `readonly_reason_code`, public class attribute `validator`, public class attribute `value_type`"
+    }
+  ]
+}

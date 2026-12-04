@@ -1,0 +1,92 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/providers/tool_tag_parser.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "tool-tag-parser-rs",
+  "exports": [
+    {
+      "name": "text_contains_think_tag",
+      "file": "src/qwenpaw/providers/tool_tag_parser.py",
+      "line": 278,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extract_thinking_from_text",
+      "file": "src/qwenpaw/providers/tool_tag_parser.py",
+      "line": 283,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "TextWithThinking",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "text_contains_tool_call_tag",
+      "file": "src/qwenpaw/providers/tool_tag_parser.py",
+      "line": 315,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "parse_tool_calls_from_text",
+      "file": "src/qwenpaw/providers/tool_tag_parser.py",
+      "line": 320,
+      "reason": "generates non-deterministic uuid4 call IDs"
+    },
+    {
+      "name": "TextWithThinking",
+      "file": "src/qwenpaw/providers/tool_tag_parser.py",
+      "line": 76,
+      "reason": "class: decorated with `@dataclass`, public class attribute `has_open_tag`, public class attribute `remaining_text`, public class attribute `thinking`"
+    },
+    {
+      "name": "ParsedToolCall",
+      "file": "src/qwenpaw/providers/tool_tag_parser.py",
+      "line": 89,
+      "reason": "class: decorated with `@dataclass`, public class attribute `arguments`, public class attribute `id`, public class attribute `name`, public class attribute `raw_arguments`"
+    },
+    {
+      "name": "TextWithToolCalls",
+      "file": "src/qwenpaw/providers/tool_tag_parser.py",
+      "line": 99,
+      "reason": "class: decorated with `@dataclass`, public class attribute `has_open_tag`, public class attribute `partial_tool_text`, public class attribute `text_after`, public class attribute `text_before`, public class attribute `tool_calls`"
+    }
+  ],
+  "end_state": "scaffold"
+}

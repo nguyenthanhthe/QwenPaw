@@ -1,0 +1,23 @@
+# Build artifacts & caches
+target/
+*/target/
+crates/*/target/
+app/target/
+
+# Compiled PyO3 native extensions
+**/_native*.so
+**/_native*.pyd
+**/_native*.dylib
+**/*.so
+**/*.pyd
+**/*.dylib
+
+# Transient rust-anything locks & scratch dirs
+.app-record/
+**/.rust-anything/recording.lock
+**/.rust-anything/
+
+# Python caches & virtualenvs
+__pycache__/
+*.pyc
+.venv/

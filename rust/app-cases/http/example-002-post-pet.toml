@@ -1,0 +1,14 @@
+[request]
+method = "POST"
+path = "/pet"
+body = '{"pet_id":"snowpaw"}'
+
+[request.headers]
+Content-Type = "application/json"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"

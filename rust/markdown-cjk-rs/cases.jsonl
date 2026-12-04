@@ -1,0 +1,394 @@
+{"fn": "normalize_cjk_emphasis", "args": ["a"], "ok": "a", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["straßeabc"], "ok": "straßeabc", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ns:key.pathİstanbul"], "ok": "ns:key.pathİstanbul", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ab"], "ok": "ab", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["hello"], "ok": "hello", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["./x/**/*.json"], "ok": "./x/**/*.json", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["{name} has {count} items"], "ok": "{name} has {count} items", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a:b:cİstanbul"], "ok": "a:b:cİstanbul", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a..b"], "ok": "a..b", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["line1\nline2"], "ok": "line1\nline2", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a.b.c"], "ok": "a.b.c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["hello world﻿bom"], "ok": "hello world﻿bom", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [":ns:key.path"], "ok": ":ns:key.path", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["😀"], "ok": "😀", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["hello world"], "ok": "hello world", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ünïcödéab"], "ok": "ünïcödéab", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ünïcödé"], "ok": "ünïcödé", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["HELLO"], "ok": "HELLO", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["HELLOsrc/a/b.ts"], "ok": "HELLOsrc/a/b.ts", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["日本語のテキスト"], "ok": "日本語のテキスト", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["straße"], "ok": "straße", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["trailing."], "ok": "trailing.", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a:b:c./x/**/*.json"], "ok": "a:b:c./x/**/*.json", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a:b:c"], "ok": "a:b:c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["src/a/b.ts"], "ok": "src/a/b.ts", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["line1\nline2a😀b😀c"], "ok": "line1\nline2a😀b😀c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [""], "ok": "", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["日本語のテキストab"], "ok": "日本語のテキストab", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["  padded  "], "ok": "  padded  ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ns:key.path"], "ok": "ns:key.path", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["İstanbul"], "ok": "İstanbul", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["é"], "ok": "é", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ns:key.path:"], "ok": "ns:key.path:", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [":"], "ok": ":", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["  padded    padded  "], "ok": "  padded    padded  ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["Hello World"], "ok": "Hello World", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["Hello Worldabc"], "ok": "Hello Worldabc", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["trailing.emoji 👍🏽 mix"], "ok": "trailing.emoji 👍🏽 mix", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ns:key.pathhello world"], "ok": "ns:key.pathhello world", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["﻿bom"], "ok": "﻿bom", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["abc"], "ok": "abc", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["src/a/b.ts  padded  "], "ok": "src/a/b.ts  padded  ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["é日本語のテキスト"], "ok": "é日本語のテキスト", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a😀b😀c"], "ok": "a😀b😀c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [".leading"], "ok": ".leading", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["src/a/b.tstab\tseparated"], "ok": "src/a/b.tstab\tseparated", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ünïcödékey_name-1"], "ok": "ünïcödékey_name-1", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["tab\tseparated"], "ok": "tab\tseparated", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a.b.c  padded  "], "ok": "a.b.c  padded  ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["Hello World{name} has {count} items"], "ok": "Hello World{name} has {count} items", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["key_name-1"], "ok": "key_name-1", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["日本語のテキスト.leading"], "ok": "日本語のテキスト.leading", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["  padded  a😀b😀c"], "ok": "  padded  a😀b😀c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["abcab"], "ok": "abcab", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a😀b😀cemoji 👍🏽 mix"], "ok": "a😀b😀cemoji 👍🏽 mix", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [".leadinga:b:c"], "ok": ".leadinga:b:c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["tab\tseparatedHello World"], "ok": "tab\tseparatedHello World", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["helloab"], "ok": "helloab", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a:b:cab"], "ok": "a:b:cab", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a😀b😀cstraße"], "ok": "a😀b😀cstraße", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["akey_name-1"], "ok": "akey_name-1", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ΣΊΣΥΦΟΣİstanbul"], "ok": "ΣΊΣΥΦΟΣİstanbul", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["::"], "ok": "::", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["./x/**/*.jsontab\tseparated"], "ok": "./x/**/*.jsontab\tseparated", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["key_name-1{name} has {count} items"], "ok": "key_name-1{name} has {count} items", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["Hello World:"], "ok": "Hello World:", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["  padded  a..b"], "ok": "  padded  a..b", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["key_name-1line1\nline2"], "ok": "key_name-1line1\nline2", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a😀b😀c日本語のテキスト"], "ok": "a😀b😀c日本語のテキスト", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["hello worlda..b"], "ok": "hello worlda..b", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["😀日本語のテキスト"], "ok": "😀日本語のテキスト", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["tab\tseparatedstraße"], "ok": "tab\tseparatedstraße", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["emoji 👍🏽 mix./x/**/*.json"], "ok": "emoji 👍🏽 mix./x/**/*.json", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ΣΊΣΥΦΟΣns:key.path"], "ok": "ΣΊΣΥΦΟΣns:key.path", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["straßehello"], "ok": "straßehello", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["./x/**/*.jsonline1\nline2"], "ok": "./x/**/*.jsonline1\nline2", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["line1\nline2ünïcödé"], "ok": "line1\nline2ünïcödé", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["hello worldns:key.path"], "ok": "hello worldns:key.path", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["aa.b.c"], "ok": "aa.b.c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["./x/**/*.jsonHELLO"], "ok": "./x/**/*.jsonHELLO", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["abchello world"], "ok": "abchello world", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["key_name-1key_name-1"], "ok": "key_name-1key_name-1", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["İstanbul./x/**/*.json"], "ok": "İstanbul./x/**/*.json", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["tab\tseparatedns:key.path"], "ok": "tab\tseparatedns:key.path", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["aHello World"], "ok": "aHello World", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["src/a/b.tsabc"], "ok": "src/a/b.tsabc", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["日本語のテキストa:b:c"], "ok": "日本語のテキストa:b:c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ünïcödé.leading"], "ok": "ünïcödé.leading", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["./x/**/*.jsonİstanbul"], "ok": "./x/**/*.jsonİstanbul", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["src/a/b.tsns:key.path"], "ok": "src/a/b.tsns:key.path", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["./x/**/*.jsoné"], "ok": "./x/**/*.jsoné", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ΣΊΣΥΦΟΣline1\nline2"], "ok": "ΣΊΣΥΦΟΣline1\nline2", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["aba.b.c"], "ok": "aba.b.c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["😀./x/**/*.json"], "ok": "😀./x/**/*.json", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["trailing../x/**/*.json"], "ok": "trailing../x/**/*.json", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["😀a:b:c"], "ok": "😀a:b:c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["﻿bomemoji 👍🏽 mix"], "ok": "﻿bomemoji 👍🏽 mix", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["éHello World"], "ok": "éHello World", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["./x/**/*.json😀"], "ok": "./x/**/*.json😀", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["trailing.日本語のテキスト"], "ok": "trailing.日本語のテキスト", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["key_name-1a:b:c"], "ok": "key_name-1a:b:c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a.b.cé"], "ok": "a.b.cé", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["HELLOa.b.c"], "ok": "HELLOa.b.c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["line1\nline2hello world"], "ok": "line1\nline2hello world", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["HELLO﻿bom"], "ok": "HELLO﻿bom", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ΣΊΣΥΦΟΣa:b:c"], "ok": "ΣΊΣΥΦΟΣa:b:c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["./x/**/*.jsontrailing."], "ok": "./x/**/*.jsontrailing.", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["﻿bomΣΊΣΥΦΟΣ"], "ok": "﻿bomΣΊΣΥΦΟΣ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a.b.cab"], "ok": "a.b.cab", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["abca.b.c"], "ok": "abca.b.c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["aba:b:c"], "ok": "aba:b:c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a..btrailing."], "ok": "a..btrailing.", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["line1\nline2./x/**/*.json"], "ok": "line1\nline2./x/**/*.json", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["helloa.b.c"], "ok": "helloa.b.c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["src/a/b.ts﻿bom"], "ok": "src/a/b.ts﻿bom", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["hello worlda"], "ok": "hello worlda", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a😀b😀cé"], "ok": "a😀b😀cé", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a:b:chello"], "ok": "a:b:chello", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["é{name} has {count} items"], "ok": "é{name} has {count} items", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["{name} has {count} items  padded  "], "ok": "{name} has {count} items  padded  ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["Hello Worldsrc/a/b.ts"], "ok": "Hello Worldsrc/a/b.ts", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["HELLOhello world"], "ok": "HELLOhello world", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["  padded  :"], "ok": "  padded  :", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["trailing.é"], "ok": "trailing.é", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["日本語のテキストé"], "ok": "日本語のテキストé", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["tab\tseparatedemoji 👍🏽 mix"], "ok": "tab\tseparatedemoji 👍🏽 mix", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["straßesrc/a/b.ts"], "ok": "straßesrc/a/b.ts", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ab:"], "ok": "ab:", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["é:"], "ok": "é:", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["hello world日本語のテキスト"], "ok": "hello world日本語のテキスト", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a.b.c:"], "ok": "a.b.c:", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["abchello"], "ok": "abchello", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["tab\tseparatedabc"], "ok": "tab\tseparatedabc", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["😀Hello World"], "ok": "😀Hello World", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["abns:key.path"], "ok": "abns:key.path", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["日本語のテキストstraße"], "ok": "日本語のテキストstraße", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["{name} has {count} itemsİstanbul"], "ok": "{name} has {count} itemsİstanbul", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["{name} has {count} itemsabc"], "ok": "{name} has {count} itemsabc", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["İstanbula😀b😀c"], "ok": "İstanbula😀b😀c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a.b.cünïcödé"], "ok": "a.b.cünïcödé", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["İstanbulΣΊΣΥΦΟΣ"], "ok": "İstanbulΣΊΣΥΦΟΣ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["./x/**/*.jsonsrc/a/b.ts"], "ok": "./x/**/*.jsonsrc/a/b.ts", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ünïcödéa"], "ok": "ünïcödéa", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["hellohello"], "ok": "hellohello", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["tab\tseparatedab"], "ok": "tab\tseparatedab", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ΣΊΣΥΦΟΣ﻿bom"], "ok": "ΣΊΣΥΦΟΣ﻿bom", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a:b:cstraße"], "ok": "a:b:cstraße", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a😀b😀ca..b"], "ok": "a😀b😀ca..b", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["日本語のテキストa😀b😀c"], "ok": "日本語のテキストa😀b😀c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["trailing.src/a/b.ts"], "ok": "trailing.src/a/b.ts", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["src/a/b.tshello world"], "ok": "src/a/b.tshello world", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a😀"], "ok": "a😀", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [":key_name-1"], "ok": ":key_name-1", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["tab\tseparateda😀b😀c"], "ok": "tab\tseparateda😀b😀c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["﻿bom日本語のテキスト"], "ok": "﻿bom日本語のテキスト", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["abc.leading"], "ok": "abc.leading", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["straßekey_name-1"], "ok": "straßekey_name-1", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["Hello World  padded  "], "ok": "Hello World  padded  ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ns:key.patha😀b😀c"], "ok": "ns:key.patha😀b😀c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [":emoji 👍🏽 mix"], "ok": ":emoji 👍🏽 mix", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["trailing.a"], "ok": "trailing.a", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a:b:cé"], "ok": "a:b:cé", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a..b😀"], "ok": "a..b😀", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["emoji 👍🏽 mix日本語のテキスト"], "ok": "emoji 👍🏽 mix日本語のテキスト", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["line1\nline2ab"], "ok": "line1\nline2ab", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["line1\nline2HELLO"], "ok": "line1\nline2HELLO", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["trailing.trailing."], "ok": "trailing.trailing.", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["Hello Worldkey_name-1"], "ok": "Hello Worldkey_name-1", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ns:key.pathab"], "ok": "ns:key.pathab", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a😀b😀chello"], "ok": "a😀b😀chello", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["key_name-1trailing."], "ok": "key_name-1trailing.", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ΣΊΣΥΦΟΣab"], "ok": "ΣΊΣΥΦΟΣab", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [".leadingünïcödé"], "ok": ".leadingünïcödé", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["tab\tseparated﻿bom"], "ok": "tab\tseparated﻿bom", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["straßea:b:c"], "ok": "straßea:b:c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["abline1\nline2"], "ok": "abline1\nline2", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["emoji 👍🏽 mixemoji 👍🏽 mix"], "ok": "emoji 👍🏽 mixemoji 👍🏽 mix", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["trailing.hello world"], "ok": "trailing.hello world", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a.b.chello world"], "ok": "a.b.chello world", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["  padded  straße"], "ok": "  padded  straße", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["﻿bom😀"], "ok": "﻿bom😀", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ünïcödé日本語のテキスト"], "ok": "ünïcödé日本語のテキスト", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["emoji 👍🏽 mix  padded  "], "ok": "emoji 👍🏽 mix  padded  ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["tab\tseparated:"], "ok": "tab\tseparated:", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["key_name-1ns:key.path"], "ok": "key_name-1ns:key.path", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["日本語のテキストkey_name-1"], "ok": "日本語のテキストkey_name-1", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["İstanbula:b:c"], "ok": "İstanbula:b:c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["İstanbul  padded  "], "ok": "İstanbul  padded  ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["hellohello world"], "ok": "hellohello world", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ns:key.patha:b:c"], "ok": "ns:key.patha:b:c", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a..ba"], "ok": "a..ba", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [":İstanbul"], "ok": ":İstanbul", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["line1\nline2  padded  "], "ok": "line1\nline2  padded  ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["straße﻿bom"], "ok": "straße﻿bom", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["helloa"], "ok": "helloa", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a😀b😀cΣΊΣΥΦΟΣ"], "ok": "a😀b😀cΣΊΣΥΦΟΣ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [":Hello World"], "ok": ":Hello World", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["héllo wörld"], "ok": "héllo wörld", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["👍🏽 thumbs"], "ok": "👍🏽 thumbs", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["日本語"], "ok": "日本語", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ılık ırmak"], "ok": "ılık ırmak", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["👨‍👩‍👧 family"], "ok": "👨‍👩‍👧 family", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a b"], "ok": "a b", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a😀b"], "ok": "a😀b", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a²b x½ y①"], "ok": "a²b x½ y①", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["aⅠb Ⅻ"], "ok": "aⅠb Ⅻ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a𐐀b 𝐀bc"], "ok": "a𐐀b 𝐀bc", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["कि ٣٤"], "ok": "कि ٣٤", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["Iı İi"], "ok": "Iı İi", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["K K k"], "ok": "K K k", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ſ s S"], "ok": "ſ s S", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["x‍y 👨‍👩‍👧"], "ok": "x‍y 👨‍👩‍👧", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a b c　d"], "ok": "a b c　d", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["١٢٣ ٤٥"], "ok": "١٢٣ ٤٥", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["𝟘𝟙 ²³"], "ok": "𝟘𝟙 ²³", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["snake_case foo-bar o'neil"], "ok": "snake_case foo-bar o'neil", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ǅungla Ǆ"], "ok": "ǅungla Ǆ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["one\r\ntwo threefour"], "ok": "one\r\ntwo threefour", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["café café"], "ok": "café café", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["ΣΑΣ σας ς"], "ok": "ΣΑΣ σας ς", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [""], "ok": "", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["plain ASCII text"], "ok": "plain ASCII text", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["普通中文，没有任何强调标记。"], "ok": "普通中文，没有任何强调标记。", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**粗体。**后文"], "ok": "**粗体**。后文", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["__粗体！__后文"], "ok": "__粗体__！后文", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["*斜体；*後文"], "ok": "*斜体*；後文", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["_斜体：_かな"], "ok": "_斜体_：かな", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["***内容。***后文"], "ok": "***内容***。后文", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["___内容。___后文"], "ok": "___内容___。后文", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["****四星。****后文"], "ok": "****四星。****后文", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["____四下划线。____后文"], "ok": "____四下划线。____后文", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["*****五星。*****后文"], "ok": "*****五星。*****后文", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**后"], "ok": "**内容**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容！**后"], "ok": "**内容**！后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容？**后"], "ok": "**内容**？后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容；**后"], "ok": "**内容**；后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容：**后"], "ok": "**内容**：后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容，**后"], "ok": "**内容**，后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容、**后"], "ok": "**内容**、后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容…**后"], "ok": "**内容**…后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。”**後"], "ok": "**内容**。”後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。’**後"], "ok": "**内容**。’後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。」**後"], "ok": "**内容**。」後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。』**後"], "ok": "**内容**。』後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。】**後"], "ok": "**内容**。】後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。》**後"], "ok": "**内容**。》後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。〉**後"], "ok": "**内容**。〉後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。）**後"], "ok": "**内容**。）後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。〕**後"], "ok": "**内容**。〕後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。］**後"], "ok": "**内容**。］後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容！？…”）**后"], "ok": "**内容**！？…”）后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容」**后"], "ok": "**内容」**后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**⺀"], "ok": "**内容**。⺀", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**⻿"], "ok": "**内容**。⻿", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**々"], "ok": "**内容**。々", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**〇"], "ok": "**内容**。〇", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**〡"], "ok": "**内容**。〡", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**〩"], "ok": "**内容**。〩", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**〸"], "ok": "**内容**。〸", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**〻"], "ok": "**内容**。〻", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ぁ"], "ok": "**内容**。ぁ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**あ"], "ok": "**内容**。あ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ゖ"], "ok": "**内容**。ゖ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ゝ"], "ok": "**内容**。ゝ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ゟ"], "ok": "**内容**。ゟ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ァ"], "ok": "**内容**。ァ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ア"], "ok": "**内容**。ア", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ヺ"], "ok": "**内容**。ヺ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ヽ"], "ok": "**内容**。ヽ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ヿ"], "ok": "**内容**。ヿ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ㇰ"], "ok": "**内容**。ㇰ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ㇿ"], "ok": "**内容**。ㇿ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ｦ"], "ok": "**内容**。ｦ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ﾝ"], "ok": "**内容**。ﾝ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**㐀"], "ok": "**内容**。㐀", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**䶿"], "ok": "**内容**。䶿", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**一"], "ok": "**内容**。一", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**后"], "ok": "**内容**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**鿿"], "ok": "**内容**。鿿", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**豈"], "ok": "**内容**。豈", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**﫿"], "ok": "**内容**。﫿", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ᄀ"], "ok": "**内容**。ᄀ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ᇿ"], "ok": "**内容**。ᇿ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**㄰"], "ok": "**内容**。㄰", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**㆏"], "ok": "**内容**。㆏", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ꥠ"], "ok": "**内容**。ꥠ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**꥿"], "ok": "**内容**。꥿", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**가"], "ok": "**内容**。가", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**한"], "ok": "**内容**。한", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**힣"], "ok": "**内容**。힣", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ힰ"], "ok": "**内容**。ힰ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**퟿"], "ok": "**内容**。퟿", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**𠀀"], "ok": "**内容**。𠀀", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**𪛟"], "ok": "**内容**。𪛟", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**𪜀"], "ok": "**内容**。𪜀", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**𮯯"], "ok": "**内容**。𮯯", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**丽"], "ok": "**内容**。丽", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**𯨟"], "ok": "**内容**。𯨟", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**⹿"], "ok": "**内容。**⹿", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**⼀"], "ok": "**内容。**⼀", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**　"], "ok": "**内容。**　", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**぀"], "ok": "**内容。**぀", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**゗"], "ok": "**内容。**゗", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**゠"], "ok": "**内容。**゠", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**䷿"], "ok": "**内容。**䷿", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**ꀀ"], "ok": "**内容。**ꀀ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**힤"], "ok": "**内容。**힤", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**🿿"], "ok": "**内容。**🿿", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**𪛠"], "ok": "**内容。**𪛠", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**𮯰"], "ok": "**内容。**𮯰", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**𯨠"], "ok": "**内容。**𯨠", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**a"], "ok": "**内容。**a", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。** "], "ok": "**内容。** ", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**1"], "ok": "**内容。**1", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**。"], "ok": "**内容。**。", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**甲。**乙 __丙！__丁 *戊？*己"], "ok": "**甲**。乙 __丙__！丁 *戊*？己", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**外层 *内层。*后续**"], "ok": "**外层 *内层*。后续**", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["__外层 *内层！*后续__"], "ok": "__外层 *内层*！后续__", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**外层 *内层。**后续"], "ok": "**外层 *内层。**后续", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容.**后"], "ok": "**内容.**后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**latin"], "ok": "**内容。**latin", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。** 后"], "ok": "**内容。** 后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["plain 中文。**后"], "ok": "plain 中文。**后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**已经规范**。后"], "ok": "**已经规范**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["outside **正文。**后\n```markdown\n**代码。**后\n```\n~~~\n__代码！__後\n~~~\ninline `**代码。**后` end\n    *缩进代码；*後\n\t_缩进代码：_かな"], "ok": "outside **正文**。后\n```markdown\n**代码。**后\n```\n~~~\n__代码！__後\n~~~\ninline `**代码。**后` end\n    *缩进代码；*後\n\t_缩进代码：_かな", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["   ```py\n**代码。**后\n   ```   \t\n**外。**后"], "ok": "   ```py\n**代码。**后\n   ```   \t\n**外**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["    ```py\n**缩进。**后\n```"], "ok": "    ```py\n**缩进**。后\n```", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["```foo`bar\n**不是围栏。**后\n```"], "ok": "```foo`bar\n**不是围栏。**后\n```", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["~~~foo`bar\n**波浪围栏。**后\n~~~"], "ok": "~~~foo`bar\n**波浪围栏。**后\n~~~", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["````\n```\n**四反引号内。**后\n````\n**外。**后"], "ok": "````\n```\n**四反引号内。**后\n````\n**外**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["```\n**未闭合。**后\n``` extra\n**仍在围栏。**后"], "ok": "```\n**未闭合。**后\n``` extra\n**仍在围栏。**后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["before\n```md\n**代码。**后\n"], "ok": "before\n```md\n**代码。**后\n", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["before `code **示例。**后\nand more __示例！__後"], "ok": "before `code **示例。**后\nand more __示例！__後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["before ``code ` **示例。**后`` after **真。**后"], "ok": "before ``code ` **示例。**后`` after **真**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["before `unclosed\n    indented\n**后。**文"], "ok": "before `unclosed\n    indented\n**后。**文", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["\\`not inline **修。**后`"], "ok": "\\`not inline **修**。后`", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["\\\\`inline **不修。**后` **修。**后"], "ok": "\\\\`inline **不修。**后` **修**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["before `code \\` still code` **修。**后"], "ok": "before `code \\` still code` **修**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**`code`。**后"], "ok": "**`code`**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容`。`**后"], "ok": "**内容`。`**后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["\\**内容。**后"], "ok": "\\**内容。**后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["\\\\**内容。**后"], "ok": "\\\\**内容**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["\\\\\\**内容。**后"], "ok": "\\\\\\**内容。**后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。\\**后"], "ok": "**内容。\\**后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容\\\\。**后"], "ok": "**内容\\\\**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。\\\\**后"], "ok": "**内容。\\\\**后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**甲\n\n乙。**丙"], "ok": "**甲\n\n乙。**丙", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**甲\n   \t \n乙。**丙"], "ok": "**甲\n   \t \n乙。**丙", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**甲\n    code\n乙。**丙"], "ok": "**甲\n    code\n乙。**丙", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**甲\n```\ncode\n```\n乙。**丙"], "ok": "**甲\n```\ncode\n```\n乙。**丙", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**甲。**乙\r\n__丙！__丁\r\n"], "ok": "**甲**。乙\r\n__丙__！丁\r\n", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**甲。**乙\r\n\r\n__丙！__丁\r"], "ok": "**甲**。乙\r\n\r\n__丙__！丁\r", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**后 *未闭合"], "ok": "**内容**。后 *未闭合", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**甲。**乙 **未闭合"], "ok": "**甲**。乙 **未闭合", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["*未闭合 **甲。**乙"], "ok": "*未闭合 **甲**。乙", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**未闭合。后"], "ok": "**未闭合。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["_未闭合！後"], "ok": "_未闭合！後", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["结尾 **"], "ok": "结尾 **", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["*"], "ok": "*", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**"], "ok": "**", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["***"], "ok": "***", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["_"], "ok": "_", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["__"], "ok": "__", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["___"], "ok": "___", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a_内容。_后"], "ok": "a_内容。_后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a_内容_b"], "ok": "a_内容_b", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["中文_内容。_后"], "ok": "中文_内容。_后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["(_内容。_)后"], "ok": "(_内容。_)后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["$_内容。_后"], "ok": "$_内容_。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["😀_内容。_后"], "ok": "😀_内容_。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a__内容。__后"], "ok": "a__内容。__后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [".__内容。__后"], "ok": ".__内容__。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": [" **内容。**后"], "ok": " **内容**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["　**内容。**后"], "ok": "　**内容**。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**　内容。**后"], "ok": "**　内容。**后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。 **后"], "ok": "**内容。 **后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**"], "ok": "**内容。**", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["。**后"], "ok": "。**后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**。**后"], "ok": "****。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**。**"], "ok": "**。**", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**！。？**后"], "ok": "****！。？后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["*a* **b。**中"], "ok": "*a* **b**。中", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**a** **b。**中"], "ok": "**a** **b**。中", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["*a *b。*中*"], "ok": "*a *b*。中*", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["__a__ __b！__中"], "ok": "__a__ __b__！中", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a*b。*中"], "ok": "a*b*。中", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a**b。**中"], "ok": "a**b**。中", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["a_b_ **c。**中"], "ok": "a_b_ **c**。中", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["(_a_) **b。**中"], "ok": "(_a_) **b**。中", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["+_内容。_后"], "ok": "+_内容_。后", "post": true}
+{"fn": "normalize_cjk_emphasis", "args": ["**内容。**后 **再。**来"], "ok": "**内容**。后 **再**。来", "post": true}

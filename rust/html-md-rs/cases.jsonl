@@ -1,0 +1,300 @@
+{"fn": "html_to_markdown", "args": ["hello"], "ok": "hello", "post": true}
+{"fn": "html_to_markdown", "args": ["key_name-1"], "ok": "key_name-1", "post": true}
+{"fn": "html_to_markdown", "args": [":ünïcödé"], "ok": ":ünïcödé", "post": true}
+{"fn": "html_to_markdown", "args": ["a.b.c"], "ok": "a.b.c", "post": true}
+{"fn": "html_to_markdown", "args": ["trailing."], "ok": "trailing.", "post": true}
+{"fn": "html_to_markdown", "args": ["ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "html_to_markdown", "args": ["İstanbul"], "ok": "İstanbul", "post": true}
+{"fn": "html_to_markdown", "args": ["HELLO"], "ok": "HELLO", "post": true}
+{"fn": "html_to_markdown", "args": ["tab\tseparated"], "ok": "tab separated", "post": true}
+{"fn": "html_to_markdown", "args": ["﻿bom"], "ok": "﻿bom", "post": true}
+{"fn": "html_to_markdown", "args": ["src/a/b.ts"], "ok": "src/a/b.ts", "post": true}
+{"fn": "html_to_markdown", "args": ["ΣΊΣΥΦΟΣé"], "ok": "ΣΊΣΥΦΟΣé", "post": true}
+{"fn": "html_to_markdown", "args": ["line1\nline2"], "ok": "line1 line2", "post": true}
+{"fn": "html_to_markdown", "args": [".leadingabc"], "ok": ".leadingabc", "post": true}
+{"fn": "html_to_markdown", "args": [""], "ok": "", "post": true}
+{"fn": "html_to_markdown", "args": ["straße"], "ok": "straße", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  "], "ok": "padded", "post": true}
+{"fn": "html_to_markdown", "args": ["日本語のテキスト"], "ok": "日本語のテキスト", "post": true}
+{"fn": "html_to_markdown", "args": ["ns:key.path:"], "ok": "ns:key.path:", "post": true}
+{"fn": "html_to_markdown", "args": ["a😀b😀ca😀b😀c"], "ok": "a😀b😀ca😀b😀c", "post": true}
+{"fn": "html_to_markdown", "args": ["abc"], "ok": "abc", "post": true}
+{"fn": "html_to_markdown", "args": [":"], "ok": ":", "post": true}
+{"fn": "html_to_markdown", "args": ["{name} has {count} items"], "ok": "{name} has {count} items", "post": true}
+{"fn": "html_to_markdown", "args": ["😀"], "ok": "😀", "post": true}
+{"fn": "html_to_markdown", "args": ["helloΣΊΣΥΦΟΣ"], "ok": "helloΣΊΣΥΦΟΣ", "post": true}
+{"fn": "html_to_markdown", "args": ["hello world"], "ok": "hello world", "post": true}
+{"fn": "html_to_markdown", "args": ["ns:key.path"], "ok": "ns:key.path", "post": true}
+{"fn": "html_to_markdown", "args": ["a..bstraße"], "ok": "a..bstraße", "post": true}
+{"fn": "html_to_markdown", "args": ["ab"], "ok": "ab", "post": true}
+{"fn": "html_to_markdown", "args": ["é"], "ok": "é", "post": true}
+{"fn": "html_to_markdown", "args": ["Hello World"], "ok": "Hello World", "post": true}
+{"fn": "html_to_markdown", "args": ["İstanbulhello"], "ok": "İstanbulhello", "post": true}
+{"fn": "html_to_markdown", "args": ["a"], "ok": "a", "post": true}
+{"fn": "html_to_markdown", "args": [".leading"], "ok": ".leading", "post": true}
+{"fn": "html_to_markdown", "args": ["{name} has {count} itemsemoji 👍🏽 mix"], "ok": "{name} has {count} itemsemoji 👍🏽 mix", "post": true}
+{"fn": "html_to_markdown", "args": ["a:b:ca"], "ok": "a:b:ca", "post": true}
+{"fn": "html_to_markdown", "args": ["emoji 👍🏽 mixab"], "ok": "emoji 👍🏽 mixab", "post": true}
+{"fn": "html_to_markdown", "args": ["a..b"], "ok": "a..b", "post": true}
+{"fn": "html_to_markdown", "args": ["a:b:c"], "ok": "a:b:c", "post": true}
+{"fn": "html_to_markdown", "args": ["a😀b😀c"], "ok": "a😀b😀c", "post": true}
+{"fn": "html_to_markdown", "args": ["hello world﻿bom"], "ok": "hello world﻿bom", "post": true}
+{"fn": "html_to_markdown", "args": ["ünïcödé"], "ok": "ünïcödé", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  ./x/**/*.json"], "ok": "padded ./x/**/*.json", "post": true}
+{"fn": "html_to_markdown", "args": ["﻿bom:"], "ok": "﻿bom:", "post": true}
+{"fn": "html_to_markdown", "args": ["﻿bomab"], "ok": "﻿bomab", "post": true}
+{"fn": "html_to_markdown", "args": ["a..b日本語のテキスト"], "ok": "a..b日本語のテキスト", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  .leading"], "ok": "padded .leading", "post": true}
+{"fn": "html_to_markdown", "args": ["a😀b😀ckey_name-1"], "ok": "a😀b😀ckey_name-1", "post": true}
+{"fn": "html_to_markdown", "args": ["a.b.c日本語のテキスト"], "ok": "a.b.c日本語のテキスト", "post": true}
+{"fn": "html_to_markdown", "args": ["abhello world"], "ok": "abhello world", "post": true}
+{"fn": "html_to_markdown", "args": ["😀a😀b😀c"], "ok": "😀a😀b😀c", "post": true}
+{"fn": "html_to_markdown", "args": ["😀  padded  "], "ok": "😀 padded", "post": true}
+{"fn": "html_to_markdown", "args": ["éstraße"], "ok": "éstraße", "post": true}
+{"fn": "html_to_markdown", "args": ["İstanbulkey_name-1"], "ok": "İstanbulkey_name-1", "post": true}
+{"fn": "html_to_markdown", "args": ["ns:key.pathtrailing."], "ok": "ns:key.pathtrailing.", "post": true}
+{"fn": "html_to_markdown", "args": ["tab\tseparatedab"], "ok": "tab separatedab", "post": true}
+{"fn": "html_to_markdown", "args": ["straßea"], "ok": "straßea", "post": true}
+{"fn": "html_to_markdown", "args": ["./x/**/*.json"], "ok": "./x/**/*.json", "post": true}
+{"fn": "html_to_markdown", "args": ["a😀b😀cHello World"], "ok": "a😀b😀cHello World", "post": true}
+{"fn": "html_to_markdown", "args": ["ΣΊΣΥΦΟΣ.leading"], "ok": "ΣΊΣΥΦΟΣ.leading", "post": true}
+{"fn": "html_to_markdown", "args": [".leadinga"], "ok": ".leadinga", "post": true}
+{"fn": "html_to_markdown", "args": ["line1\nline2line1\nline2"], "ok": "line1 line2line1 line2", "post": true}
+{"fn": "html_to_markdown", "args": ["key_name-1trailing."], "ok": "key_name-1trailing.", "post": true}
+{"fn": "html_to_markdown", "args": ["emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix", "post": true}
+{"fn": "html_to_markdown", "args": ["😀hello world"], "ok": "😀hello world", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  a:b:c"], "ok": "padded a:b:c", "post": true}
+{"fn": "html_to_markdown", "args": ["éhello"], "ok": "éhello", "post": true}
+{"fn": "html_to_markdown", "args": ["ünïcödésrc/a/b.ts"], "ok": "ünïcödésrc/a/b.ts", "post": true}
+{"fn": "html_to_markdown", "args": ["abca😀b😀c"], "ok": "abca😀b😀c", "post": true}
+{"fn": "html_to_markdown", "args": ["a..b:"], "ok": "a..b:", "post": true}
+{"fn": "html_to_markdown", "args": ["a..ba"], "ok": "a..ba", "post": true}
+{"fn": "html_to_markdown", "args": ["aba..b"], "ok": "aba..b", "post": true}
+{"fn": "html_to_markdown", "args": ["éünïcödé"], "ok": "éünïcödé", "post": true}
+{"fn": "html_to_markdown", "args": ["tab\tseparatedabc"], "ok": "tab separatedabc", "post": true}
+{"fn": "html_to_markdown", "args": ["a:b:cHELLO"], "ok": "a:b:cHELLO", "post": true}
+{"fn": "html_to_markdown", "args": ["abca"], "ok": "abca", "post": true}
+{"fn": "html_to_markdown", "args": ["line1\nline2emoji 👍🏽 mix"], "ok": "line1 line2emoji 👍🏽 mix", "post": true}
+{"fn": "html_to_markdown", "args": ["﻿bomhello"], "ok": "﻿bomhello", "post": true}
+{"fn": "html_to_markdown", "args": ["a.b.c  padded  "], "ok": "a.b.c padded", "post": true}
+{"fn": "html_to_markdown", "args": ["ns:key.path﻿bom"], "ok": "ns:key.path﻿bom", "post": true}
+{"fn": "html_to_markdown", "args": ["./x/**/*.json﻿bom"], "ok": "./x/**/*.json﻿bom", "post": true}
+{"fn": "html_to_markdown", "args": ["ünïcödéstraße"], "ok": "ünïcödéstraße", "post": true}
+{"fn": "html_to_markdown", "args": ["ΣΊΣΥΦΟΣa..b"], "ok": "ΣΊΣΥΦΟΣa..b", "post": true}
+{"fn": "html_to_markdown", "args": [".leadingkey_name-1"], "ok": ".leadingkey_name-1", "post": true}
+{"fn": "html_to_markdown", "args": ["trailing.Hello World"], "ok": "trailing.Hello World", "post": true}
+{"fn": "html_to_markdown", "args": ["hello﻿bom"], "ok": "hello﻿bom", "post": true}
+{"fn": "html_to_markdown", "args": ["İstanbulns:key.path"], "ok": "İstanbulns:key.path", "post": true}
+{"fn": "html_to_markdown", "args": ["emoji 👍🏽 mixtab\tseparated"], "ok": "emoji 👍🏽 mixtab separated", "post": true}
+{"fn": "html_to_markdown", "args": ["HELLOHELLO"], "ok": "HELLOHELLO", "post": true}
+{"fn": "html_to_markdown", "args": ["abhello"], "ok": "abhello", "post": true}
+{"fn": "html_to_markdown", "args": ["a.b.ctab\tseparated"], "ok": "a.b.ctab separated", "post": true}
+{"fn": "html_to_markdown", "args": ["src/a/b.tshello"], "ok": "src/a/b.tshello", "post": true}
+{"fn": "html_to_markdown", "args": ["abc日本語のテキスト"], "ok": "abc日本語のテキスト", "post": true}
+{"fn": "html_to_markdown", "args": ["src/a/b.tskey_name-1"], "ok": "src/a/b.tskey_name-1", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  Hello World"], "ok": "padded Hello World", "post": true}
+{"fn": "html_to_markdown", "args": ["abcline1\nline2"], "ok": "abcline1 line2", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  :"], "ok": "padded :", "post": true}
+{"fn": "html_to_markdown", "args": ["straßeemoji 👍🏽 mix"], "ok": "straßeemoji 👍🏽 mix", "post": true}
+{"fn": "html_to_markdown", "args": ["a:b:ca.b.c"], "ok": "a:b:ca.b.c", "post": true}
+{"fn": "html_to_markdown", "args": ["./x/**/*.jsoné"], "ok": "./x/**/*.jsoné", "post": true}
+{"fn": "html_to_markdown", "args": ["ΣΊΣΥΦΟΣkey_name-1"], "ok": "ΣΊΣΥΦΟΣkey_name-1", "post": true}
+{"fn": "html_to_markdown", "args": ["a..ba.b.c"], "ok": "a..ba.b.c", "post": true}
+{"fn": "html_to_markdown", "args": ["abİstanbul"], "ok": "abİstanbul", "post": true}
+{"fn": "html_to_markdown", "args": ["tab\tseparatedünïcödé"], "ok": "tab separatedünïcödé", "post": true}
+{"fn": "html_to_markdown", "args": [":emoji 👍🏽 mix"], "ok": ":emoji 👍🏽 mix", "post": true}
+{"fn": "html_to_markdown", "args": ["abΣΊΣΥΦΟΣ"], "ok": "abΣΊΣΥΦΟΣ", "post": true}
+{"fn": "html_to_markdown", "args": ["ans:key.path"], "ok": "ans:key.path", "post": true}
+{"fn": "html_to_markdown", "args": ["tab\tseparatedHello World"], "ok": "tab separatedHello World", "post": true}
+{"fn": "html_to_markdown", "args": ["éhello world"], "ok": "éhello world", "post": true}
+{"fn": "html_to_markdown", "args": ["ΣΊΣΥΦΟΣ﻿bom"], "ok": "ΣΊΣΥΦΟΣ﻿bom", "post": true}
+{"fn": "html_to_markdown", "args": ["aünïcödé"], "ok": "aünïcödé", "post": true}
+{"fn": "html_to_markdown", "args": ["{name} has {count} itemsHello World"], "ok": "{name} has {count} itemsHello World", "post": true}
+{"fn": "html_to_markdown", "args": ["straße{name} has {count} items"], "ok": "straße{name} has {count} items", "post": true}
+{"fn": "html_to_markdown", "args": ["hello world:"], "ok": "hello world:", "post": true}
+{"fn": "html_to_markdown", "args": ["helloİstanbul"], "ok": "helloİstanbul", "post": true}
+{"fn": "html_to_markdown", "args": ["helloa..b"], "ok": "helloa..b", "post": true}
+{"fn": "html_to_markdown", "args": ["a.b.c./x/**/*.json"], "ok": "a.b.c./x/**/*.json", "post": true}
+{"fn": "html_to_markdown", "args": ["tab\tseparatedkey_name-1"], "ok": "tab separatedkey_name-1", "post": true}
+{"fn": "html_to_markdown", "args": ["ünïcödéns:key.path"], "ok": "ünïcödéns:key.path", "post": true}
+{"fn": "html_to_markdown", "args": [".leading.leading"], "ok": ".leading.leading", "post": true}
+{"fn": "html_to_markdown", "args": ["abc{name} has {count} items"], "ok": "abc{name} has {count} items", "post": true}
+{"fn": "html_to_markdown", "args": ["ns:key.pathHello World"], "ok": "ns:key.pathHello World", "post": true}
+{"fn": "html_to_markdown", "args": ["a:b:chello"], "ok": "a:b:chello", "post": true}
+{"fn": "html_to_markdown", "args": ["helloHello World"], "ok": "helloHello World", "post": true}
+{"fn": "html_to_markdown", "args": ["HELLOa"], "ok": "HELLOa", "post": true}
+{"fn": "html_to_markdown", "args": ["HELLOa..b"], "ok": "HELLOa..b", "post": true}
+{"fn": "html_to_markdown", "args": ["İstanbul.leading"], "ok": "İstanbul.leading", "post": true}
+{"fn": "html_to_markdown", "args": ["a😀b😀cİstanbul"], "ok": "a😀b😀cİstanbul", "post": true}
+{"fn": "html_to_markdown", "args": ["::"], "ok": "::", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  ünïcödé"], "ok": "padded ünïcödé", "post": true}
+{"fn": "html_to_markdown", "args": ["straße日本語のテキスト"], "ok": "straße日本語のテキスト", "post": true}
+{"fn": "html_to_markdown", "args": ["line1\nline2HELLO"], "ok": "line1 line2HELLO", "post": true}
+{"fn": "html_to_markdown", "args": [":a"], "ok": ":a", "post": true}
+{"fn": "html_to_markdown", "args": ["Hello WorldHELLO"], "ok": "Hello WorldHELLO", "post": true}
+{"fn": "html_to_markdown", "args": ["abcé"], "ok": "abcé", "post": true}
+{"fn": "html_to_markdown", "args": ["src/a/b.tshello world"], "ok": "src/a/b.tshello world", "post": true}
+{"fn": "html_to_markdown", "args": [".leadingemoji 👍🏽 mix"], "ok": ".leadingemoji 👍🏽 mix", "post": true}
+{"fn": "html_to_markdown", "args": ["abc😀"], "ok": "abc😀", "post": true}
+{"fn": "html_to_markdown", "args": ["abcünïcödé"], "ok": "abcünïcödé", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  a.b.c"], "ok": "padded a.b.c", "post": true}
+{"fn": "html_to_markdown", "args": ["akey_name-1"], "ok": "akey_name-1", "post": true}
+{"fn": "html_to_markdown", "args": ["ab  padded  "], "ok": "ab padded", "post": true}
+{"fn": "html_to_markdown", "args": ["HELLOemoji 👍🏽 mix"], "ok": "HELLOemoji 👍🏽 mix", "post": true}
+{"fn": "html_to_markdown", "args": ["😀a.b.c"], "ok": "😀a.b.c", "post": true}
+{"fn": "html_to_markdown", "args": ["HELLOtrailing."], "ok": "HELLOtrailing.", "post": true}
+{"fn": "html_to_markdown", "args": ["line1\nline2tab\tseparated"], "ok": "line1 line2tab separated", "post": true}
+{"fn": "html_to_markdown", "args": ["ΣΊΣΥΦΟΣünïcödé"], "ok": "ΣΊΣΥΦΟΣünïcödé", "post": true}
+{"fn": "html_to_markdown", "args": ["key_name-1İstanbul"], "ok": "key_name-1İstanbul", "post": true}
+{"fn": "html_to_markdown", "args": ["İstanbul./x/**/*.json"], "ok": "İstanbul./x/**/*.json", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  a"], "ok": "padded a", "post": true}
+{"fn": "html_to_markdown", "args": ["emoji 👍🏽 mix😀"], "ok": "emoji 👍🏽 mix😀", "post": true}
+{"fn": "html_to_markdown", "args": ["{name} has {count} itemssrc/a/b.ts"], "ok": "{name} has {count} itemssrc/a/b.ts", "post": true}
+{"fn": "html_to_markdown", "args": ["ahello"], "ok": "ahello", "post": true}
+{"fn": "html_to_markdown", "args": ["hello{name} has {count} items"], "ok": "hello{name} has {count} items", "post": true}
+{"fn": "html_to_markdown", "args": ["😀ns:key.path"], "ok": "😀ns:key.path", "post": true}
+{"fn": "html_to_markdown", "args": ["trailing.emoji 👍🏽 mix"], "ok": "trailing.emoji 👍🏽 mix", "post": true}
+{"fn": "html_to_markdown", "args": ["Hello Worldsrc/a/b.ts"], "ok": "Hello Worldsrc/a/b.ts", "post": true}
+{"fn": "html_to_markdown", "args": ["﻿bomİstanbul"], "ok": "﻿bomİstanbul", "post": true}
+{"fn": "html_to_markdown", "args": ["﻿bomkey_name-1"], "ok": "﻿bomkey_name-1", "post": true}
+{"fn": "html_to_markdown", "args": ["tab\tseparated﻿bom"], "ok": "tab separated﻿bom", "post": true}
+{"fn": "html_to_markdown", "args": ["line1\nline2日本語のテキスト"], "ok": "line1 line2日本語のテキスト", "post": true}
+{"fn": "html_to_markdown", "args": ["key_name-1é"], "ok": "key_name-1é", "post": true}
+{"fn": "html_to_markdown", "args": ["hellokey_name-1"], "ok": "hellokey_name-1", "post": true}
+{"fn": "html_to_markdown", "args": ["a.b.cé"], "ok": "a.b.cé", "post": true}
+{"fn": "html_to_markdown", "args": [":ns:key.path"], "ok": ":ns:key.path", "post": true}
+{"fn": "html_to_markdown", "args": ["emoji 👍🏽 mixa..b"], "ok": "emoji 👍🏽 mixa..b", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  é"], "ok": "padded é", "post": true}
+{"fn": "html_to_markdown", "args": ["日本語のテキストa..b"], "ok": "日本語のテキストa..b", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  {name} has {count} items"], "ok": "padded {name} has {count} items", "post": true}
+{"fn": "html_to_markdown", "args": ["ünïcödéa:b:c"], "ok": "ünïcödéa:b:c", "post": true}
+{"fn": "html_to_markdown", "args": ["a:b:ca😀b😀c"], "ok": "a:b:ca😀b😀c", "post": true}
+{"fn": "html_to_markdown", "args": ["日本語のテキストa"], "ok": "日本語のテキストa", "post": true}
+{"fn": "html_to_markdown", "args": ["HELLO😀"], "ok": "HELLO😀", "post": true}
+{"fn": "html_to_markdown", "args": ["hello worldtrailing."], "ok": "hello worldtrailing.", "post": true}
+{"fn": "html_to_markdown", "args": [":é"], "ok": ":é", "post": true}
+{"fn": "html_to_markdown", "args": ["a.b.cline1\nline2"], "ok": "a.b.cline1 line2", "post": true}
+{"fn": "html_to_markdown", "args": ["emoji 👍🏽 mix﻿bom"], "ok": "emoji 👍🏽 mix﻿bom", "post": true}
+{"fn": "html_to_markdown", "args": ["ab./x/**/*.json"], "ok": "ab./x/**/*.json", "post": true}
+{"fn": "html_to_markdown", "args": ["straßehello"], "ok": "straßehello", "post": true}
+{"fn": "html_to_markdown", "args": ["  padded  İstanbul"], "ok": "padded İstanbul", "post": true}
+{"fn": "html_to_markdown", "args": [".leadingns:key.path"], "ok": ".leadingns:key.path", "post": true}
+{"fn": "html_to_markdown", "args": ["a😀b😀cab"], "ok": "a😀b😀cab", "post": true}
+{"fn": "html_to_markdown", "args": ["éline1\nline2"], "ok": "éline1 line2", "post": true}
+{"fn": "html_to_markdown", "args": ["{name} has {count} items{name} has {count} items"], "ok": "{name} has {count} items{name} has {count} items", "post": true}
+{"fn": "html_to_markdown", "args": ["ΣΊΣΥΦΟΣ日本語のテキスト"], "ok": "ΣΊΣΥΦΟΣ日本語のテキスト", "post": true}
+{"fn": "html_to_markdown", "args": ["😀é"], "ok": "😀é", "post": true}
+{"fn": "html_to_markdown", "args": ["a😀b😀c./x/**/*.json"], "ok": "a😀b😀c./x/**/*.json", "post": true}
+{"fn": "html_to_markdown", "args": ["﻿bomline1\nline2"], "ok": "﻿bomline1 line2", "post": true}
+{"fn": "html_to_markdown", "args": ["trailing.HELLO"], "ok": "trailing.HELLO", "post": true}
+{"fn": "html_to_markdown", "args": ["﻿bom  padded  "], "ok": "﻿bom padded", "post": true}
+{"fn": "html_to_markdown", "args": ["tab\tseparated./x/**/*.json"], "ok": "tab separated./x/**/*.json", "post": true}
+{"fn": "html_to_markdown", "args": ["ünïcödéa..b"], "ok": "ünïcödéa..b", "post": true}
+{"fn": "html_to_markdown", "args": ["İstanbulabc"], "ok": "İstanbulabc", "post": true}
+{"fn": "html_to_markdown", "args": ["ünïcödé:"], "ok": "ünïcödé:", "post": true}
+{"fn": "html_to_markdown", "args": ["İstanbulsrc/a/b.ts"], "ok": "İstanbulsrc/a/b.ts", "post": true}
+{"fn": "html_to_markdown", "args": ["trailing.﻿bom"], "ok": "trailing.﻿bom", "post": true}
+{"fn": "html_to_markdown", "args": ["line1\nline2İstanbul"], "ok": "line1 line2İstanbul", "post": true}
+{"fn": "html_to_markdown", "args": ["tab\tseparateda:b:c"], "ok": "tab separateda:b:c", "post": true}
+{"fn": "html_to_markdown", "args": ["a{name} has {count} items"], "ok": "a{name} has {count} items", "post": true}
+{"fn": "html_to_markdown", "args": ["HELLO./x/**/*.json"], "ok": "HELLO./x/**/*.json", "post": true}
+{"fn": "html_to_markdown", "args": ["héllo wörld"], "ok": "héllo wörld", "post": true}
+{"fn": "html_to_markdown", "args": ["👍🏽 thumbs"], "ok": "👍🏽 thumbs", "post": true}
+{"fn": "html_to_markdown", "args": ["日本語"], "ok": "日本語", "post": true}
+{"fn": "html_to_markdown", "args": ["ılık ırmak"], "ok": "ılık ırmak", "post": true}
+{"fn": "html_to_markdown", "args": ["👨‍👩‍👧 family"], "ok": "👨‍👩‍👧 family", "post": true}
+{"fn": "html_to_markdown", "args": ["a b"], "ok": "a b", "post": true}
+{"fn": "html_to_markdown", "args": ["a😀b"], "ok": "a😀b", "post": true}
+{"fn": "html_to_markdown", "args": ["a²b x½ y①"], "ok": "a²b x½ y①", "post": true}
+{"fn": "html_to_markdown", "args": ["aⅠb Ⅻ"], "ok": "aⅠb Ⅻ", "post": true}
+{"fn": "html_to_markdown", "args": ["a𐐀b 𝐀bc"], "ok": "a𐐀b 𝐀bc", "post": true}
+{"fn": "html_to_markdown", "args": ["कि ٣٤"], "ok": "कि ٣٤", "post": true}
+{"fn": "html_to_markdown", "args": ["Iı İi"], "ok": "Iı İi", "post": true}
+{"fn": "html_to_markdown", "args": ["K K k"], "ok": "K K k", "post": true}
+{"fn": "html_to_markdown", "args": ["ſ s S"], "ok": "ſ s S", "post": true}
+{"fn": "html_to_markdown", "args": ["x‍y 👨‍👩‍👧"], "ok": "x‍y 👨‍👩‍👧", "post": true}
+{"fn": "html_to_markdown", "args": ["a b c　d"], "ok": "a b c d", "post": true}
+{"fn": "html_to_markdown", "args": ["١٢٣ ٤٥"], "ok": "١٢٣ ٤٥", "post": true}
+{"fn": "html_to_markdown", "args": ["𝟘𝟙 ²³"], "ok": "𝟘𝟙 ²³", "post": true}
+{"fn": "html_to_markdown", "args": ["snake_case foo-bar o'neil"], "ok": "snake_case foo-bar o'neil", "post": true}
+{"fn": "html_to_markdown", "args": ["ǅungla Ǆ"], "ok": "ǅungla Ǆ", "post": true}
+{"fn": "html_to_markdown", "args": ["one\r\ntwo threefour"], "ok": "one two three four", "post": true}
+{"fn": "html_to_markdown", "args": ["café café"], "ok": "café café", "post": true}
+{"fn": "html_to_markdown", "args": ["ΣΑΣ σας ς"], "ok": "ΣΑΣ σας ς", "post": true}
+{"fn": "html_to_markdown", "args": [""], "ok": "", "post": true}
+{"fn": "html_to_markdown", "args": ["   \n\t  "], "ok": "", "post": true}
+{"fn": "html_to_markdown", "args": ["plain text"], "ok": "plain text", "post": true}
+{"fn": "html_to_markdown", "args": ["plain   with\t\n  spaces"], "ok": "plain with spaces", "post": true}
+{"fn": "html_to_markdown", "args": ["<head><title>T</title><style>.a{}</style></head><body><script>x()</script><p>hi <img src='i.png' alt='p'></p></body>"], "ok": "hi", "post": true}
+{"fn": "html_to_markdown", "args": ["<iframe><p>hidden iframe</p></iframe><p>visible</p>"], "ok": "visible", "post": true}
+{"fn": "html_to_markdown", "args": ["<h2>Title   <em>here</em></h2><p>A <b>bold</b> <a href='https://x.com'>link</a> and <a href='#frag'>anchor</a> &amp; more</p>"], "ok": "## Title *here*\n\nA **bold** [link](https://x.com) and anchor & more", "post": true}
+{"fn": "html_to_markdown", "args": ["<h1>H1</h1><h2>H2</h2><h3>H3</h3><h4>H4</h4><h5>H5</h5><h6>H6</h6>"], "ok": "# H1\n\n## H2\n\n### H3\n\n#### H4\n\n##### H5\n\n###### H6", "post": true}
+{"fn": "html_to_markdown", "args": ["<p><strong>s</strong> <b>b</b> <em>e</em> <i>i</i> <del>d</del> <s>s2</s> <strike>st</strike> <code>c</code></p>"], "ok": "**s** **b** *e* *i* ~~d~~ ~~s2~~ ~~st~~ `c`", "post": true}
+{"fn": "html_to_markdown", "args": ["<ul><li>one</li><li>two<ul><li>nested</li><li>deep<ol><li>n1</li><li>n2</li></ol></li></ul></li></ul><ol><li>a</li><li>b</li></ol>"], "ok": "* one\n* two\n  * nested\n  * deep\n    1. n1\n    2. n2\n\n1. a\n2. b", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>x</p><pre><code>def f():\n    return 1\n</code></pre>"], "ok": "x\n\n```\ndef f():\n    return 1\n```", "post": true}
+{"fn": "html_to_markdown", "args": ["<table><tr><th>A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr></table><blockquote><p>quoted</p></blockquote>"], "ok": "| A | B |\n| 1 | 2 |\n\n> quoted", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>open <a href='u'>link"], "ok": "open [link](u)", "post": true}
+{"fn": "html_to_markdown", "args": ["<html><head><title>T</title><meta charset=utf-8><body><p>Hi</p>"], "ok": "Hi", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>Click <button>Submit</button></p>"], "ok": "Click Submit", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>A<b> bold </b>text</p>"], "ok": "A **bold** text", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>use <code>```</code></p><pre>a  b\n\n\nc</pre><p>x    y</p>"], "ok": "use ```\n\n```\na  b\n\n\nc\n```\n\nx y", "post": true}
+{"fn": "html_to_markdown", "args": ["<pre><code>a = <b>1</b> <a href='u'>f</a>()</code></pre>"], "ok": "```\na = 1 f()\n```", "post": true}
+{"fn": "html_to_markdown", "args": ["<a href='https://x'><div><h3>Title</h3><p>desc</p></div></a>"], "ok": "[Title desc](https://x)", "post": true}
+{"fn": "html_to_markdown", "args": ["<ul><li><p>one</p></li><li><p>two</p></li></ul>"], "ok": "* one\n\n* two", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>x <a href='u'><b>y</a></b> z</p>"], "ok": "x [**y**](u) z", "post": true}
+{"fn": "html_to_markdown", "args": ["<blockquote><p>q</p><pre>a\nb</pre></blockquote>"], "ok": "> q\n>\n> ```\n> a\n> b\n> ```", "post": true}
+{"fn": "html_to_markdown", "args": ["<ul><li><a href='https://x/a'><svg><title>X</title><path d='M0'/></svg></a></li><li><img src=x></li></ul><h2>Next</h2><p>body</p>"], "ok": "## Next\n\nbody", "post": true}
+{"fn": "html_to_markdown", "args": ["<ol><li>a<li><img src=x><li>c</ol>"], "ok": "1. a\n2. c", "post": true}
+{"fn": "html_to_markdown", "args": ["<a href='u'><pre>x</pre></a>"], "ok": "```\nx\n```", "post": true}
+{"fn": "html_to_markdown", "args": ["<b><pre>y  z</pre></b>"], "ok": "```\ny  z\n```", "post": true}
+{"fn": "html_to_markdown", "args": ["<body><select><option>a<p>after</p>"], "ok": "a\n\nafter", "post": true}
+{"fn": "html_to_markdown", "args": ["<a href='JavaScript:x'>j</a> <a href='DATA:text/html,x'>d</a> <a href='vbscript:foo'>v</a> <a href='#top'>t</a>"], "ok": "j d v t", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>a<br>b<br><br>c<br><br><br>d</p>"], "ok": "a\nb\n\nc\n\nd", "post": true}
+{"fn": "html_to_markdown", "args": ["<template><p>a</p><p>x</p>"], "ok": "a\n\nx", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>Lang: <select><option>English</option><option>中文</option></select></p>"], "ok": "Lang:\nEnglish\n中文", "post": true}
+{"fn": "html_to_markdown", "args": ["<code>a`b</code>"], "ok": "`` a`b ``", "post": true}
+{"fn": "html_to_markdown", "args": ["<code>``a``</code>"], "ok": "``` ``a`` ```", "post": true}
+{"fn": "html_to_markdown", "args": ["c<i>d</i>"], "ok": "c*d*", "post": true}
+{"fn": "html_to_markdown", "args": ["<a href=' javascript:x'>k</a>"], "ok": "k", "post": true}
+{"fn": "html_to_markdown", "args": ["<a href='https://e.com/a)b'>r</a> <a href='/x y(1)'>s</a>"], "ok": "[r](https://e.com/a\\)b) [s](/x%20y\\(1\\))", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>Ex:</p><pre>```python\nx = 1\n```\nprint(x)</pre><p>End.</p>"], "ok": "Ex:\n\n````\n```python\nx = 1\n```\nprint(x)\n````\n\nEnd.", "post": true}
+{"fn": "html_to_markdown", "args": ["<table><tr><th>A</th><th>B</th></tr><tr><td><p>a1</p></td><td><p>b1</p><p>b2</p></td></tr></table><p>after</p>"], "ok": "| A | B |\n| a1 | b1 b2 |\n\nafter", "post": true}
+{"fn": "html_to_markdown", "args": ["<ol start='5'><li>a</li><li>b</li></ol>"], "ok": "5. a\n6. b", "post": true}
+{"fn": "html_to_markdown", "args": ["<ol start='x'><li>a</li></ol>"], "ok": "1. a", "post": true}
+{"fn": "html_to_markdown", "args": ["<ol start='-2'><li>a</li><li>b</li></ol>"], "ok": "-2. a\n-1. b", "post": true}
+{"fn": "html_to_markdown", "args": ["<ol start=''><li>a</li></ol>"], "ok": "1. a", "post": true}
+{"fn": "html_to_markdown", "args": ["<table><tr><td>A</tr></table><h2>After</h2><p>body</p>"], "ok": "| A |\n\n## After\n\nbody", "post": true}
+{"fn": "html_to_markdown", "args": ["<table><tr><th>H<td>A<tr><td>B</table><p>after</p>"], "ok": "| H | A |\n| B |\n\nafter", "post": true}
+{"fn": "html_to_markdown", "args": ["<table><tr><td>outer<table><tr><td>inner</td></tr></table></td><td>right</td></tr></table>"], "ok": "| outer\n\n| inner | | right |", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>before</p><hr><p>after</p>"], "ok": "before\n\n---\n\nafter", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>before</p><hr /><p>after</p>"], "ok": "before\n\n---\n\nafter", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>&amp; &lt; &gt; &quot; &apos; &#39; &#x27; &#65; &#x1F600; &nbsp; &mdash; &copy; &euro; &notanentity; &amp</p>"], "ok": "& < > \" ' ' ' A 😀 — © € ¬anentity; &", "post": true}
+{"fn": "html_to_markdown", "args": ["<!DOCTYPE html><!-- comment --><p>hi<!-- inner -->there</p><?xml version='1.0'?>"], "ok": "hithere", "post": true}
+{"fn": "html_to_markdown", "args": ["<DIV CLASS='x'><P>Upper</P><A HREF='https://a.b/c?x=1&amp;y=2'>Link</A></DIV>"], "ok": "Upper\n\n[Link](https://a.b/c?x=1&y=2)", "post": true}
+{"fn": "html_to_markdown", "args": ["<a href>no value</a> <a>no href</a> <a href=''>empty href</a> <a href='  '>ws href</a>"], "ok": "no value no href empty href [ws href]()", "post": true}
+{"fn": "html_to_markdown", "args": ["<p><b>   </b><i></i><pre>\n\n</pre><blockquote>   </blockquote></p>"], "ok": "", "post": true}
+{"fn": "html_to_markdown", "args": ["<dl><dt>Term</dt><dd>Definition</dd></dl><section><article><header>H</header><main>M</main><footer>F</footer></article></section>"], "ok": "Term\n\nDefinition\n\nH\n\nM\n\nF", "post": true}
+{"fn": "html_to_markdown", "args": ["<figure><figcaption>Cap</figcaption></figure><details><summary>Sum</summary><p>Detail</p></details><aside>Side</aside><nav>Nav</nav><form>Form</form>"], "ok": "Cap\n\nSum\n\nDetail\n\nSide\n\nNav\n\nForm", "post": true}
+{"fn": "html_to_markdown", "args": ["<script type='text/javascript'>if (a < b && c > d) { var s = '</style><p>nope</p>'; }</script><p>ok</p>"], "ok": "ok", "post": true}
+{"fn": "html_to_markdown", "args": ["<style>body > p { content: '<p>nope</p>'; }</style><p>styled</p>"], "ok": "styled", "post": true}
+{"fn": "html_to_markdown", "args": ["<textarea><b>raw &amp; text</b></textarea><p>after</p>"], "ok": "<b>raw & text</b>\n\nafter", "post": true}
+{"fn": "html_to_markdown", "args": ["<xmp><b>raw &amp; xmp</b></xmp><p>after</p>"], "ok": "<b>raw &amp; xmp</b>\n\nafter", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>less < than & amp <123> <> </></p>"], "ok": "less < than & amp <123> <>", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>unclosed <b attr='1>bold</b></p>"], "ok": "unclosed", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>bad end </ 123> ok</p>"], "ok": "bad end ok", "post": true}
+{"fn": "html_to_markdown", "args": ["<blockquote><p>line1</p><p>line2</p></blockquote>"], "ok": "> line1\n>\n> line2", "post": true}
+{"fn": "html_to_markdown", "args": ["<blockquote><blockquote>nested</blockquote></blockquote>"], "ok": "> > nested", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>trailing spaces   </p><p>   leading spaces</p>"], "ok": "trailing spaces\n\nleading spaces", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>a<br/>b</p>"], "ok": "a\nb", "post": true}
+{"fn": "html_to_markdown", "args": ["<a href='https://ex.com'>  spaced   link  </a>"], "ok": "[spaced link](https://ex.com)", "post": true}
+{"fn": "html_to_markdown", "args": ["<pre>\n\n  indented\n    more\n\n</pre>"], "ok": "```\n  indented\n    more\n```", "post": true}
+{"fn": "html_to_markdown", "args": ["<ul><li>   </li><li>real</li></ul>"], "ok": "* real", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>中文 <b>粗体</b> 和 <a href='https://example.com/路径'>链接</a></p>"], "ok": "中文 **粗体** 和 [链接](https://example.com/路径)", "post": true}
+{"fn": "html_to_markdown", "args": ["<table><caption>Cap</caption><tr><td>c1</td><td>c2</td></tr></table>"], "ok": "Cap\n\n| c1 | c2 |", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>a &lt;b&gt;not bold&lt;/b&gt;</p>"], "ok": "a <b>not bold</b>", "post": true}
+{"fn": "html_to_markdown", "args": ["<a href=\"https://a.com/x(1) (2)\">parens</a>"], "ok": "[parens](https://a.com/x\\(1\\)%20\\(2\\))", "post": true}
+{"fn": "html_to_markdown", "args": ["<!-- unclosed comment <p>nope</p>"], "ok": "", "post": true}
+{"fn": "html_to_markdown", "args": ["<p>before<![CDATA[inside]]>after</p>"], "ok": "beforeafter", "post": true}
+{"fn": "html_to_markdown", "args": ["<noframes><p>nf</p></noframes><noembed><p>ne</p></noembed><p>vis</p>"], "ok": "<p>nf</p><p>ne</p>\n\nvis", "post": true}
+{"fn": "html_to_markdown", "args": ["<plaintext><p>rest is literal</p>"], "ok": "<p>rest is literal</p>", "post": true}
+{"fn": "html_to_markdown", "args": ["<a href='https://x'># Heading\n## Sub\nbody</a>"], "ok": "[Heading ## Sub body](https://x)", "post": true}

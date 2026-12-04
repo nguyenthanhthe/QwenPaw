@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/agents/tools/_html_to_markdown.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "html-md-rs",
+  "exports": [
+    {
+      "name": "html_to_markdown",
+      "file": "src/qwenpaw/agents/tools/_html_to_markdown.py",
+      "line": 242,
+      "params": [
+        {
+          "name": "html_content",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

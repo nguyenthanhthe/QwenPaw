@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/utils/markdown_cjk.py",
+  "files": 1,
+  "fingerprint": "c3b16756d9d8fafe",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 394,
+  "cases_hash": "b8b6ce15ce64b633",
+  "coverage": {
+    "lines": 246,
+    "reached": 245,
+    "files": [
+      {
+        "file": "src/qwenpaw/utils/markdown_cjk.py",
+        "lines": 246,
+        "reached": 245,
+        "missed": "350"
+      }
+    ]
+  },
+  "generated": 394,
+  "dropped": 0,
+  "inapplicable": 0
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/providers/context_windows.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "context-windows-rs",
+  "exports": [
+    {
+      "name": "known_context_size",
+      "file": "src/qwenpaw/providers/context_windows.py",
+      "line": 111,
+      "params": [
+        {
+          "name": "model_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "int | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolve_context_window",
+      "file": "src/qwenpaw/providers/context_windows.py",
+      "line": 126,
+      "params": [
+        {
+          "name": "model_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "configured",
+          "ts_type": "int | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "keyword_only": true
+        },
+        {
+          "name": "configured_is_explicit",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "False",
+          "keyword_only": true
+        },
+        {
+          "name": "use_catalog",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "True",
+          "keyword_only": true
+        },
+        {
+          "name": "auto_detected",
+          "ts_type": "int | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "keyword_only": true
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

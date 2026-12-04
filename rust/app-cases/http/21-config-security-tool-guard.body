@@ -1,0 +1,1 @@
+{"enabled":true,"guarded_tools":null,"denied_tools":[],"auto_denied_rules":["SAFETY_CHECKS_DESTRUCTIVE_COMMAND"],"custom_rules":[],"disabled_rules":[],"shell_evasion_checks":{"command_substitution":false,"obfuscated_flags":false,"backslash_escaped_whitespace":false,"backslash_escaped_operators":false,"newlines":false,"comment_quote_desync":false,"quoted_newline":false}}

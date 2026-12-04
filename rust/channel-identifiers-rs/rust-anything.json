@@ -1,0 +1,108 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/channel_protocol/identifiers.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "channel-identifiers-rs",
+  "exports": [
+    {
+      "name": "validate_channel_key",
+      "file": "src/qwenpaw/channel_protocol/identifiers.py",
+      "line": 23,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validate_digest",
+      "file": "src/qwenpaw/channel_protocol/identifiers.py",
+      "line": 30,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"digest\"",
+          "keyword_only": true
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validate_python_abi",
+      "file": "src/qwenpaw/channel_protocol/identifiers.py",
+      "line": 37,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validate_platform_tag",
+      "file": "src/qwenpaw/channel_protocol/identifiers.py",
+      "line": 52,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "allowed_platform_tags",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "keyword_only": true
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "current_python_abi",
+      "file": "src/qwenpaw/channel_protocol/identifiers.py",
+      "line": 44,
+      "reason": "kept on request"
+    }
+  ],
+  "messages": true,
+  "end_state": "scaffold"
+}

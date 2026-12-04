@@ -1,0 +1,35 @@
+[package]
+name = "qwenpaw-storage"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-Rust persistence layer for QwenPaw: chats, SQLite event store, transcripts, inbox, token usage, stats, git2 checkpoints, and backups"
+
+[dependencies]
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+flate2 = "1"
+fs2 = "0.4"
+git2 = { version = "0.20", default-features = false }
+hex = "0.4"
+hmac = "0.12"
+qwenpaw-types = { path = "../qwenpaw-types" }
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2"
+tar = "0.4"
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+uuid = { version = "1", features = ["serde", "v4"] }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

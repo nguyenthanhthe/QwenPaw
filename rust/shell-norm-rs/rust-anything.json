@@ -1,0 +1,38 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/utils/shell_normalization.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "shell-norm-rs",
+  "exports": [
+    {
+      "name": "normalize_posix_line_continuations",
+      "file": "src/qwenpaw/utils/shell_normalization.py",
+      "line": 20,
+      "params": [
+        {
+          "name": "command",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "shell_execution_path",
+      "file": "src/qwenpaw/utils/shell_normalization.py",
+      "line": 10,
+      "reason": "kept on request"
+    }
+  ],
+  "end_state": "scaffold"
+}

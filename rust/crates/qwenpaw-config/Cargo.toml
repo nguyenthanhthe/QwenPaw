@@ -1,0 +1,28 @@
+[package]
+name = "qwenpaw-config"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-Rust configuration schema, channel configs, agent profiles, timezone detection, migrations, and atomic file-locked ConfigStore for QwenPaw"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+fs2 = "0.4"
+iana-time-zone = "0.1"
+qwenpaw-types = { path = "../qwenpaw-types" }
+qwenpaw-utils = { path = "../qwenpaw-utils" }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

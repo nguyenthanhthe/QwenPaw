@@ -1,0 +1,63 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/providers/model_billing.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "model-billing-rs",
+  "exports": [
+    {
+      "name": "normalize_pricing",
+      "file": "src/qwenpaw/providers/model_billing.py",
+      "line": 11,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "classify_pricing",
+      "file": "src/qwenpaw/providers/model_billing.py",
+      "line": 20,
+      "params": [
+        {
+          "name": "pricing",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "free_flag",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "Billing",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "effective_billing",
+      "file": "src/qwenpaw/providers/model_billing.py",
+      "line": 47,
+      "reason": "reads ModelInfo attrs and datetime.now"
+    }
+  ],
+  "end_state": "scaffold"
+}

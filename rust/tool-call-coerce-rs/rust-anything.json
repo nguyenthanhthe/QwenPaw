@@ -1,0 +1,43 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/agents/utils/tool_call_coerce.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "tool-call-coerce-rs",
+  "exports": [
+    {
+      "name": "_coerce_tool_input",
+      "file": "src/qwenpaw/agents/utils/tool_call_coerce.py",
+      "line": 207,
+      "params": [
+        {
+          "name": "input_str",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "schema",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "_coerce_string_fields",
+      "file": "src/qwenpaw/agents/utils/tool_call_coerce.py",
+      "line": 190,
+      "reason": "kept on request"
+    }
+  ]
+}

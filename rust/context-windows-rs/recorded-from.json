@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/providers/context_windows.py",
+  "files": 1,
+  "fingerprint": "b1393a808606a08b",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 541,
+  "cases_hash": "2b377735d2bd4e87",
+  "coverage": {
+    "lines": 40,
+    "reached": 40,
+    "files": [
+      {
+        "file": "src/qwenpaw/providers/context_windows.py",
+        "lines": 40,
+        "reached": 40,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 541,
+  "dropped": 0,
+  "inapplicable": 0
+}

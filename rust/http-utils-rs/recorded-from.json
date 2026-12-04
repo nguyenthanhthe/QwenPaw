@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/utils/http.py",
+  "files": 1,
+  "fingerprint": "f624708f1a2d5b6d",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 988,
+  "cases_hash": "9ec779390edbef3b",
+  "coverage": {
+    "lines": 23,
+    "reached": 23,
+    "files": [
+      {
+        "file": "src/qwenpaw/utils/http.py",
+        "lines": 23,
+        "reached": 23,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 988,
+  "dropped": 0,
+  "inapplicable": 0
+}

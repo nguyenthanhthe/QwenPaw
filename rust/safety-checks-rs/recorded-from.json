@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/security/tool_guard/safety_checks.py",
+  "files": 1,
+  "fingerprint": "c38050e222905d24",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 1331,
+  "cases_hash": "e908d39115b2e063",
+  "coverage": {
+    "lines": 597,
+    "reached": 550,
+    "files": [
+      {
+        "file": "src/qwenpaw/security/tool_guard/safety_checks.py",
+        "lines": 597,
+        "reached": 550,
+        "missed": "365, 390, 422, 434, 438, 476, 482, 495, 502, 512, 563, 568, 608, 615, 617, 670, 679-680, 697, 713, 724, 734, 736, 738, 740, 742, 750, 773, 829-830, 843-844, 852-854, 856, 860-862, 891, 898-899, 913-914, 926, 1100-1101"
+      }
+    ]
+  },
+  "generated": 1331,
+  "dropped": 0,
+  "inapplicable": 0
+}

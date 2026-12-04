@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/models/model-templates"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "Accept-Encoding"

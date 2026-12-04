@@ -1,0 +1,250 @@
+{"fn": "normalize_posix_line_continuations", "args": ["  padded  "], "ok": "  padded  ", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ünïcödé"], "ok": "ünïcödé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["﻿bom"], "ok": "﻿bom", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [":"], "ok": ":", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [".leading日本語のテキスト"], "ok": ".leading日本語のテキスト", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["Hello World"], "ok": "Hello World", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ab"], "ok": "ab", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["{name} has {count} items"], "ok": "{name} has {count} items", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["İstanbul"], "ok": "İstanbul", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["HELLO.leading"], "ok": "HELLO.leading", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abc"], "ok": "abc", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["key_name-1"], "ok": "key_name-1", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [".leading"], "ok": ".leading", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["😀"], "ok": "😀", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["./x/**/*.json"], "ok": "./x/**/*.json", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a:b:c"], "ok": "a:b:c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["straße"], "ok": "straße", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["﻿bomHello World"], "ok": "﻿bomHello World", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["hello world"], "ok": "hello world", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a..ba😀b😀c"], "ok": "a..ba😀b😀c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a"], "ok": "a", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["line1\nline2"], "ok": "line1\nline2", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["line1\nline2src/a/b.ts"], "ok": "line1\nline2src/a/b.ts", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ns:key.path"], "ok": "ns:key.path", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a..b"], "ok": "a..b", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["src/a/b.tsa"], "ok": "src/a/b.tsa", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["hello日本語のテキスト"], "ok": "hello日本語のテキスト", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["Hello Worldemoji 👍🏽 mix"], "ok": "Hello Worldemoji 👍🏽 mix", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["日本語のテキスト"], "ok": "日本語のテキスト", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["étrailing."], "ok": "étrailing.", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["é"], "ok": "é", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["é:"], "ok": "é:", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abcab"], "ok": "abcab", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["key_name-1﻿bom"], "ok": "key_name-1﻿bom", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["HELLO"], "ok": "HELLO", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a..bkey_name-1"], "ok": "a..bkey_name-1", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["Hello Worldabc"], "ok": "Hello Worldabc", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abcemoji 👍🏽 mix"], "ok": "abcemoji 👍🏽 mix", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["éab"], "ok": "éab", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["hello"], "ok": "hello", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["{name} has {count} itemsa.b.c"], "ok": "{name} has {count} itemsa.b.c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a😀b😀c"], "ok": "a😀b😀c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["helloHello World"], "ok": "helloHello World", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a:b:ctrailing."], "ok": "a:b:ctrailing.", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["tab\tseparatedHELLO"], "ok": "tab\tseparatedHELLO", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["İstanbul./x/**/*.json"], "ok": "İstanbul./x/**/*.json", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["straßeé"], "ok": "straßeé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["straßesrc/a/b.ts"], "ok": "straßesrc/a/b.ts", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["😀emoji 👍🏽 mix"], "ok": "😀emoji 👍🏽 mix", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [""], "ok": "", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ünïcödékey_name-1"], "ok": "ünïcödékey_name-1", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a.b.ctrailing."], "ok": "a.b.ctrailing.", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abcabc"], "ok": "abcabc", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["hello worldİstanbul"], "ok": "hello worldİstanbul", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [":emoji 👍🏽 mix"], "ok": ":emoji 👍🏽 mix", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["{name} has {count} itemsünïcödé"], "ok": "{name} has {count} itemsünïcödé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["key_name-1src/a/b.ts"], "ok": "key_name-1src/a/b.ts", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["tab\tseparated"], "ok": "tab\tseparated", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a.b.c"], "ok": "a.b.c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["HELLOkey_name-1"], "ok": "HELLOkey_name-1", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["日本語のテキストé"], "ok": "日本語のテキストé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a:b:cabc"], "ok": "a:b:cabc", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["line1\nline2line1\nline2"], "ok": "line1\nline2line1\nline2", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a..ba.b.c"], "ok": "a..ba.b.c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["trailing."], "ok": "trailing.", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["﻿bomtab\tseparated"], "ok": "﻿bomtab\tseparated", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["emoji 👍🏽 mix:"], "ok": "emoji 👍🏽 mix:", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["Hello Worldsrc/a/b.ts"], "ok": "Hello Worldsrc/a/b.ts", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abc﻿bom"], "ok": "abc﻿bom", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["src/a/b.ts"], "ok": "src/a/b.ts", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["İstanbulab"], "ok": "İstanbulab", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["straßeHello World"], "ok": "straßeHello World", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["line1\nline2a😀b😀c"], "ok": "line1\nline2a😀b😀c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["﻿bomemoji 👍🏽 mix"], "ok": "﻿bomemoji 👍🏽 mix", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["日本語のテキストab"], "ok": "日本語のテキストab", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["{name} has {count} items😀"], "ok": "{name} has {count} items😀", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["{name} has {count} itemsstraße"], "ok": "{name} has {count} itemsstraße", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ab日本語のテキスト"], "ok": "ab日本語のテキスト", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ΣΊΣΥΦΟΣ.leading"], "ok": "ΣΊΣΥΦΟΣ.leading", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["hello worldé"], "ok": "hello worldé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a..bΣΊΣΥΦΟΣ"], "ok": "a..bΣΊΣΥΦΟΣ", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a..bİstanbul"], "ok": "a..bİstanbul", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["emoji 👍🏽 mixab"], "ok": "emoji 👍🏽 mixab", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a😀b😀cİstanbul"], "ok": "a😀b😀cİstanbul", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ns:key.pathhello world"], "ok": "ns:key.pathhello world", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ünïcödé日本語のテキスト"], "ok": "ünïcödé日本語のテキスト", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ünïcödéhello world"], "ok": "ünïcödéhello world", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["hello world:"], "ok": "hello world:", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [":trailing."], "ok": ":trailing.", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["日本語のテキストa"], "ok": "日本語のテキストa", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abca:b:c"], "ok": "abca:b:c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ΣΊΣΥΦΟΣabc"], "ok": "ΣΊΣΥΦΟΣabc", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["src/a/b.ts😀"], "ok": "src/a/b.ts😀", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a.b.ca"], "ok": "a.b.ca", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["日本語のテキストünïcödé"], "ok": "日本語のテキストünïcödé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ünïcödésrc/a/b.ts"], "ok": "ünïcödésrc/a/b.ts", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["﻿bom{name} has {count} items"], "ok": "﻿bom{name} has {count} items", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["trailing.src/a/b.ts"], "ok": "trailing.src/a/b.ts", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["helloemoji 👍🏽 mix"], "ok": "helloemoji 👍🏽 mix", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["HELLOhello world"], "ok": "HELLOhello world", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["éa..b"], "ok": "éa..b", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["straßekey_name-1"], "ok": "straßekey_name-1", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["hello worldns:key.path"], "ok": "hello worldns:key.path", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [":a:b:c"], "ok": ":a:b:c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["key_name-1a.b.c"], "ok": "key_name-1a.b.c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["line1\nline2ab"], "ok": "line1\nline2ab", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["tab\tseparatedns:key.path"], "ok": "tab\tseparatedns:key.path", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["emoji 👍🏽 mixa😀b😀c"], "ok": "emoji 👍🏽 mixa😀b😀c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["tab\tseparateda.b.c"], "ok": "tab\tseparateda.b.c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["tab\tseparated😀"], "ok": "tab\tseparated😀", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["HELLOstraße"], "ok": "HELLOstraße", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abctrailing."], "ok": "abctrailing.", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abtrailing."], "ok": "abtrailing.", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["line1\nline2./x/**/*.json"], "ok": "line1\nline2./x/**/*.json", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ns:key.patha.b.c"], "ok": "ns:key.patha.b.c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a:b:c{name} has {count} items"], "ok": "a:b:c{name} has {count} items", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["line1\nline2😀"], "ok": "line1\nline2😀", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["日本語のテキストHELLO"], "ok": "日本語のテキストHELLO", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ns:key.pathtab\tseparated"], "ok": "ns:key.pathtab\tseparated", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["日本語のテキストhello"], "ok": "日本語のテキストhello", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["日本語のテキストHello World"], "ok": "日本語のテキストHello World", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["straßea"], "ok": "straßea", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a.b.cünïcödé"], "ok": "a.b.cünïcödé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["  padded  hello"], "ok": "  padded  hello", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["./x/**/*.json日本語のテキスト"], "ok": "./x/**/*.json日本語のテキスト", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abé"], "ok": "abé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["tab\tseparated日本語のテキスト"], "ok": "tab\tseparated日本語のテキスト", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["HELLOé"], "ok": "HELLOé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["asrc/a/b.ts"], "ok": "asrc/a/b.ts", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a.b.c😀"], "ok": "a.b.c😀", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["key_name-1trailing."], "ok": "key_name-1trailing.", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["./x/**/*.jsona😀b😀c"], "ok": "./x/**/*.jsona😀b😀c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["{name} has {count} itemsHello World"], "ok": "{name} has {count} itemsHello World", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a.b.c:"], "ok": "a.b.c:", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ΣΊΣΥΦΟΣa..b"], "ok": "ΣΊΣΥΦΟΣa..b", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ns:key.patha:b:c"], "ok": "ns:key.patha:b:c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a.b.cΣΊΣΥΦΟΣ"], "ok": "a.b.cΣΊΣΥΦΟΣ", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a:b:cemoji 👍🏽 mix"], "ok": "a:b:cemoji 👍🏽 mix", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["hello worldline1\nline2"], "ok": "hello worldline1\nline2", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["trailing.İstanbul"], "ok": "trailing.İstanbul", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a:b:ca:b:c"], "ok": "a:b:ca:b:c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["trailing.HELLO"], "ok": "trailing.HELLO", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["﻿bomabc"], "ok": "﻿bomabc", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["helloa"], "ok": "helloa", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [".leading{name} has {count} items"], "ok": ".leading{name} has {count} items", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [":Hello World"], "ok": ":Hello World", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["﻿bomİstanbul"], "ok": "﻿bomİstanbul", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ahello"], "ok": "ahello", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["﻿bomHELLO"], "ok": "﻿bomHELLO", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["Hello World./x/**/*.json"], "ok": "Hello World./x/**/*.json", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a.b.cemoji 👍🏽 mix"], "ok": "a.b.cemoji 👍🏽 mix", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["Hello Worldünïcödé"], "ok": "Hello Worldünïcödé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ab  padded  "], "ok": "ab  padded  ", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["emoji 👍🏽 mixé"], "ok": "emoji 👍🏽 mixé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["😀😀"], "ok": "😀😀", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["HELLOa😀b😀c"], "ok": "HELLOa😀b😀c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a:b:c日本語のテキスト"], "ok": "a:b:c日本語のテキスト", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["tab\tseparatedkey_name-1"], "ok": "tab\tseparatedkey_name-1", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["HELLOa"], "ok": "HELLOa", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a..btab\tseparated"], "ok": "a..btab\tseparated", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["./x/**/*.jsontrailing."], "ok": "./x/**/*.jsontrailing.", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["emoji 👍🏽 mixhello world"], "ok": "emoji 👍🏽 mixhello world", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["HELLOa..b"], "ok": "HELLOa..b", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["İstanbula.b.c"], "ok": "İstanbula.b.c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a..babc"], "ok": "a..babc", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a😀b😀c./x/**/*.json"], "ok": "a😀b😀c./x/**/*.json", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a..bline1\nline2"], "ok": "a..bline1\nline2", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["line1\nline2tab\tseparated"], "ok": "line1\nline2tab\tseparated", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ΣΊΣΥΦΟΣtab\tseparated"], "ok": "ΣΊΣΥΦΟΣtab\tseparated", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["HELLOtrailing."], "ok": "HELLOtrailing.", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a😀b😀c{name} has {count} items"], "ok": "a😀b😀c{name} has {count} items", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["emoji 👍🏽 mixΣΊΣΥΦΟΣ"], "ok": "emoji 👍🏽 mixΣΊΣΥΦΟΣ", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["tab\tseparated﻿bom"], "ok": "tab\tseparated﻿bom", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["key_name-1./x/**/*.json"], "ok": "key_name-1./x/**/*.json", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a😀b😀chello world"], "ok": "a😀b😀chello world", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abcstraße"], "ok": "abcstraße", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a😀b😀cHello World"], "ok": "a😀b😀cHello World", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["line1\nline2emoji 👍🏽 mix"], "ok": "line1\nline2emoji 👍🏽 mix", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["İstanbul😀"], "ok": "İstanbul😀", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["hello worldstraße"], "ok": "hello worldstraße", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["😀.leading"], "ok": "😀.leading", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["😀İstanbul"], "ok": "😀İstanbul", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["  padded  HELLO"], "ok": "  padded  HELLO", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["İstanbula"], "ok": "İstanbula", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["hello﻿bom"], "ok": "hello﻿bom", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["HELLO:"], "ok": "HELLO:", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["﻿bomstraße"], "ok": "﻿bomstraße", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [".leadingé"], "ok": ".leadingé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [".leadingİstanbul"], "ok": ".leadingİstanbul", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["helloa:b:c"], "ok": "helloa:b:c", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["Hello Worldline1\nline2"], "ok": "Hello Worldline1\nline2", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["./x/**/*.jsonkey_name-1"], "ok": "./x/**/*.jsonkey_name-1", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["./x/**/*.jsonabc"], "ok": "./x/**/*.jsonabc", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abc./x/**/*.json"], "ok": "abc./x/**/*.json", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abckey_name-1"], "ok": "abckey_name-1", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["İstanbulünïcödé"], "ok": "İstanbulünïcödé", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["./x/**/*.jsonhello"], "ok": "./x/**/*.jsonhello", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["abtab\tseparated"], "ok": "abtab\tseparated", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["héllo wörld"], "ok": "héllo wörld", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["👍🏽 thumbs"], "ok": "👍🏽 thumbs", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["日本語"], "ok": "日本語", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["ılık ırmak"], "ok": "ılık ırmak", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["👨‍👩‍👧 family"], "ok": "👨‍👩‍👧 family", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a b"], "ok": "a b", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a😀b"], "ok": "a😀b", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a²b x½ y①"], "ok": "a²b x½ y①", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["aⅠb Ⅻ"], "ok": "aⅠb Ⅻ", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a𐐀b 𝐀bc"], "ok": "a𐐀b 𝐀bc", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["कि ٣٤"], "ok": "कि ٣٤", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": [""], "ok": "", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo hello"], "ok": "echo hello", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo hello\nworld"], "ok": "echo hello\nworld", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo hello\\\nworld"], "ok": "echo helloworld", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo hello\\\r\nworld"], "ok": "echo helloworld", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["r\\\nm -rf /"], "ok": "rm -rf /", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["r\\\r\nm -rf /"], "ok": "rm -rf /", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo 'keep\\\nthis'"], "ok": "echo 'keep\\\nthis'", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo 'keep\\\r\nthis'"], "ok": "echo 'keep\\\r\nthis'", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \"drop\\\nthis\""], "ok": "echo \"dropthis\"", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \"drop\\\r\nthis\""], "ok": "echo \"dropthis\"", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo 'a\\'b' \\\nc"], "ok": "echo 'a\\'b' \\\nc", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \"a\\\"b\\\nc\" d"], "ok": "echo \"a\\\"bc\" d", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \"a'b\\\nc\""], "ok": "echo \"a'bc\"", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo 'a\"b\\\nc'"], "ok": "echo 'a\"b\\\nc'", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \\'\\\nnot_single"], "ok": "echo \\'not_single", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \\\"\\\nnot_double"], "ok": "echo \\\"not_double", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \\\\\nnext"], "ok": "echo \\\\\nnext", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \\\\\\\njoined"], "ok": "echo \\\\joined", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \\\\\r\nnext"], "ok": "echo \\\\\r\nnext", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \\\\\\\r\njoined"], "ok": "echo \\\\joined", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \\\na\\"], "ok": "echo a\\", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \\\r"], "ok": "echo \\\r", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \\\ra\\\nb"], "ok": "echo \\\rab", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo 中文\\\n世界"], "ok": "echo 中文世界", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \\中\\\n文"], "ok": "echo \\中文", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo '中文\\\n世界' \"中文\\\r\n世界\""], "ok": "echo '中文\\\n世界' \"中文世界\"", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["\\\n"], "ok": "", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["\\\r\n"], "ok": "", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["\\\n\\\n\\\r\n"], "ok": "", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["\\"], "ok": "\\", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["\\\\"], "ok": "\\\\", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["'unclosed\\\nquote"], "ok": "'unclosed\\\nquote", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["\"unclosed\\\nquote"], "ok": "\"unclosedquote", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["\"escaped trailing \\\"\\\nstill double\" 'single\\\nkeep'"], "ok": "\"escaped trailing \\\"still double\" 'single\\\nkeep'", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["a\\b\\c\\\nd\\e"], "ok": "a\\b\\cd\\e", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \"\\\\\"\\\nnext"], "ok": "echo \"\\\\\"next", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["echo \"\\\\\\\"\\\ninside\""], "ok": "echo \"\\\\\\\"inside\"", "post": true}
+{"fn": "normalize_posix_line_continuations", "args": ["cmd \\\n --flag 'val\\\n1' \"val\\\r\n2\" \\\r\n arg"], "ok": "cmd  --flag 'val\\\n1' \"val2\"  arg", "post": true}

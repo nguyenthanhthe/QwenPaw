@@ -1,0 +1,14 @@
+[request]
+method = "POST"
+path = "/event"
+body = '{"event":"query.running","text":"Thinking"}'
+
+[request.headers]
+Content-Type = "application/json"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"

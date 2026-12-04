@@ -1,0 +1,10 @@
+[request]
+method = "GET"
+path = "/api/approval/list"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"

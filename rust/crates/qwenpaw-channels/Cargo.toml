@@ -1,0 +1,37 @@
+[package]
+name = "qwenpaw-channels"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-Rust channel framework, unified queue manager, access control, QR sessions, renderer, and 19 native protocol adapters for QwenPaw"
+
+[dependencies]
+qwenpaw-types = { path = "../qwenpaw-types" }
+qwenpaw-utils = { path = "../qwenpaw-utils" }
+qwenpaw-security = { path = "../qwenpaw-security" }
+qwenpaw-storage = { path = "../qwenpaw-storage" }
+async-trait = "0.1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = "0.3"
+hex = "0.4"
+hmac = "0.12"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+sha2 = "0.10"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

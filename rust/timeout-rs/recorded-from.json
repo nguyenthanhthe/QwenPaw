@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/utils/timeout.py",
+  "files": 1,
+  "fingerprint": "b4bcaf9936c1a61b",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 531,
+  "cases_hash": "619ce9e25022a316",
+  "coverage": {
+    "lines": 57,
+    "reached": 54,
+    "files": [
+      {
+        "file": "src/qwenpaw/utils/timeout.py",
+        "lines": 57,
+        "reached": 54,
+        "missed": "23-24, 26"
+      }
+    ]
+  },
+  "generated": 531,
+  "dropped": 0,
+  "inapplicable": 0
+}

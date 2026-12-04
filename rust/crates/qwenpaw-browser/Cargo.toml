@@ -1,0 +1,29 @@
+[package]
+name = "qwenpaw-browser"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Native Rust browser control plane (CDP, Chrome Native Messaging bridge, session kernel, screenshots) for QwenPaw"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = "0.3"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+qwenpaw-types = { path = "../qwenpaw-types" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+subtle = "2"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-tungstenite = "0.24"
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

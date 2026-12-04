@@ -1,0 +1,10 @@
+[request]
+method = "DELETE"
+path = "/api/chats/chat-parity-001"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"

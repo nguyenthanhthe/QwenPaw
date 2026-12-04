@@ -1,0 +1,935 @@
+{"fn": "validate_channel_key", "args": ["./x/**/*.json"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ns:key.path"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a😀b😀c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["{name} has {count} items"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.ts"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a.b.c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a..ba.b.c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["HELLO"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": [":"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["straße"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["日本語のテキスト"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ünïcödéstraße"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["é"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": [".leading"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["{name} has {count} itemshello world"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["emoji 👍🏽 mix"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["😀"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ünïcödéabc"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["Hello WorldΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["Hello World"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a.b.chello"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["aΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["tab\tseparated"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["Hello Worldhello world"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": [""], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a..b"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a:b:c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["İstanbul"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["key_name-1"], "ok": "key_name-1", "post": true}
+{"fn": "validate_channel_key", "args": ["  padded  "], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hello world"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["line1\nline2"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a"], "ok": "a", "post": true}
+{"fn": "validate_channel_key", "args": ["a..bİstanbul"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["straße日本語のテキスト"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["abc"], "ok": "abc", "post": true}
+{"fn": "validate_channel_key", "args": ["hello{name} has {count} items"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ab"], "ok": "ab", "post": true}
+{"fn": "validate_channel_key", "args": ["日本語のテキストline1\nline2"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["HELLOé"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ns:key.pathsrc/a/b.ts"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ns:key.patha:b:c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["İstanbulΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["trailing."], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["éhello world"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["﻿bom"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hello world./x/**/*.json"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["İstanbulemoji 👍🏽 mix"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["😀hello"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["abc  padded  "], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hello"], "ok": "hello", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.tsa:b:c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["emoji 👍🏽 mixa😀b😀c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["tab\tseparated日本語のテキスト"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a:b:c😀"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.ts./x/**/*.json"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["😀é"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["helloline1\nline2"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a:b:ca:b:c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["  padded  tab\tseparated"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a..bΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ns:key.pathkey_name-1"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["﻿bomstraße"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a日本語のテキスト"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a:b:ca😀b😀c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["tab\tseparatedabc"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a:b:ctab\tseparated"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.ts  padded  "], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hello worldns:key.path"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hello worldİstanbul"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["key_name-1ab"], "ok": "key_name-1ab", "post": true}
+{"fn": "validate_channel_key", "args": ["helloΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["😀ns:key.path"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["line1\nline2é"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["  padded  a..b"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ünïcödéab"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.tshello"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["tab\tseparateda"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["key_name-1😀"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ünïcödéünïcödé"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["  padded  .leading"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hello  padded  "], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["line1\nline2ns:key.path"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["İstanbul😀"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["{name} has {count} itemsHello World"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a:b:csrc/a/b.ts"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["straßehello world"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["﻿bomHELLO"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["./x/**/*.jsonhello world"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["abΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["emoji 👍🏽 mix./x/**/*.json"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hello worldhello world"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["trailing.é"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.ts:"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["trailing.trailing."], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": [".leadingsrc/a/b.ts"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["日本語のテキストa"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": [".leadingHello World"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a😀b😀ca:b:c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hello worldHello World"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a.b.cHello World"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["helloabc"], "ok": "helloabc", "post": true}
+{"fn": "validate_channel_key", "args": ["😀日本語のテキスト"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["éemoji 👍🏽 mix"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.tstab\tseparated"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["./x/**/*.jsontrailing."], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["abünïcödé"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["emoji 👍🏽 mixstraße"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["line1\nline2./x/**/*.json"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ΣΊΣΥΦΟΣ日本語のテキスト"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["😀:"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["straßea"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a.b.cΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["aHELLO"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.tsa"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a..ba"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["./x/**/*.json{name} has {count} items"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ΣΊΣΥΦΟΣİstanbul"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.tskey_name-1"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hello worldΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a..bhello world"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a.b.cİstanbul"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["日本語のテキストhello world"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ünïcödéhello world"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["日本語のテキストstraße"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": [":.leading"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["./x/**/*.jsonünïcödé"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ünïcödésrc/a/b.ts"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["{name} has {count} itemsa"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ünïcödéa.b.c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["abkey_name-1"], "ok": "abkey_name-1", "post": true}
+{"fn": "validate_channel_key", "args": ["HELLOHello World"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ünïcödé😀"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["key_name-1src/a/b.ts"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a.b.ca"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["İstanbultrailing."], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ab😀"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["tab\tseparatedünïcödé"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["é﻿bom"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["trailing.:"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": [":straße"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.tsa..b"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.ts😀"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["😀a😀b😀c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["HELLOkey_name-1"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["İstanbulabc"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["emoji 👍🏽 mixHello World"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["trailing.straße"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ünïcödéa😀b😀c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a:b:ctrailing."], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a😀b😀cns:key.path"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["😀abc"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["abtab\tseparated"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": [".leadinga😀b😀c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["日本語のテキストsrc/a/b.ts"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["  padded  a"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a..b﻿bom"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a.b.cabc"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a:b:c日本語のテキスト"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["./x/**/*.json:"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a.b.ca.b.c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hello world.leading"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a😀b😀ca😀b😀c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ünïcödéns:key.path"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["HELLOünïcödé"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["{name} has {count} items日本語のテキスト"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a:b:c  padded  "], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ab:"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hellohello"], "ok": "hellohello", "post": true}
+{"fn": "validate_channel_key", "args": ["a😀b😀ctab\tseparated"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["Hello Worlda..b"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a:b:cHELLO"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["abca:b:c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["  padded  src/a/b.ts"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["emoji 👍🏽 mix😀"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a..btrailing."], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["😀./x/**/*.json"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a:b:ca.b.c"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["éa"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a😀b😀c./x/**/*.json"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["😀tab\tseparated"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hello😀"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["hellohello world"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a😀b😀cünïcödé"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ahello"], "ok": "ahello", "post": true}
+{"fn": "validate_channel_key", "args": ["helloünïcödé"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["trailing.key_name-1"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ns:key.pathemoji 👍🏽 mix"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["﻿bom.leading"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["key_name-1./x/**/*.json"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a.b.ctab\tseparated"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ΣΊΣΥΦΟΣHELLO"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["src/a/b.ts{name} has {count} items"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a.b.cab"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["emoji 👍🏽 mixemoji 👍🏽 mix"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["trailing.😀"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": [":line1\nline2"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ns:key.path.leading"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["héllo wörld"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["👍🏽 thumbs"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["日本語"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ılık ırmak"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["👨‍👩‍👧 family"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a b"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a😀b"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a²b x½ y①"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["aⅠb Ⅻ"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a𐐀b 𝐀bc"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["कि ٣٤"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["Iı İi"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["K K k"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ſ s S"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["x‍y 👨‍👩‍👧"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a b c　d"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["١٢٣ ٤٥"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["𝟘𝟙 ²³"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["snake_case foo-bar o'neil"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ǅungla Ǆ"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["one\r\ntwo threefour"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["café café"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["ΣΑΣ σας ς"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_digest", "args": ["日本語のテキスト"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["./x/**/*.jsonab"], "kwargs": {"name": ""}, "error": "DescriptorValidationError:  must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [""], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["LL"], "kwargs": {"name": "HELLOa"}, "error": "DescriptorValidationError: HELLOa must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["日本語のテキスト"], "kwargs": {"name": "HELLO"}, "error": "DescriptorValidationError: HELLO must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a😀b😀ca😀b😀c"], "kwargs": {"name": "ab.leading"}, "error": "DescriptorValidationError: ab.leading must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ar"], "kwargs": {"name": "tab\tseparated"}, "error": "DescriptorValidationError: tab\tseparated must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["﻿bomline1\nline2"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ünïcödé"], "kwargs": {"name": "tab\tseparatedhello world"}, "error": "DescriptorValidationError: tab\tseparatedhello world must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a..b"], "kwargs": {"name": "hello world"}, "error": "DescriptorValidationError: hello world must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["src/a/b.ts"], "kwargs": {"name": ""}, "error": "DescriptorValidationError:  must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a..b"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ab"], "kwargs": {"name": "ns:key.path"}, "error": "DescriptorValidationError: ns:key.path must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["テ"], "kwargs": {"name": "日本語のテキスト"}, "error": "DescriptorValidationError: 日本語のテキスト must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a:b:c"], "kwargs": {"name": "ns:key.path"}, "error": "DescriptorValidationError: ns:key.path must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["hello worldns:key.path"], "kwargs": {"name": "key_name-1a"}, "error": "DescriptorValidationError: key_name-1a must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ΣΊΣΥΦΟΣhello world"], "kwargs": {"name": "a:b:c"}, "error": "DescriptorValidationError: a:b:c must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ab"], "kwargs": {"name": "b"}, "error": "DescriptorValidationError: b must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["﻿bom"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ns:key.path"], "kwargs": {"name": "Hello World"}, "error": "DescriptorValidationError: Hello World must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a😀b😀c"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["abc"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [".leading"], "kwargs": {"name": "日本語のテキスト"}, "error": "DescriptorValidationError: 日本語のテキスト must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["BO"], "kwargs": {"name": "﻿bom"}, "error": "DescriptorValidationError: ﻿bom must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["aa.b.c"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["e"], "kwargs": {"name": "é"}, "error": "DescriptorValidationError: é must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["tab\tseparated"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a..b"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["HELLO"], "kwargs": {"name": "tab\tseparated"}, "error": "DescriptorValidationError: tab\tseparated must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["src/a/b.ts"], "kwargs": {"name": "a..b"}, "error": "DescriptorValidationError: a..b must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a.b.c"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["src/a/b.ts"], "kwargs": {"name": "ab"}, "error": "DescriptorValidationError: ab must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["İstanbul"], "kwargs": {"name": "key_name-1"}, "error": "DescriptorValidationError: key_name-1 must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a😀b😀c"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["hellohello world"], "kwargs": {"name": "日本語のテキスト"}, "error": "DescriptorValidationError: 日本語のテキスト must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [".leadingab"], "kwargs": {"name": "tab\tseparated"}, "error": "DescriptorValidationError: tab\tseparated must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["./x/**/*.json"], "kwargs": {"name": "line1\nline2"}, "error": "DescriptorValidationError: line1\nline2 must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["emoji 👍🏽 mix"], "kwargs": {"name": "./x/**/*.jsonstraße"}, "error": "DescriptorValidationError: ./x/**/*.jsonstraße must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["tab\tseparated"], "kwargs": {"name": "ra"}, "error": "DescriptorValidationError: ra must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["İstanbulns:key.path"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["  padded  "], "kwargs": {"name": "İstanbul"}, "error": "DescriptorValidationError: İstanbul must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a..b"], "kwargs": {"name": ""}, "error": "DescriptorValidationError:  must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["  padded  "], "kwargs": {"name": "a😀b😀c"}, "error": "DescriptorValidationError: a😀b😀c must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["{name} has {count} itemsé"], "kwargs": {"name": "a😀b😀c"}, "error": "DescriptorValidationError: a😀b😀c must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["  padded  "], "kwargs": {"name": "  "}, "error": "DescriptorValidationError:    must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [":key_name-1"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["straße"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a😀b😀cabc"], "kwargs": {"name": ""}, "error": "DescriptorValidationError:  must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["helloa.b.c"], "kwargs": {"name": "Hello World"}, "error": "DescriptorValidationError: Hello World must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["./x/**/*.jsona.b.c"], "kwargs": {"name": "﻿bom"}, "error": "DescriptorValidationError: ﻿bom must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["emoji 👍🏽 mix"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["日本語のテキスト"], "kwargs": {"name": "src/a/b.ts"}, "error": "DescriptorValidationError: src/a/b.ts must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["./x/**/*.json"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["😀"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ab"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["é日本語のテキスト"], "kwargs": {"name": "hello"}, "error": "DescriptorValidationError: hello must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [":"], "kwargs": {"name": ":"}, "error": "DescriptorValidationError: : must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["HELLO"], "kwargs": {"name": "ab"}, "error": "DescriptorValidationError: ab must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [":"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["line1\nline2"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["straße"], "kwargs": {"name": "raße"}, "error": "DescriptorValidationError: raße must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ns:key.path"], "kwargs": {"name": "😀"}, "error": "DescriptorValidationError: 😀 must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"name": "İstanbulİstanbul"}, "error": "DescriptorValidationError: İstanbulİstanbul must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a"], "kwargs": {"name": "ünïcödéa.b.c"}, "error": "DescriptorValidationError: ünïcödéa.b.c must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["日本語のテキスト"], "kwargs": {"name": ".leadingkey_name-1"}, "error": "DescriptorValidationError: .leadingkey_name-1 must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a.b.c"], "kwargs": {"name": "ünïcödé"}, "error": "DescriptorValidationError: ünïcödé must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["HELLOhello"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["hello world"], "kwargs": {"name": "HELLO"}, "error": "DescriptorValidationError: HELLO must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a..b"], "kwargs": {"name": ":"}, "error": "DescriptorValidationError: : must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["b:"], "kwargs": {"name": "a:b:c"}, "error": "DescriptorValidationError: a:b:c must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a..b"], "kwargs": {"name": "emoji 👍🏽 mixkey_name-1"}, "error": "DescriptorValidationError: emoji 👍🏽 mixkey_name-1 must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a.b.chello"], "kwargs": {"name": "a😀b😀c"}, "error": "DescriptorValidationError: a😀b😀c must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["😀"], "kwargs": {"name": "😀﻿bom"}, "error": "DescriptorValidationError: 😀﻿bom must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ünïcödé"], "kwargs": {"name": "ns:key.path"}, "error": "DescriptorValidationError: ns:key.path must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["abc"], "kwargs": {"name": "é"}, "error": "DescriptorValidationError: é must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a:b:c﻿bom"], "kwargs": {"name": "﻿bo"}, "error": "DescriptorValidationError: ﻿bo must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["straße"], "kwargs": {"name": "ΣΊΣΥΦΟΣabc"}, "error": "DescriptorValidationError: ΣΊΣΥΦΟΣabc must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["hello"], "kwargs": {"name": "hel"}, "error": "DescriptorValidationError: hel must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["Hello WorldHello World"], "kwargs": {"name": "abcé"}, "error": "DescriptorValidationError: abcé must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["Hello Worlda.b.c"], "kwargs": {"name": "hello world"}, "error": "DescriptorValidationError: hello world must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["abc"], "kwargs": {"name": "ab"}, "error": "DescriptorValidationError: ab must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["日本語のテキスト"], "kwargs": {"name": "line1\nline2"}, "error": "DescriptorValidationError: line1\nline2 must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [".leading"], "kwargs": {"name": "A"}, "error": "DescriptorValidationError: A must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["abc"], "kwargs": {"name": "c"}, "error": "DescriptorValidationError: c must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["emoji 👍🏽 mix"], "kwargs": {"name": ".leading"}, "error": "DescriptorValidationError: .leading must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["{name} has {count} items"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["😀"], "kwargs": {"name": "line1\nline2"}, "error": "DescriptorValidationError: line1\nline2 must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["İstanbul"], "kwargs": {"name": ":"}, "error": "DescriptorValidationError: : must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [":"], "kwargs": {"name": "trailing.:"}, "error": "DescriptorValidationError: trailing.: must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [".leading"], "kwargs": {"name": ".leadingab"}, "error": "DescriptorValidationError: .leadingab must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"name": ""}, "error": "DescriptorValidationError:  must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a😀b😀c"], "kwargs": {"name": "HELLO"}, "error": "DescriptorValidationError: HELLO must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["trailing."], "kwargs": {"name": "ns:key.pathΣΊΣΥΦΟΣ"}, "error": "DescriptorValidationError: ns:key.pathΣΊΣΥΦΟΣ must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["日本語のテキスト"], "kwargs": {"name": "ünïcödé"}, "error": "DescriptorValidationError: ünïcödé must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["HELLO"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a:b:c"], "kwargs": {"name": "straße"}, "error": "DescriptorValidationError: straße must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [":"], "kwargs": {"name": "😀"}, "error": "DescriptorValidationError: 😀 must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["日本語のテキスト"], "kwargs": {"name": "a"}, "error": "DescriptorValidationError: a must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["Hello World"], "kwargs": {"name": "abc"}, "error": "DescriptorValidationError: abc must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["line1\nline2"], "kwargs": {"name": "abc"}, "error": "DescriptorValidationError: abc must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ns:key.path"], "kwargs": {"name": "h"}, "error": "DescriptorValidationError: h must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["{name} has {count} items"], "kwargs": {"name": "abc"}, "error": "DescriptorValidationError: abc must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["﻿bom"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["src/a/b.tsa..b"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["😀{name} has {count} items"], "kwargs": {"name": "ΣΊΣΥΦΟΣ"}, "error": "DescriptorValidationError: ΣΊΣΥΦΟΣ must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a.b.c"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["emoji 👍🏽 mix"], "kwargs": {"name": "a.b.c"}, "error": "DescriptorValidationError: a.b.c must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["trailing."], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ünïcödé"], "kwargs": {"name": "﻿boma..b"}, "error": "DescriptorValidationError: ﻿boma..b must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ünïcödé"], "kwargs": {"name": "😀﻿bom"}, "error": "DescriptorValidationError: 😀﻿bom must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [""], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["tab\tseparated"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [".leading"], "kwargs": {"name": "adin"}, "error": "DescriptorValidationError: adin must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["straße"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [".leading"], "kwargs": {"name": "ΣΊΣΥΦΟΣ"}, "error": "DescriptorValidationError: ΣΊΣΥΦΟΣ must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a"], "kwargs": {"name": "a..b日本語のテキスト"}, "error": "DescriptorValidationError: a..b日本語のテキスト must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a..b"], "kwargs": {"name": "trailing."}, "error": "DescriptorValidationError: trailing. must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a.b.c"], "kwargs": {"name": "Hello World"}, "error": "DescriptorValidationError: Hello World must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["straße"], "kwargs": {"name": "src/a/b.ts"}, "error": "DescriptorValidationError: src/a/b.ts must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["HELLO"], "kwargs": {"name": "hello world"}, "error": "DescriptorValidationError: hello world must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ΟΣ"], "kwargs": {"name": "ΣΊΣΥΦΟΣ"}, "error": "DescriptorValidationError: ΣΊΣΥΦΟΣ must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["İstanbul"], "kwargs": {"name": "日本語のテキスト"}, "error": "DescriptorValidationError: 日本語のテキスト must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["emoji 👍🏽 mix"], "kwargs": {"name": ":日本語のテキスト"}, "error": "DescriptorValidationError: :日本語のテキスト must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["hello world"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["trailing."], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [""], "kwargs": {"name": "straße"}, "error": "DescriptorValidationError: straße must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["line1\nline2"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ünïcödé"], "kwargs": {"name": "{name} has {count} itemsa..b"}, "error": "DescriptorValidationError: {name} has {count} itemsa..b must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["key_name-1"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["語"], "kwargs": {"name": "日本語のテキスト"}, "error": "DescriptorValidationError: 日本語のテキスト must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["bc"], "kwargs": {"name": "abc"}, "error": "DescriptorValidationError: abc must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["{name} has {count} items"], "kwargs": {"name": "hello﻿bom"}, "error": "DescriptorValidationError: hello﻿bom must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a"], "kwargs": {"name": "  padded  "}, "error": "DescriptorValidationError:   padded   must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ΦΟ"], "kwargs": {"name": "ΣΊΣΥΦΟΣ"}, "error": "DescriptorValidationError: ΣΊΣΥΦΟΣ must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["é"], "kwargs": {"name": "́"}, "error": "DescriptorValidationError: ́ must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ab﻿bom"], "kwargs": {"name": "tab\tseparated"}, "error": "DescriptorValidationError: tab\tseparated must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a:b:cHello World"], "kwargs": {"name": "line1\nline2"}, "error": "DescriptorValidationError: line1\nline2 must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["😀"], "kwargs": {"name": "😀"}, "error": "DescriptorValidationError: 😀 must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["İstanbul"], "kwargs": {"name": "😀.leading"}, "error": "DescriptorValidationError: 😀.leading must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [":"], "kwargs": {"name": "a:b:c"}, "error": "DescriptorValidationError: a:b:c must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["trailing."], "kwargs": {"name": "ab"}, "error": "DescriptorValidationError: ab must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["{name} has {count} items"], "kwargs": {"name": "HELLOstraße"}, "error": "DescriptorValidationError: HELLOstraße must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["İstanbul"], "kwargs": {"name": "a"}, "error": "DescriptorValidationError: a must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a.b.c"], "kwargs": {"name": "a..b"}, "error": "DescriptorValidationError: a..b must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["É"], "kwargs": {"name": "trailing.é"}, "error": "DescriptorValidationError: trailing.é must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["  padded  "], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a"], "kwargs": {"name": "hello world"}, "error": "DescriptorValidationError: hello world must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["HELLO"], "kwargs": {"name": "LO"}, "error": "DescriptorValidationError: LO must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["trailing."], "kwargs": {"name": "./x/**/*.json"}, "error": "DescriptorValidationError: ./x/**/*.json must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["hello"], "kwargs": {"name": "  padded  "}, "error": "DescriptorValidationError:   padded   must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a:b:cé"], "kwargs": {"name": "  padded  "}, "error": "DescriptorValidationError:   padded   must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ΣΊΣΥΦΟΣ日本語のテキスト"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ünïcödé"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["  padded  "], "kwargs": {"name": "日本語のテキスト"}, "error": "DescriptorValidationError: 日本語のテキスト must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["./x/**/*.json"], "kwargs": {"name": "trailing."}, "error": "DescriptorValidationError: trailing. must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["key_name-1"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ns:key.pathtrailing."], "kwargs": {"name": "a:b:c"}, "error": "DescriptorValidationError: a:b:c must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a..b"], "kwargs": {"name": "{name} has {count} items"}, "error": "DescriptorValidationError: {name} has {count} items must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["Hello World"], "kwargs": {"name": "﻿bom{name} has {count} items"}, "error": "DescriptorValidationError: ﻿bom{name} has {count} items must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a:b:c"], "kwargs": {"name": ""}, "error": "DescriptorValidationError:  must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["Hello World"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["{name} has {count} items"], "kwargs": {"name": " has {count} items"}, "error": "DescriptorValidationError:  has {count} items must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["abc"], "kwargs": {"name": "b"}, "error": "DescriptorValidationError: b must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["İstanbulsrc/a/b.ts"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["hello world"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["tab\tseparated"], "kwargs": {"name": "B\tSE"}, "error": "DescriptorValidationError: B\tSE must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["é"], "kwargs": {}, "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["aba.b.c"], "kwargs": {"name": "  padded  "}, "error": "DescriptorValidationError:   padded   must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["A..B"], "kwargs": {"name": "a..b:"}, "error": "DescriptorValidationError: a..b: must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [".leading"], "kwargs": {"name": "HELLO"}, "error": "DescriptorValidationError: HELLO must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a..b"], "kwargs": {"name": "B"}, "error": "DescriptorValidationError: B must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a"], "kwargs": {"name": "hellostraße"}, "error": "DescriptorValidationError: hellostraße must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["{name} has {count} items"], "kwargs": {"name": "tab\tseparated"}, "error": "DescriptorValidationError: tab\tseparated must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["i 👍🏽 m"], "kwargs": {"name": "emoji 👍🏽 mixemoji 👍🏽 mix"}, "error": "DescriptorValidationError: emoji 👍🏽 mixemoji 👍🏽 mix must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["./x/**/*.json"], "kwargs": {"name": "emoji 👍🏽 mix"}, "error": "DescriptorValidationError: emoji 👍🏽 mix must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a:b:c"], "kwargs": {"name": "A:"}, "error": "DescriptorValidationError: A: must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["{name} has {count} items"], "kwargs": {"name": "{NAME} HAS {COUNT} I"}, "error": "DescriptorValidationError: {NAME} HAS {COUNT} I must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["oji 👍🏽 mi"], "kwargs": {"name": "emoji 👍🏽 mixa"}, "error": "DescriptorValidationError: emoji 👍🏽 mixa must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["{name} has {count} items"], "kwargs": {"name": " "}, "error": "DescriptorValidationError:   must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"name": "src/a/b.ts"}, "error": "DescriptorValidationError: src/a/b.ts must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["日本語のテキスト"], "kwargs": {"name": "  padded  "}, "error": "DescriptorValidationError:   padded   must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["Hello Worldtrailing."], "kwargs": {"name": "ing"}, "error": "DescriptorValidationError: ing must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["HELLO"], "kwargs": {"name": "ns:key.path"}, "error": "DescriptorValidationError: ns:key.path must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ünïcödé"], "kwargs": {"name": "﻿bom"}, "error": "DescriptorValidationError: ﻿bom must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["line1\nline2"], "kwargs": {"name": "é"}, "error": "DescriptorValidationError: é must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["  padded  "], "kwargs": {"name": " padded  "}, "error": "DescriptorValidationError:  padded   must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a.b.c"], "kwargs": {"name": ".leading"}, "error": "DescriptorValidationError: .leading must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": [":Hello World"], "kwargs": {"name": "İstanbul"}, "error": "DescriptorValidationError: İstanbul must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["ded "], "kwargs": {"name": "  padded  a"}, "error": "DescriptorValidationError:   padded  a must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["./x/**/*.json"], "kwargs": {"name": "hellotrailing."}, "error": "DescriptorValidationError: hellotrailing. must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["{name} has {count} items  padded  "], "kwargs": {"name": ".leading"}, "error": "DescriptorValidationError: .leading must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["😀"], "kwargs": {"name": "  padded  "}, "error": "DescriptorValidationError:   padded   must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["İstanbul"], "kwargs": {"name": "ΣΊΣΥΦΟΣ"}, "error": "DescriptorValidationError: ΣΊΣΥΦΟΣ must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["hello world"], "kwargs": {"name": "hello﻿bom"}, "error": "DescriptorValidationError: hello﻿bom must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a:b:c"], "kwargs": {"name": "hello world"}, "error": "DescriptorValidationError: hello world must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["a.b.c"], "kwargs": {"name": "straße"}, "error": "DescriptorValidationError: straße must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_python_abi", "args": [":日本語のテキスト"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["﻿bom"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["é"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["trailing.日本語のテキスト"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [""], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [".leadingİstanbul"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["{name} has {count} items"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["hello"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["Hello World./x/**/*.json"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["aba:b:c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["日本語のテキスト"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [".leadingemoji 👍🏽 mix"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["key_name-1ns:key.path"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["straße"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["aba😀b😀c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a..b"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["Hello World日本語のテキスト"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["😀"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["Hello World"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ab"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["abc"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["aa"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["  padded  "], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["HELLO"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ünïcödé"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [":"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a.b.c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["src/a/b.ts"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["line1\nline2"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["emoji 👍🏽 mix"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["emoji 👍🏽 mixsrc/a/b.ts"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["hello😀"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["key_name-1line1\nline2"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["﻿boma:b:c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [".leading"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["tab\tseparated"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["éİstanbul"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["key_name-1"], "ok": "key_name-1", "post": true}
+{"fn": "validate_python_abi", "args": ["İstanbul"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ΣΊΣΥΦΟΣtrailing."], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["﻿bomline1\nline2"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ns:key.path"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["abchello"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [".leadinga:b:c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [":tab\tseparated"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["src/a/b.tskey_name-1"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["hello world"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["./x/**/*.json"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["trailing.line1\nline2"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["  padded  :"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["helloa😀b😀c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["line1\nline2abc"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["emoji 👍🏽 mixé"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a😀b😀ca.b.c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a😀b😀c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["😀a😀b😀c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ünïcödéstraße"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["trailing."], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ns:key.path  padded  "], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["emoji 👍🏽 mixkey_name-1"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["  padded  ünïcödé"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [".leadinga"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["line1\nline2﻿bom"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a😀b😀ca:b:c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["日本語のテキスト日本語のテキスト"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a😀b😀ca..b"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ünïcödétrailing."], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["key_name-1😀"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["﻿bomab"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["{name} has {count} itemsé"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["tab\tseparated.leading"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a:b:c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a😀b😀cHello World"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["😀straße"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["İstanbul./x/**/*.json"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["abcİstanbul"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["emoji 👍🏽 mixΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["key_name-1hello"], "ok": "key_name-1hello", "post": true}
+{"fn": "validate_python_abi", "args": ["abhello"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["{name} has {count} itemsünïcödé"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ünïcödéhello"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["src/a/b.tshello world"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["{name} has {count} items😀"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["  padded  emoji 👍🏽 mix"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["line1\nline2hello world"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["helloemoji 👍🏽 mix"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["é.leading"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ΣΊΣΥΦΟΣhello world"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a😀b😀csrc/a/b.ts"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a﻿bom"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["😀ns:key.path"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["./x/**/*.jsontab\tseparated"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["éa:b:c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["tab\tseparatedab"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["line1\nline2Hello World"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["Hello WorldΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["İstanbul:"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["trailing.😀"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["  padded  日本語のテキスト"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ns:key.pathline1\nline2"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [".leadinga.b.c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ns:key.patha😀b😀c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["line1\nline2hello"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["./x/**/*.jsoné"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["abc  padded  "], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["İstanbula:b:c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ΣΊΣΥΦΟΣa.b.c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["hello worldstraße"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a..b.leading"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a..bé"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["key_name-1.leading"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ns:key.path日本語のテキスト"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a.b.cstraße"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a.b.c:"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a..b./x/**/*.json"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a..bΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["﻿bomünïcödé"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ünïcödéhello world"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [":a"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["Hello Worldns:key.path"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["😀line1\nline2"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["日本語のテキストΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["astraße"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["﻿bom./x/**/*.json"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ns:key.path.leading"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["😀./x/**/*.json"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["日本語のテキスト😀"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["emoji 👍🏽 mix{name} has {count} items"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["emoji 👍🏽 mix😀"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [":HELLO"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ns:key.path:"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["emoji 👍🏽 mix:"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["hello worldsrc/a/b.ts"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [":﻿bom"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a:b:chello"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["emoji 👍🏽 mix./x/**/*.json"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["日本語のテキストHELLO"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["straßehello"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["éa😀b😀c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["./x/**/*.jsonhello world"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["HELLOkey_name-1"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ünïcödésrc/a/b.ts"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["tab\tseparated:"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["line1\nline2a:b:c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["  padded  a..b"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["  padded  abc"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["src/a/b.tsHELLO"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ns:key.pathns:key.path"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["İstanbul日本語のテキスト"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["src/a/b.tsİstanbul"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["Hello World.leading"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["abca"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a:b:c  padded  "], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["aline1\nline2"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ünïcödéa.b.c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ns:key.pathtrailing."], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ünïcödé﻿bom"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["HELLO日本語のテキスト"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["key_name-1straße"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a.b.cİstanbul"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["hello{name} has {count} items"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["aba.b.c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["Hello Worlda.b.c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["line1\nline2.leading"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["é{name} has {count} items"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a:b:cHello World"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [".leadingline1\nline2"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["Hello Worldİstanbul"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["İstanbul😀"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["  padded  İstanbul"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ünïcödéΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ns:key.patha:b:c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a😀b😀cHELLO"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [".leadingHello World"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["key_name-1trailing."], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["emoji 👍🏽 mixHELLO"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["😀😀"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["İstanbula😀b😀c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["HELLOns:key.path"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["line1\nline2😀"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["日本語のテキストline1\nline2"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ünïcödéabc"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": [".leadingé"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["key_name-1é"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["hello worldHELLO"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["straße﻿bom"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a.b.ckey_name-1"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["helloa.b.c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["straßeΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["hello world日本語のテキスト"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["hellosrc/a/b.ts"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["::"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["./x/**/*.json.leading"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["HELLOhello"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["hello worldİstanbul"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["helloa:b:c"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["abΣΊΣΥΦΟΣ"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a.b.chello world"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["héllo wörld"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["👍🏽 thumbs"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["日本語"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ılık ırmak"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["👨‍👩‍👧 family"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a b"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a😀b"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a²b x½ y①"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["aⅠb Ⅻ"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a𐐀b 𝐀bc"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["कि ٣٤"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["Iı İi"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["K K k"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ſ s S"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["x‍y 👨‍👩‍👧"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["a b c　d"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["١٢٣ ٤٥"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["𝟘𝟙 ²³"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["snake_case foo-bar o'neil"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ǅungla Ǆ"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["one\r\ntwo threefour"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["café café"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["ΣΑΣ σας ς"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["line1\nline2"], "kwargs": {"allowed_platform_tags": ["src/a/b.ts"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["straße"], "kwargs": {"allowed_platform_tags": ["é﻿bom", "straße", "src/a/b.ts"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["trailing.日本語のテキスト"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a😀b😀c"], "kwargs": {"allowed_platform_tags": [":", ":"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["Hello World"], "kwargs": {"allowed_platform_tags": ["straße"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ns:key.path"], "kwargs": {"allowed_platform_tags": ["HELLO", "日本語のテキスト", "ns:key.path"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ab"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"allowed_platform_tags": ["a..b日本語のテキスト", "ΣΊΣΥΦΟΣa😀b😀c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["HELLO"], "kwargs": {"allowed_platform_tags": ["日本語のテキスト", "İstanbul"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["src/a/b.ts"], "kwargs": {"allowed_platform_tags": ["trailing.emoji 👍🏽 mix"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["é"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [":hello world"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["key_name-1a:b:c"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["abc"], "kwargs": {"allowed_platform_tags": ["a😀b😀c", "./x/**/*.json"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["a"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["tab\tseparated"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a:b:c"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["tab\tseparated"], "kwargs": {"allowed_platform_tags": ["hello world"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [":"], "kwargs": {"allowed_platform_tags": ["tab\tseparated", "tab\tseparated", "a..b"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["trailing."], "kwargs": {"allowed_platform_tags": ["HELLO"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ns:key.path"], "kwargs": {"allowed_platform_tags": ["ns:key.path", "Hello Worldhello world"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a..b"], "kwargs": {"allowed_platform_tags": ["é"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [".leading"], "kwargs": {"allowed_platform_tags": ["tab\tseparated"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["{name} has {count} items"], "kwargs": {"allowed_platform_tags": ["hello world"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a"], "kwargs": {"allowed_platform_tags": ["key_name-1", "  padded  ", "{name} has {count} items"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["key_name-1"], "kwargs": {"allowed_platform_tags": [":", "a:b:c", "trailing."]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["trailing..leading"], "kwargs": {"allowed_platform_tags": ["abc"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["line1\nline2"], "kwargs": {"allowed_platform_tags": ["hello worldhello world", ":", "Hello World"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["abc"], "kwargs": {"allowed_platform_tags": ["src/a/b.ts", "ΣΊΣΥΦΟΣ", "a😀b😀c"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["a😀b😀c"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["Hello World"], "kwargs": {"allowed_platform_tags": ["a.b.cns:key.path"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["HELLO"], "kwargs": {"allowed_platform_tags": ["a.b.c", "ünïcödéΣΊΣΥΦΟΣ", "key_name-1"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["😀"], "kwargs": {"allowed_platform_tags": ["a.leading"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["{name} has {count} items😀"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["emoji 👍🏽 mixé"], "kwargs": {"allowed_platform_tags": ["ns:key.pathé", "src/a/b.ts"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [":"], "kwargs": {"allowed_platform_tags": [""]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["./x/**/*.json"], "kwargs": {"allowed_platform_tags": ["hello"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["line1\nline2"], "kwargs": {"allowed_platform_tags": ["hello world"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["key_name-1"], "kwargs": {"allowed_platform_tags": ["﻿bom"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["tab\tseparatedabc"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [":HELLO"], "kwargs": {"allowed_platform_tags": ["ünïcödé"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["./x/**/*.jsonkey_name-1"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a"], "kwargs": {"allowed_platform_tags": ["abc", "ns:key.path", "abc"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["trailing."], "kwargs": {"allowed_platform_tags": ["hello world", "İstanbul"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["﻿bom"], "kwargs": {"allowed_platform_tags": ["ns:key.path", "é"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["😀"], "kwargs": {"allowed_platform_tags": ["a😀b😀c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ns:key.path"], "kwargs": {"allowed_platform_tags": ["a😀b😀c", "src/a/b.ts"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [".leading"], "kwargs": {"allowed_platform_tags": ["hello world", "straße", "é"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["line1\nline2İstanbul"], "kwargs": {"allowed_platform_tags": ["é", "a"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a😀b😀c"], "kwargs": {"allowed_platform_tags": ["./x/**/*.json", "Hello Worldhello world", "hello worldhello"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["Hello World"], "kwargs": {"allowed_platform_tags": [".leading"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["é"], "kwargs": {"allowed_platform_tags": ["a..b", "HELLO", ".leading"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["./x/**/*.json"], "kwargs": {"allowed_platform_tags": ["key_name-1", "src/a/b.tsa😀b😀c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["日本語のテキスト"], "kwargs": {"allowed_platform_tags": ["trailing.", "line1\nline2"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ünïcödé"], "kwargs": {"allowed_platform_tags": ["İstanbul"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["trailing."], "kwargs": {"allowed_platform_tags": ["Hello World", "line1\nline2", "trailing."]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [""], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["abc"], "kwargs": {"allowed_platform_tags": ["a..b", "a..b"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": [":"], "kwargs": {"allowed_platform_tags": ["a", "key_name-1{name} has {count} items", "tab\tseparated"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["emoji 👍🏽 mix日本語のテキスト"], "kwargs": {"allowed_platform_tags": ["{name} has {count} items", "abc"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a😀b😀c"], "kwargs": {"allowed_platform_tags": ["a😀b😀c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["line1\nline2"], "kwargs": {"allowed_platform_tags": ["日本語のテキスト"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello world"], "kwargs": {"allowed_platform_tags": ["a:b:c", "./x/**/*.jsonİstanbul"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello"], "kwargs": {"allowed_platform_tags": ["emoji 👍🏽 mix", "hello worldns:key.path", "İstanbul"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["é"], "kwargs": {"allowed_platform_tags": ["./x/**/*.json", "ΣΊΣΥΦΟΣ", "emoji 👍🏽 mix"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["İstanbul"], "kwargs": {"allowed_platform_tags": ["ns:key.path", "a.b.c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["﻿bom"], "kwargs": {"allowed_platform_tags": ["a..b", "a.b.c", "a.b.c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["日本語のテキスト"], "kwargs": {"allowed_platform_tags": ["line1\nline2"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["{name} has {count} items"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["HELLOemoji 👍🏽 mix"], "kwargs": {"allowed_platform_tags": ["HELLO", "hello"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["line1\nline2"], "kwargs": {"allowed_platform_tags": ["hello world", "ab"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ünïcödé"], "kwargs": {"allowed_platform_tags": ["a..b", "﻿bom", "a"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["﻿bom"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["  padded  "], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [".leading"], "kwargs": {"allowed_platform_tags": ["日本語のテキストa..b", "a:b:c", "a.b.c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello world"], "kwargs": {"allowed_platform_tags": [".leading.leading"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ns:key.path"], "kwargs": {"allowed_platform_tags": ["a", "HELLO"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a.b.c:"], "kwargs": {"allowed_platform_tags": ["é"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["é"], "kwargs": {"allowed_platform_tags": ["./x/**/*.json", "ab"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["abab"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"allowed_platform_tags": ["hello world", "a.b.cünïcödé", "straße"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a:b:c"], "kwargs": {"allowed_platform_tags": ["hello", "straße:", "a😀b😀c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["İstanbul"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["key_name-1"], "kwargs": {"allowed_platform_tags": ["ns:key.patha", "ünïcödé"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a😀b😀c"], "kwargs": {"allowed_platform_tags": [""]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["HELLO"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["tab\tseparated"], "kwargs": {"allowed_platform_tags": ["a"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a😀b😀c:"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [""], "kwargs": {"allowed_platform_tags": [""]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a😀b😀c"], "kwargs": {"allowed_platform_tags": ["trailing.", "trailing.", "﻿bom"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["emoji 👍🏽 mix"], "kwargs": {"allowed_platform_tags": ["aab", "a.b.c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["./x/**/*.json"], "kwargs": {"allowed_platform_tags": ["tab\tseparated"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["key_name-1ΣΊΣΥΦΟΣ"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a:b:c"], "kwargs": {"allowed_platform_tags": ["ΣΊΣΥΦΟΣ", "straße./x/**/*.json"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["trailing."], "kwargs": {"allowed_platform_tags": ["line1\nline2"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["key_name-1"], "kwargs": {"allowed_platform_tags": ["a..babc"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["İstanbul"], "kwargs": {"allowed_platform_tags": ["straße"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello world"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [""], "kwargs": {"allowed_platform_tags": ["a  padded  ", ":"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a:b:c"], "kwargs": {"allowed_platform_tags": ["abc"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["HELLOabc"], "kwargs": {"allowed_platform_tags": ["ab  padded  ", "src/a/b.ts", "abstraße"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ünïcödé"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a:b:c"], "kwargs": {"allowed_platform_tags": ["ab﻿bom", "tab\tseparated", "line1\nline2"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"allowed_platform_tags": ["HELLO", "ünïcödé", "./x/**/*.json"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["trailing."], "kwargs": {"allowed_platform_tags": ["é", "abc", "é"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ab"], "kwargs": {"allowed_platform_tags": [":", "a..b"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["abc"], "kwargs": {"allowed_platform_tags": ["tab\tseparated", "hello", ".leading  padded  "]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["{name} has {count} items"], "kwargs": {"allowed_platform_tags": ["HELLO"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a.b.cemoji 👍🏽 mix"], "kwargs": {"allowed_platform_tags": ["日本語のテキスト", "straße"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["İstanbulemoji 👍🏽 mix"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello world"], "kwargs": {"allowed_platform_tags": [":", "{name} has {count} items", "İstanbul"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["./x/**/*.json"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ns:key.path"], "kwargs": {"allowed_platform_tags": ["é﻿bom", "./x/**/*.json"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ünïcödéa😀b😀c"], "kwargs": {"allowed_platform_tags": ["a..b", "hello", "abc"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["  padded  "], "kwargs": {"allowed_platform_tags": ["  padded  "]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ab﻿bom"], "kwargs": {"allowed_platform_tags": ["a😀b😀c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["src/a/b.ts"], "kwargs": {"allowed_platform_tags": ["a", "./x/**/*.json", "hello world"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a.b.c"], "kwargs": {"allowed_platform_tags": ["日本語のテキスト"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ünïcödé"], "kwargs": {"allowed_platform_tags": ["helloabc", "é", "a:b:c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["HELLO"], "kwargs": {"allowed_platform_tags": ["src/a/b.ts"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["key_name-1"], "kwargs": {"allowed_platform_tags": ["éemoji 👍🏽 mix"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΊΣΥΦΟΣ日本語のテキスト"], "kwargs": {"allowed_platform_tags": ["a..b"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ab"], "kwargs": {"allowed_platform_tags": ["a😀b😀c", "src/a/b.ts", "ünïcödé"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["Hello World"], "kwargs": {"allowed_platform_tags": ["line1\nline2a:b:c", ".leading"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["./x/**/*.json"], "kwargs": {"allowed_platform_tags": ["😀", "hello", "src/a/b.ts"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"allowed_platform_tags": ["HELLO", "a😀b😀c", "ns:key.pathemoji 👍🏽 mix"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["./x/**/*.json"], "kwargs": {"allowed_platform_tags": [""]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["src/a/b.ts"], "kwargs": {"allowed_platform_tags": ["src/a/b.ts", "trailing."]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ns:key.path"], "kwargs": {"allowed_platform_tags": ["", "ab", "./x/**/*.json"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [""], "kwargs": {"allowed_platform_tags": ["HELLO", "trailing.", "Hello World"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": [".leading"], "kwargs": {"allowed_platform_tags": ["😀", "a:b:c", "emoji 👍🏽 mix"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ünïcödéΣΊΣΥΦΟΣ"], "kwargs": {"allowed_platform_tags": ["./x/**/*.json", "a", "{name} has {count} items"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["日本語のテキスト"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ns:key.path"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["straße"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["straße"], "kwargs": {"allowed_platform_tags": ["İstanbul"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["straßekey_name-1"], "kwargs": {"allowed_platform_tags": ["tab\tseparated", "ab"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello world"], "kwargs": {"allowed_platform_tags": ["asrc/a/b.ts", "key_name-1"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["é"], "kwargs": {"allowed_platform_tags": ["a.b.c", "key_name-1"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["abc"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["HELLO"], "kwargs": {"allowed_platform_tags": ["ΣΊΣΥΦΟΣHELLO"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["line1\nline2ns:key.path"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["İstanbul"], "kwargs": {"allowed_platform_tags": ["hello"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["  padded  "], "kwargs": {"allowed_platform_tags": ["a:b:c", "{name} has {count} items", ".leading"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["{name} has {count} items"], "kwargs": {"allowed_platform_tags": ["é", "emoji 👍🏽 mix"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ns:key.path"], "kwargs": {"allowed_platform_tags": ["hello", "abΣΊΣΥΦΟΣ"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["straßestraße"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ab"], "kwargs": {"allowed_platform_tags": ["abc", "é", "ünïcödé"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["Hello World"], "kwargs": {"allowed_platform_tags": [":", "a.b.c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a😀b😀c"], "kwargs": {"allowed_platform_tags": ["emoji 👍🏽 mix", "ünïcödé"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a.b.c"], "kwargs": {"allowed_platform_tags": [":key_name-1", "src/a/b.ts"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello worldé"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["é"], "kwargs": {"allowed_platform_tags": ["ab", ".leading"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["abc"], "kwargs": {"allowed_platform_tags": ["src/a/b.ts"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["😀"], "kwargs": {"allowed_platform_tags": ["é", "src/a/b.ts", "key_name-1"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["src/a/b.ts"], "kwargs": {"allowed_platform_tags": ["straße", "  padded  ", "a😀b😀c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["Hello World"], "kwargs": {"allowed_platform_tags": ["a..b"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"allowed_platform_tags": ["Hello World", "hello world", "İstanbul"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["emoji 👍🏽 mix"], "kwargs": {"allowed_platform_tags": ["trailing.", "😀"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["key_name-1"], "kwargs": {"allowed_platform_tags": ["İstanbul"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a..b"], "kwargs": {"allowed_platform_tags": ["tab\tseparated", "  padded  ", "a"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a😀b😀c.leading"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["tab\tseparated"], "kwargs": {"allowed_platform_tags": [":", "ns:key.path"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello world"], "kwargs": {"allowed_platform_tags": ["line1\nline2key_name-1"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["{name} has {count} items"], "kwargs": {"allowed_platform_tags": ["a😀b😀c", "a😀b😀cline1\nline2"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ns:key.path"], "kwargs": {"allowed_platform_tags": ["﻿bom", "src/a/b.ts"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["emoji 👍🏽 mix"], "kwargs": {"allowed_platform_tags": ["hello", "line1\nline2a..b"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["straße"], "kwargs": {"allowed_platform_tags": ["Hello Worldtrailing.", "hello"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a.b.c"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["😀"], "kwargs": {"allowed_platform_tags": ["ns:key.pathHELLO", "straße", "é"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello"], "kwargs": {"allowed_platform_tags": ["Hello World"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["ünïcödé"], "kwargs": {"allowed_platform_tags": ["trailing."]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ab"], "kwargs": {"allowed_platform_tags": ["src/a/b.ts", "", "  padded  "]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["src/a/b.ts"], "kwargs": {"allowed_platform_tags": ["HELLO"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["﻿bom"], "kwargs": {"allowed_platform_tags": ["tab\tseparated", "src/a/b.ts", "abc"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ünïcödé"], "kwargs": {"allowed_platform_tags": ["trailing.", ":"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a😀b😀c"], "kwargs": {"allowed_platform_tags": ["key_name-1", "😀"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["é"], "kwargs": {"allowed_platform_tags": ["ünïcödé"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["éa"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["😀"], "kwargs": {"allowed_platform_tags": ["trailing.", "ns:key.path", "😀"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a"], "kwargs": {"allowed_platform_tags": ["ΣΊΣΥΦΟΣ"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["日本語のテキスト"], "kwargs": {"allowed_platform_tags": ["key_name-1tab\tseparated"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["  padded  "], "kwargs": {"allowed_platform_tags": ["﻿bom"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["src/a/b.ts:"], "kwargs": {"allowed_platform_tags": ["ns:key.patha:b:c", "日本語のテキスト"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a..bHello World"], "kwargs": {"allowed_platform_tags": ["ab", "é"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello"], "kwargs": {"allowed_platform_tags": ["hello", "a..bstraße", "﻿bom"]}, "ok": "hello", "post": true}
+{"fn": "validate_platform_tag", "args": ["﻿bom"], "kwargs": {"allowed_platform_tags": ["日本語のテキスト", "a😀b😀c", "src/a/b.ts"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["line1\nline2line1\nline2"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΊΣΥΦΟΣa"], "kwargs": {"allowed_platform_tags": ["{name} has {count} items", "  padded  "]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["src/a/b.ts"], "kwargs": {"allowed_platform_tags": ["src/a/b.ts", "é", "emoji 👍🏽 mix"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["  padded  "], "kwargs": {"allowed_platform_tags": ["line1\nline2"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a..b"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΊΣΥΦΟΣ日本語のテキスト"], "kwargs": {"allowed_platform_tags": ["ab", "src/a/b.ts", "a:b:c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["helloline1\nline2"], "kwargs": {"allowed_platform_tags": ["key_name-1", "a:b:c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["  padded  abc"], "kwargs": {"allowed_platform_tags": ["a:b:c"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"allowed_platform_tags": ["abns:key.path", "line1\nline2", "Hello World"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["hello"], "kwargs": {"allowed_platform_tags": [":", "trailing."]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["héllo wörld"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["👍🏽 thumbs"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["日本語"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ılık ırmak"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["👨‍👩‍👧 family"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a b"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a😀b"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a²b x½ y①"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["aⅠb Ⅻ"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a𐐀b 𝐀bc"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["कि ٣٤"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["Iı İi"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["K K k"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ſ s S"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["x‍y 👨‍👩‍👧"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["a b c　d"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["١٢٣ ٤٥"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["𝟘𝟙 ²³"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["snake_case foo-bar o'neil"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ǅungla Ǆ"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["one\r\ntwo threefour"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["café café"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΑΣ σας ς"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"allowed_platform_tags": ["b", "a", "B", "é", "10", "9", "a"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a"], "ok": "a", "post": true}
+{"fn": "validate_channel_key", "args": ["0"], "ok": "0", "post": true}
+{"fn": "validate_channel_key", "args": ["ab"], "ok": "ab", "post": true}
+{"fn": "validate_channel_key", "args": ["a-b"], "ok": "a-b", "post": true}
+{"fn": "validate_channel_key", "args": ["a_b"], "ok": "a_b", "post": true}
+{"fn": "validate_channel_key", "args": ["discord"], "ok": "discord", "post": true}
+{"fn": "validate_channel_key", "args": ["my-plugin_01"], "ok": "my-plugin_01", "post": true}
+{"fn": "validate_channel_key", "args": ["a01234567890123456789012345678901234567890123456789012345678901z"], "ok": "a01234567890123456789012345678901234567890123456789012345678901z", "post": true}
+{"fn": "validate_channel_key", "args": ["a______________________________________________________________b"], "ok": "a______________________________________________________________b", "post": true}
+{"fn": "validate_channel_key", "args": ["a--------------------------------------------------------------9"], "ok": "a--------------------------------------------------------------9", "post": true}
+{"fn": "validate_channel_key", "args": [""], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["-"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["_"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["-a"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a-"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["_a"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a_"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["A"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["Discord"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a.b"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a b"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a\n"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["a012345678901234567890123456789012345678901234567890123456789012z"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_channel_key", "args": ["é"], "error": "DescriptorValidationError: Channel key is not canonical", "post": true}
+{"fn": "validate_digest", "args": ["0000000000000000000000000000000000000000000000000000000000000000"], "ok": "0000000000000000000000000000000000000000000000000000000000000000", "post": true}
+{"fn": "validate_digest", "args": ["0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"], "ok": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "post": true}
+{"fn": "validate_digest", "args": ["ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"], "kwargs": {"name": "sha256"}, "ok": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "post": true}
+{"fn": "validate_digest", "args": [""], "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde"], "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0"], "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["0123456789ABCDEF0123456789abcdef0123456789abcdef0123456789abcdef"], "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdeg"], "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n"], "error": "DescriptorValidationError: digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["not-a-digest"], "kwargs": {"name": "artifact_digest"}, "error": "DescriptorValidationError: artifact_digest must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_digest", "args": ["bad"], "kwargs": {"name": ""}, "error": "DescriptorValidationError:  must be 64 lowercase hex characters", "post": true}
+{"fn": "validate_python_abi", "args": ["cp312-cp312"], "ok": "cp312-cp312", "post": true}
+{"fn": "validate_python_abi", "args": ["cp39-abi3"], "ok": "cp39-abi3", "post": true}
+{"fn": "validate_python_abi", "args": ["py3-none"], "ok": "py3-none", "post": true}
+{"fn": "validate_python_abi", "args": ["_-_"], "ok": "_-_", "post": true}
+{"fn": "validate_python_abi", "args": ["a_1-b_2"], "ok": "a_1-b_2", "post": true}
+{"fn": "validate_python_abi", "args": [""], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["cp312"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["-cp312"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["cp312-"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["cp312-cp312-extra"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["CP312-cp312"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["cp3.12-cp312"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["cp312-cp312\n"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_python_abi", "args": ["--"], "error": "DescriptorValidationError: Python ABI is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["manylinux_2_28_x86_64"], "kwargs": {"allowed_platform_tags": ["macosx_11_0_arm64", "manylinux_2_28_x86_64", "win_amd64"]}, "ok": "manylinux_2_28_x86_64", "post": true}
+{"fn": "validate_platform_tag", "args": ["macosx_11_0_arm64"], "kwargs": {"allowed_platform_tags": ["macosx_11_0_arm64", "manylinux_2_28_x86_64", "win_amd64"]}, "ok": "macosx_11_0_arm64", "post": true}
+{"fn": "validate_platform_tag", "args": ["win_amd64"], "kwargs": {"allowed_platform_tags": ["macosx_11_0_arm64", "manylinux_2_28_x86_64", "win_amd64"]}, "ok": "win_amd64", "post": true}
+{"fn": "validate_platform_tag", "args": ["a"], "kwargs": {"allowed_platform_tags": ["a"]}, "ok": "a", "post": true}
+{"fn": "validate_platform_tag", "args": [""], "kwargs": {"allowed_platform_tags": ["win_amd64"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["_win_amd64"], "kwargs": {"allowed_platform_tags": ["_win_amd64"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["win_amd64_"], "kwargs": {"allowed_platform_tags": ["win_amd64_"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["win__amd64"], "kwargs": {"allowed_platform_tags": ["win__amd64"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["win-amd64"], "kwargs": {"allowed_platform_tags": ["win-amd64"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["Win_amd64"], "kwargs": {"allowed_platform_tags": ["Win_amd64"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["win_amd64\n"], "kwargs": {"allowed_platform_tags": ["win_amd64", "win_amd64\n"]}, "error": "DescriptorValidationError: Platform tag is not canonical", "post": true}
+{"fn": "validate_platform_tag", "args": ["windows"], "kwargs": {"allowed_platform_tags": ["windows", "win_amd64"]}, "error": "DescriptorValidationError: Product platform aliases are not PEP 425 tags", "post": true}
+{"fn": "validate_platform_tag", "args": ["darwin"], "kwargs": {"allowed_platform_tags": ["darwin", "macosx_11_0_arm64"]}, "error": "DescriptorValidationError: Product platform aliases are not PEP 425 tags", "post": true}
+{"fn": "validate_platform_tag", "args": ["macos"], "kwargs": {"allowed_platform_tags": ["macos"]}, "error": "DescriptorValidationError: Product platform aliases are not PEP 425 tags", "post": true}
+{"fn": "validate_platform_tag", "args": ["x86_64"], "kwargs": {"allowed_platform_tags": ["x86_64"]}, "error": "DescriptorValidationError: Product platform aliases are not PEP 425 tags", "post": true}
+{"fn": "validate_platform_tag", "args": ["linux_x86_64"], "kwargs": {"allowed_platform_tags": ["macosx_11_0_arm64", "manylinux_2_28_x86_64", "win_amd64"]}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}
+{"fn": "validate_platform_tag", "args": ["win_amd64"], "kwargs": {"allowed_platform_tags": []}, "error": "DescriptorValidationError: Platform tag is not in the release registry", "post": true}

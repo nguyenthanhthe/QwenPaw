@@ -1,0 +1,14 @@
+[request]
+method = "POST"
+path = "/api/chats"
+body = '{"invalid_field":true}'
+
+[request.headers]
+Content-Type = "application/json"
+
+[response]
+status = 422
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"

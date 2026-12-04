@@ -1,0 +1,1 @@
+[{"id":"default","name":"Uncategorized","order":0,"kind":"default","source":"chat","pinned":false},{"id":"cron","name":"Scheduled tasks","order":1,"kind":"cron","source":"cron","pinned":false},{"id":"subagents","name":"Subagents","order":2,"kind":"subagents","source":"subagent","pinned":false}]

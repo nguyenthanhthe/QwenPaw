@@ -1,0 +1,62 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/config/channel_normalizers.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "channel-norm-rs",
+  "exports": [
+    {
+      "name": "strip_trailing_slash",
+      "file": "src/qwenpaw/config/channel_normalizers.py",
+      "line": 14,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalize_channel_fields",
+      "file": "src/qwenpaw/config/channel_normalizers.py",
+      "line": 34,
+      "params": [
+        {
+          "name": "schema",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "values",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "field_normalizer",
+      "file": "src/qwenpaw/config/channel_normalizers.py",
+      "line": 22,
+      "reason": "returns Python callable object"
+    }
+  ],
+  "end_state": "scaffold"
+}

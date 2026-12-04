@@ -1,0 +1,1 @@
+{"detail":[{"type":"missing","loc":["body","session_id"],"msg":"Field required","input":{"invalid_field":true}},{"type":"missing","loc":["body","user_id"],"msg":"Field required","input":{"invalid_field":true}}]}

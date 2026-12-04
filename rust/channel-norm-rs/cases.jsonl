@@ -1,0 +1,341 @@
+{"fn": "strip_trailing_slash", "args": ["HELLO"], "ok": "HELLO", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a:b:c"], "ok": "a:b:c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["src/a/b.ts"], "ok": "src/a/b.ts", "post": true}
+{"fn": "strip_trailing_slash", "args": ["tab\tseparated"], "ok": "tab\tseparated", "post": true}
+{"fn": "strip_trailing_slash", "args": ["é"], "ok": "é", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["{name} has {count} itemsa😀b😀c"], "ok": "{name} has {count} itemsa😀b😀c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a"], "ok": "a", "post": true}
+{"fn": "strip_trailing_slash", "args": ["hello world"], "ok": "hello world", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ab:"], "ok": "ab:", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a😀b😀c"], "ok": "a😀b😀c", "post": true}
+{"fn": "strip_trailing_slash", "args": [".leading"], "ok": ".leading", "post": true}
+{"fn": "strip_trailing_slash", "args": ["straße"], "ok": "straße", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ns:key.path"], "ok": "ns:key.path", "post": true}
+{"fn": "strip_trailing_slash", "args": ["  padded  "], "ok": "  padded  ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["﻿bom"], "ok": "﻿bom", "post": true}
+{"fn": "strip_trailing_slash", "args": ["key_name-1"], "ok": "key_name-1", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a.b.c"], "ok": "a.b.c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["key_name-1ΣΊΣΥΦΟΣ"], "ok": "key_name-1ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a:b:cİstanbul"], "ok": "a:b:cİstanbul", "post": true}
+{"fn": "strip_trailing_slash", "args": ["Hello World"], "ok": "Hello World", "post": true}
+{"fn": "strip_trailing_slash", "args": ["line1\nline2"], "ok": "line1\nline2", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a.b.cHello World"], "ok": "a.b.cHello World", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ünïcödé"], "ok": "ünïcödé", "post": true}
+{"fn": "strip_trailing_slash", "args": ["İstanbul"], "ok": "İstanbul", "post": true}
+{"fn": "strip_trailing_slash", "args": ["src/a/b.tsline1\nline2"], "ok": "src/a/b.tsline1\nline2", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a..b"], "ok": "a..b", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ékey_name-1"], "ok": "ékey_name-1", "post": true}
+{"fn": "strip_trailing_slash", "args": [""], "ok": "", "post": true}
+{"fn": "strip_trailing_slash", "args": ["日本語のテキスト"], "ok": "日本語のテキスト", "post": true}
+{"fn": "strip_trailing_slash", "args": ["key_name-1src/a/b.ts"], "ok": "key_name-1src/a/b.ts", "post": true}
+{"fn": "strip_trailing_slash", "args": ["abc"], "ok": "abc", "post": true}
+{"fn": "strip_trailing_slash", "args": ["astraße"], "ok": "astraße", "post": true}
+{"fn": "strip_trailing_slash", "args": ["{name} has {count} items"], "ok": "{name} has {count} items", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ab"], "ok": "ab", "post": true}
+{"fn": "strip_trailing_slash", "args": ["trailing..leading"], "ok": "trailing..leading", "post": true}
+{"fn": "strip_trailing_slash", "args": ["abc  padded  "], "ok": "abc  padded  ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ünïcödé  padded  "], "ok": "ünïcödé  padded  ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["hello"], "ok": "hello", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a😀b😀ca😀b😀c"], "ok": "a😀b😀ca😀b😀c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix", "post": true}
+{"fn": "strip_trailing_slash", "args": [":"], "ok": ":", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a.b.cünïcödé"], "ok": "a.b.cünïcödé", "post": true}
+{"fn": "strip_trailing_slash", "args": [".leadinga"], "ok": ".leadinga", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ΣΊΣΥΦΟΣkey_name-1"], "ok": "ΣΊΣΥΦΟΣkey_name-1", "post": true}
+{"fn": "strip_trailing_slash", "args": ["Hello WorldΣΊΣΥΦΟΣ"], "ok": "Hello WorldΣΊΣΥΦΟΣ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["😀"], "ok": "😀", "post": true}
+{"fn": "strip_trailing_slash", "args": ["Hello Worldline1\nline2"], "ok": "Hello Worldline1\nline2", "post": true}
+{"fn": "strip_trailing_slash", "args": ["éns:key.path"], "ok": "éns:key.path", "post": true}
+{"fn": "strip_trailing_slash", "args": ["key_name-1.leading"], "ok": "key_name-1.leading", "post": true}
+{"fn": "strip_trailing_slash", "args": ["key_name-1{name} has {count} items"], "ok": "key_name-1{name} has {count} items", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.json"], "ok": "./x/**/*.json", "post": true}
+{"fn": "strip_trailing_slash", "args": ["İstanbula.b.c"], "ok": "İstanbula.b.c", "post": true}
+{"fn": "strip_trailing_slash", "args": [".leadinga..b"], "ok": ".leadinga..b", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ns:key.pathsrc/a/b.ts"], "ok": "ns:key.pathsrc/a/b.ts", "post": true}
+{"fn": "strip_trailing_slash", "args": ["hello worldΣΊΣΥΦΟΣ"], "ok": "hello worldΣΊΣΥΦΟΣ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["﻿bom日本語のテキスト"], "ok": "﻿bom日本語のテキスト", "post": true}
+{"fn": "strip_trailing_slash", "args": ["😀﻿bom"], "ok": "😀﻿bom", "post": true}
+{"fn": "strip_trailing_slash", "args": ["trailing."], "ok": "trailing.", "post": true}
+{"fn": "strip_trailing_slash", "args": [":  padded  "], "ok": ":  padded  ", "post": true}
+{"fn": "strip_trailing_slash", "args": [":a"], "ok": ":a", "post": true}
+{"fn": "strip_trailing_slash", "args": ["abcab"], "ok": "abcab", "post": true}
+{"fn": "strip_trailing_slash", "args": ["hello:"], "ok": "hello:", "post": true}
+{"fn": "strip_trailing_slash", "args": ["trailing.a..b"], "ok": "trailing.a..b", "post": true}
+{"fn": "strip_trailing_slash", "args": ["Hello World﻿bom"], "ok": "Hello World﻿bom", "post": true}
+{"fn": "strip_trailing_slash", "args": ["abchello"], "ok": "abchello", "post": true}
+{"fn": "strip_trailing_slash", "args": ["HELLOab"], "ok": "HELLOab", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ünïcödé.leading"], "ok": "ünïcödé.leading", "post": true}
+{"fn": "strip_trailing_slash", "args": ["straße日本語のテキスト"], "ok": "straße日本語のテキスト", "post": true}
+{"fn": "strip_trailing_slash", "args": ["日本語のテキスト{name} has {count} items"], "ok": "日本語のテキスト{name} has {count} items", "post": true}
+{"fn": "strip_trailing_slash", "args": ["abHello World"], "ok": "abHello World", "post": true}
+{"fn": "strip_trailing_slash", "args": ["line1\nline2﻿bom"], "ok": "line1\nline2﻿bom", "post": true}
+{"fn": "strip_trailing_slash", "args": ["日本語のテキスト日本語のテキスト"], "ok": "日本語のテキスト日本語のテキスト", "post": true}
+{"fn": "strip_trailing_slash", "args": ["hello world{name} has {count} items"], "ok": "hello world{name} has {count} items", "post": true}
+{"fn": "strip_trailing_slash", "args": ["src/a/b.tsa.b.c"], "ok": "src/a/b.tsa.b.c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.jsoné"], "ok": "./x/**/*.jsoné", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a..ba"], "ok": "a..ba", "post": true}
+{"fn": "strip_trailing_slash", "args": ["aba😀b😀c"], "ok": "aba😀b😀c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ns:key.pathHello World"], "ok": "ns:key.pathHello World", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.jsonstraße"], "ok": "./x/**/*.jsonstraße", "post": true}
+{"fn": "strip_trailing_slash", "args": [".leading﻿bom"], "ok": ".leading﻿bom", "post": true}
+{"fn": "strip_trailing_slash", "args": ["﻿boma..b"], "ok": "﻿boma..b", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.json日本語のテキスト"], "ok": "./x/**/*.json日本語のテキスト", "post": true}
+{"fn": "strip_trailing_slash", "args": ["Hello Worldtrailing."], "ok": "Hello Worldtrailing.", "post": true}
+{"fn": "strip_trailing_slash", "args": ["hello.leading"], "ok": "hello.leading", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.jsonsrc/a/b.ts"], "ok": "./x/**/*.jsonsrc/a/b.ts", "post": true}
+{"fn": "strip_trailing_slash", "args": ["src/a/b.tsé"], "ok": "src/a/b.tsé", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.jsonkey_name-1"], "ok": "./x/**/*.jsonkey_name-1", "post": true}
+{"fn": "strip_trailing_slash", "args": [".leadinghello"], "ok": ".leadinghello", "post": true}
+{"fn": "strip_trailing_slash", "args": ["trailing.日本語のテキスト"], "ok": "trailing.日本語のテキスト", "post": true}
+{"fn": "strip_trailing_slash", "args": ["Hello World{name} has {count} items"], "ok": "Hello World{name} has {count} items", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.jsonHELLO"], "ok": "./x/**/*.jsonHELLO", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.jsona😀b😀c"], "ok": "./x/**/*.jsona😀b😀c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ünïcödé日本語のテキスト"], "ok": "ünïcödé日本語のテキスト", "post": true}
+{"fn": "strip_trailing_slash", "args": ["😀Hello World"], "ok": "😀Hello World", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "ok": "./x/**/*.jsonemoji 👍🏽 mix", "post": true}
+{"fn": "strip_trailing_slash", "args": ["trailing.tab\tseparated"], "ok": "trailing.tab\tseparated", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a😀b😀c  padded  "], "ok": "a😀b😀c  padded  ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["{name} has {count} items😀"], "ok": "{name} has {count} items😀", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a😀b😀cHello World"], "ok": "a😀b😀cHello World", "post": true}
+{"fn": "strip_trailing_slash", "args": ["aa.b.c"], "ok": "aa.b.c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["HELLOa"], "ok": "HELLOa", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a😀b😀c./x/**/*.json"], "ok": "a😀b😀c./x/**/*.json", "post": true}
+{"fn": "strip_trailing_slash", "args": ["HELLOhello world"], "ok": "HELLOhello world", "post": true}
+{"fn": "strip_trailing_slash", "args": ["aΣΊΣΥΦΟΣ"], "ok": "aΣΊΣΥΦΟΣ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["{name} has {count} itemsabc"], "ok": "{name} has {count} itemsabc", "post": true}
+{"fn": "strip_trailing_slash", "args": ["line1\nline2a.b.c"], "ok": "line1\nline2a.b.c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["İstanbulkey_name-1"], "ok": "İstanbulkey_name-1", "post": true}
+{"fn": "strip_trailing_slash", "args": ["﻿bom./x/**/*.json"], "ok": "﻿bom./x/**/*.json", "post": true}
+{"fn": "strip_trailing_slash", "args": ["日本語のテキストhello"], "ok": "日本語のテキストhello", "post": true}
+{"fn": "strip_trailing_slash", "args": ["abtab\tseparated"], "ok": "abtab\tseparated", "post": true}
+{"fn": "strip_trailing_slash", "args": [".leadingab"], "ok": ".leadingab", "post": true}
+{"fn": "strip_trailing_slash", "args": ["helloab"], "ok": "helloab", "post": true}
+{"fn": "strip_trailing_slash", "args": ["﻿bom﻿bom"], "ok": "﻿bom﻿bom", "post": true}
+{"fn": "strip_trailing_slash", "args": ["éünïcödé"], "ok": "éünïcödé", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a:b:ca..b"], "ok": "a:b:ca..b", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.json{name} has {count} items"], "ok": "./x/**/*.json{name} has {count} items", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a:b:cabc"], "ok": "a:b:cabc", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a😀b😀cΣΊΣΥΦΟΣ"], "ok": "a😀b😀cΣΊΣΥΦΟΣ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["日本語のテキストab"], "ok": "日本語のテキストab", "post": true}
+{"fn": "strip_trailing_slash", "args": ["İstanbulns:key.path"], "ok": "İstanbulns:key.path", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.json  padded  "], "ok": "./x/**/*.json  padded  ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a:b:cline1\nline2"], "ok": "a:b:cline1\nline2", "post": true}
+{"fn": "strip_trailing_slash", "args": ["straßea.b.c"], "ok": "straßea.b.c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ΣΊΣΥΦΟΣab"], "ok": "ΣΊΣΥΦΟΣab", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.jsontrailing."], "ok": "./x/**/*.jsontrailing.", "post": true}
+{"fn": "strip_trailing_slash", "args": ["aHELLO"], "ok": "aHELLO", "post": true}
+{"fn": "strip_trailing_slash", "args": ["straßeline1\nline2"], "ok": "straßeline1\nline2", "post": true}
+{"fn": "strip_trailing_slash", "args": ["helloline1\nline2"], "ok": "helloline1\nline2", "post": true}
+{"fn": "strip_trailing_slash", "args": ["key_name-1emoji 👍🏽 mix"], "ok": "key_name-1emoji 👍🏽 mix", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a.b.c😀"], "ok": "a.b.c😀", "post": true}
+{"fn": "strip_trailing_slash", "args": ["aünïcödé"], "ok": "aünïcödé", "post": true}
+{"fn": "strip_trailing_slash", "args": ["tab\tseparateda😀b😀c"], "ok": "tab\tseparateda😀b😀c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a.b.c./x/**/*.json"], "ok": "a.b.c./x/**/*.json", "post": true}
+{"fn": "strip_trailing_slash", "args": ["tab\tseparatedtrailing."], "ok": "tab\tseparatedtrailing.", "post": true}
+{"fn": "strip_trailing_slash", "args": [".leadingns:key.path"], "ok": ".leadingns:key.path", "post": true}
+{"fn": "strip_trailing_slash", "args": ["abcHello World"], "ok": "abcHello World", "post": true}
+{"fn": "strip_trailing_slash", "args": ["éstraße"], "ok": "éstraße", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ünïcödéé"], "ok": "ünïcödéé", "post": true}
+{"fn": "strip_trailing_slash", "args": ["key_name-1abc"], "ok": "key_name-1abc", "post": true}
+{"fn": "strip_trailing_slash", "args": ["日本語のテキスト﻿bom"], "ok": "日本語のテキスト﻿bom", "post": true}
+{"fn": "strip_trailing_slash", "args": ["﻿bomstraße"], "ok": "﻿bomstraße", "post": true}
+{"fn": "strip_trailing_slash", "args": ["key_name-1ünïcödé"], "ok": "key_name-1ünïcödé", "post": true}
+{"fn": "strip_trailing_slash", "args": ["aline1\nline2"], "ok": "aline1\nline2", "post": true}
+{"fn": "strip_trailing_slash", "args": ["tab\tseparated.leading"], "ok": "tab\tseparated.leading", "post": true}
+{"fn": "strip_trailing_slash", "args": ["trailing.src/a/b.ts"], "ok": "trailing.src/a/b.ts", "post": true}
+{"fn": "strip_trailing_slash", "args": ["😀İstanbul"], "ok": "😀İstanbul", "post": true}
+{"fn": "strip_trailing_slash", "args": ["abckey_name-1"], "ok": "abckey_name-1", "post": true}
+{"fn": "strip_trailing_slash", "args": ["trailing.İstanbul"], "ok": "trailing.İstanbul", "post": true}
+{"fn": "strip_trailing_slash", "args": ["hellotrailing."], "ok": "hellotrailing.", "post": true}
+{"fn": "strip_trailing_slash", "args": ["trailing.﻿bom"], "ok": "trailing.﻿bom", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a.b.ctab\tseparated"], "ok": "a.b.ctab\tseparated", "post": true}
+{"fn": "strip_trailing_slash", "args": ["{name} has {count} itemsé"], "ok": "{name} has {count} itemsé", "post": true}
+{"fn": "strip_trailing_slash", "args": ["trailing.a"], "ok": "trailing.a", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a:b:cΣΊΣΥΦΟΣ"], "ok": "a:b:cΣΊΣΥΦΟΣ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["éa"], "ok": "éa", "post": true}
+{"fn": "strip_trailing_slash", "args": ["hello worldab"], "ok": "hello worldab", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ns:key.pathtab\tseparated"], "ok": "ns:key.pathtab\tseparated", "post": true}
+{"fn": "strip_trailing_slash", "args": [".leadinga😀b😀c"], "ok": ".leadinga😀b😀c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a😀b😀cline1\nline2"], "ok": "a😀b😀cline1\nline2", "post": true}
+{"fn": "strip_trailing_slash", "args": ["Hello Worldabc"], "ok": "Hello Worldabc", "post": true}
+{"fn": "strip_trailing_slash", "args": ["﻿boma:b:c"], "ok": "﻿boma:b:c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["{name} has {count} items.leading"], "ok": "{name} has {count} items.leading", "post": true}
+{"fn": "strip_trailing_slash", "args": ["hello world﻿bom"], "ok": "hello world﻿bom", "post": true}
+{"fn": "strip_trailing_slash", "args": ["﻿bom:"], "ok": "﻿bom:", "post": true}
+{"fn": "strip_trailing_slash", "args": ["hello./x/**/*.json"], "ok": "hello./x/**/*.json", "post": true}
+{"fn": "strip_trailing_slash", "args": ["src/a/b.tsemoji 👍🏽 mix"], "ok": "src/a/b.tsemoji 👍🏽 mix", "post": true}
+{"fn": "strip_trailing_slash", "args": ["İstanbulabc"], "ok": "İstanbulabc", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.jsonabc"], "ok": "./x/**/*.jsonabc", "post": true}
+{"fn": "strip_trailing_slash", "args": ["src/a/b.tsa"], "ok": "src/a/b.tsa", "post": true}
+{"fn": "strip_trailing_slash", "args": ["straßetab\tseparated"], "ok": "straßetab\tseparated", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a.b.cHELLO"], "ok": "a.b.cHELLO", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ns:key.pathkey_name-1"], "ok": "ns:key.pathkey_name-1", "post": true}
+{"fn": "strip_trailing_slash", "args": ["abc﻿bom"], "ok": "abc﻿bom", "post": true}
+{"fn": "strip_trailing_slash", "args": ["hello{name} has {count} items"], "ok": "hello{name} has {count} items", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ünïcödéa..b"], "ok": "ünïcödéa..b", "post": true}
+{"fn": "strip_trailing_slash", "args": ["é./x/**/*.json"], "ok": "é./x/**/*.json", "post": true}
+{"fn": "strip_trailing_slash", "args": ["trailing.line1\nline2"], "ok": "trailing.line1\nline2", "post": true}
+{"fn": "strip_trailing_slash", "args": ["./x/**/*.jsona:b:c"], "ok": "./x/**/*.jsona:b:c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["  padded  ./x/**/*.json"], "ok": "  padded  ./x/**/*.json", "post": true}
+{"fn": "strip_trailing_slash", "args": ["tab\tseparated日本語のテキスト"], "ok": "tab\tseparated日本語のテキスト", "post": true}
+{"fn": "strip_trailing_slash", "args": ["line1\nline2./x/**/*.json"], "ok": "line1\nline2./x/**/*.json", "post": true}
+{"fn": "strip_trailing_slash", "args": ["Hello Worlda:b:c"], "ok": "Hello Worlda:b:c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a:b:ctrailing."], "ok": "a:b:ctrailing.", "post": true}
+{"fn": "strip_trailing_slash", "args": ["tab\tseparatedkey_name-1"], "ok": "tab\tseparatedkey_name-1", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a..bé"], "ok": "a..bé", "post": true}
+{"fn": "strip_trailing_slash", "args": ["aé"], "ok": "aé", "post": true}
+{"fn": "strip_trailing_slash", "args": ["emoji 👍🏽 mixa..b"], "ok": "emoji 👍🏽 mixa..b", "post": true}
+{"fn": "strip_trailing_slash", "args": ["src/a/b.ts日本語のテキスト"], "ok": "src/a/b.ts日本語のテキスト", "post": true}
+{"fn": "strip_trailing_slash", "args": ["  padded  :"], "ok": "  padded  :", "post": true}
+{"fn": "strip_trailing_slash", "args": ["HELLOünïcödé"], "ok": "HELLOünïcödé", "post": true}
+{"fn": "strip_trailing_slash", "args": ["straße{name} has {count} items"], "ok": "straße{name} has {count} items", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a😀b😀ctrailing."], "ok": "a😀b😀ctrailing.", "post": true}
+{"fn": "strip_trailing_slash", "args": [".leadinghello world"], "ok": ".leadinghello world", "post": true}
+{"fn": "strip_trailing_slash", "args": ["日本語のテキストtrailing."], "ok": "日本語のテキストtrailing.", "post": true}
+{"fn": "strip_trailing_slash", "args": [":a..b"], "ok": ":a..b", "post": true}
+{"fn": "strip_trailing_slash", "args": ["HELLOé"], "ok": "HELLOé", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ünïcödéstraße"], "ok": "ünïcödéstraße", "post": true}
+{"fn": "strip_trailing_slash", "args": ["abcHELLO"], "ok": "abcHELLO", "post": true}
+{"fn": "strip_trailing_slash", "args": [":a:b:c"], "ok": ":a:b:c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["héllo wörld"], "ok": "héllo wörld", "post": true}
+{"fn": "strip_trailing_slash", "args": ["👍🏽 thumbs"], "ok": "👍🏽 thumbs", "post": true}
+{"fn": "strip_trailing_slash", "args": ["日本語"], "ok": "日本語", "post": true}
+{"fn": "strip_trailing_slash", "args": ["ılık ırmak"], "ok": "ılık ırmak", "post": true}
+{"fn": "strip_trailing_slash", "args": ["👨‍👩‍👧 family"], "ok": "👨‍👩‍👧 family", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a b"], "ok": "a b", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a😀b"], "ok": "a😀b", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a²b x½ y①"], "ok": "a²b x½ y①", "post": true}
+{"fn": "strip_trailing_slash", "args": ["aⅠb Ⅻ"], "ok": "aⅠb Ⅻ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a𐐀b 𝐀bc"], "ok": "a𐐀b 𝐀bc", "post": true}
+{"fn": "strip_trailing_slash", "args": ["कि ٣٤"], "ok": "कि ٣٤", "post": true}
+{"fn": "normalize_channel_fields", "args": [0, "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": ["x", {"a": "b"}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": ["x", null], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [null, 0], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [true, []], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [null, {"a": {"b": "c"}}], "error": "AttributeError: 'NoneType' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [0, {"a": {"b": "c"}}], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [null, {"a": "b"}], "error": "AttributeError: 'NoneType' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [0, 0], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [true, {"a": {"b": "c"}}], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [true, ["a", 1]], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [0, null], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [[], []], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": "b"}, {"a": {"b": "c"}}], "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{}, "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": "b"}, []], "ok": {}, "post": true}
+{"fn": "normalize_channel_fields", "args": [0, {}], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [null, null], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": ["x", []], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [0, ["a", 1]], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [{}, []], "ok": {}, "post": true}
+{"fn": "normalize_channel_fields", "args": ["x", "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": "b"}, null], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [["a", 1], true], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [null, true], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [0, true], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [[], ["a", 1]], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [0, []], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": {"b": "c"}}, 0], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": {"b": "c"}}, null], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [{}, {"a": {"b": "c"}}], "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "normalize_channel_fields", "args": [["a", 1], []], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{}, {"a": "b"}], "ok": {"a": "b"}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{}, ["a", 1]], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [[], {"a": "b"}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [true, true], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": "b"}, {"a": "b"}], "ok": {"a": "b"}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": "b"}, ["a", 1]], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [[], true], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [null, {}], "error": "AttributeError: 'NoneType' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [["a", 1], "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": {"b": "c"}}, []], "ok": {}, "post": true}
+{"fn": "normalize_channel_fields", "args": [true, 0], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": ["x", ["a", 1]], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": ["x", true], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [[], null], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [true, {"a": "b"}], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{}, true], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [null, []], "error": "AttributeError: 'NoneType' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [[], {"a": {"b": "c"}}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": ["x", {"a": {"b": "c"}}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [true, null], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [[], {}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [["a", 1], {}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{}, {}], "ok": {}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{}, 0], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": "b"}, 0], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [["a", 1], {"a": "b"}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": "b"}, {}], "ok": {}, "post": true}
+{"fn": "normalize_channel_fields", "args": [["a", 1], ["a", 1]], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": {"b": "c"}}, {"a": "b"}], "ok": {"a": "b"}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{}, null], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": ["x", 0], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [0, {"a": "b"}], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": {"b": "c"}}, "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": {"b": "c"}}, {}], "ok": {}, "post": true}
+{"fn": "normalize_channel_fields", "args": [["a", 1], null], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": ["x", {}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [true, "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": "b"}, "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [null, ["a", 1]], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [[], "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [true, {}], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": "b"}, true], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": {"b": "c"}}, true], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [["a", 1], {"a": {"b": "c"}}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}], "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{"a": {"b": "c"}}, ["a", 1]], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [["a", 1], 0], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [null, "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [[], 0], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": ["x", "X"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": ["X", "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [[3, 1, 2], "x"], "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required", "post": true}
+{"fn": "normalize_channel_fields", "args": [0, {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [0, {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [0, [3, 1, 2]], "error": "TypeError: cannot convert dictionary update sequence element #0 to a sequence", "post": true}
+{"fn": "strip_trailing_slash", "args": [""], "ok": "", "post": true}
+{"fn": "strip_trailing_slash", "args": ["/"], "ok": "", "post": true}
+{"fn": "strip_trailing_slash", "args": ["///"], "ok": "", "post": true}
+{"fn": "strip_trailing_slash", "args": ["https://matrix.org/"], "ok": "https://matrix.org", "post": true}
+{"fn": "strip_trailing_slash", "args": ["https://matrix.org///"], "ok": "https://matrix.org", "post": true}
+{"fn": "strip_trailing_slash", "args": ["https://matrix.org/path/"], "ok": "https://matrix.org/path", "post": true}
+{"fn": "strip_trailing_slash", "args": ["https://matrix.org"], "ok": "https://matrix.org", "post": true}
+{"fn": "strip_trailing_slash", "args": ["http://localhost:8080/v1/"], "ok": "http://localhost:8080/v1", "post": true}
+{"fn": "strip_trailing_slash", "args": ["/a/b/c/"], "ok": "/a/b/c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["non-url-string/"], "ok": "non-url-string", "post": true}
+{"fn": "strip_trailing_slash", "args": ["trailing\\backslash\\"], "ok": "trailing\\backslash\\", "post": true}
+{"fn": "strip_trailing_slash", "args": ["https://example.com/?a=1/"], "ok": "https://example.com/?a=1", "post": true}
+{"fn": "strip_trailing_slash", "args": ["unicode/路径///"], "ok": "unicode/路径", "post": true}
+{"fn": "strip_trailing_slash", "args": ["   /   "], "ok": "   /   ", "post": true}
+{"fn": "strip_trailing_slash", "args": ["a/b/c"], "ok": "a/b/c", "post": true}
+{"fn": "strip_trailing_slash", "args": ["/leading-only"], "ok": "/leading-only", "post": true}
+{"fn": "strip_trailing_slash", "args": ["https://api.example.com/v1/chat//"], "ok": "https://api.example.com/v1/chat", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"type": "object", "properties": {"homeserver": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "access_token": {"type": "string"}, "room_id": {"type": "string"}}}, {"homeserver": "https://matrix.org///", "access_token": "tok/"}], "ok": {"homeserver": "https://matrix.org", "access_token": "tok/"}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{"type": "object", "properties": {"homeserver": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "access_token": {"type": "string"}, "room_id": {"type": "string"}}}, {"homeserver": "https://matrix.org", "access_token": "tok"}], "ok": {"homeserver": "https://matrix.org", "access_token": "tok"}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{"type": "object", "properties": {"homeserver": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "access_token": {"type": "string"}, "room_id": {"type": "string"}}}, {"access_token": "tok/"}], "ok": {"access_token": "tok/"}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{"type": "object", "properties": {"homeserver": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "access_token": {"type": "string"}, "room_id": {"type": "string"}}}, {"homeserver": "///", "extra": "keep/"}], "ok": {"homeserver": "", "extra": "keep/"}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": {"base_url": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "webhook_url": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "enabled": {"type": "boolean"}, "port": {"type": "integer"}, "raw_bool_schema": true, "raw_null_schema": null}}, {"base_url": "http://127.0.0.1:8088/", "webhook_url": "https://a.b/c///", "enabled": true, "port": 80}], "ok": {"base_url": "http://127.0.0.1:8088", "webhook_url": "https://a.b/c", "enabled": true, "port": 80}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": {"base_url": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "webhook_url": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "enabled": {"type": "boolean"}, "port": {"type": "integer"}, "raw_bool_schema": true, "raw_null_schema": null}}, {}], "ok": {}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{}, {"homeserver": "https://matrix.org/"}], "ok": {"homeserver": "https://matrix.org/"}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": {}}, {"homeserver": "https://matrix.org/"}], "ok": {"homeserver": "https://matrix.org/"}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": {"url": {"type": "string", "x-qwenpaw-normalizer": "unknown_norm"}}}, {"url": "https://a.com/"}], "error": "ValueError: Unknown channel field normalizer", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": {"url": {"type": "string", "x-qwenpaw-normalizer": "unknown_norm"}}}, {}], "error": "ValueError: Unknown channel field normalizer", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": {"url": {"type": "string", "x-qwenpaw-normalizer": 123}}}, {"url": "https://a.com/"}], "error": "ValueError: Unknown channel field normalizer", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": {"url": {"type": "string", "x-qwenpaw-normalizer": null}}}, {"url": "https://a.com/"}], "error": "ValueError: Unknown channel field normalizer", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": {"count": {"type": "integer", "x-qwenpaw-normalizer": "strip_trailing_slash"}}}, {"count": 5}], "error": "ValueError: Channel field normalizer requires a string schema", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": {"count": {"type": "boolean", "x-qwenpaw-normalizer": "strip_trailing_slash"}}}, {}], "error": "ValueError: Channel field normalizer requires a string schema", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": {"url": {"x-qwenpaw-normalizer": "strip_trailing_slash"}}}, {"url": "https://a.com/"}], "error": "ValueError: Channel field normalizer requires a string schema", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"type": "object", "properties": {"homeserver": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "access_token": {"type": "string"}, "room_id": {"type": "string"}}}, {"homeserver": 123}], "error": "AttributeError: 'int' object has no attribute 'rstrip'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"type": "object", "properties": {"homeserver": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "access_token": {"type": "string"}, "room_id": {"type": "string"}}}, {"homeserver": null}], "error": "AttributeError: 'NoneType' object has no attribute 'rstrip'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": null}, {"a": "b"}], "error": "AttributeError: 'NoneType' object has no attribute 'items'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"properties": ["not-a-dict"]}, {"a": "b"}], "error": "AttributeError: 'list' object has no attribute 'items'", "post": true}
+{"fn": "normalize_channel_fields", "args": ["not-a-dict", {"a": "b"}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"type": "object", "properties": {"homeserver": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "access_token": {"type": "string"}, "room_id": {"type": "string"}}}, null], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"type": "object", "properties": {"homeserver": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "access_token": {"type": "string"}, "room_id": {"type": "string"}}}, 42], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "normalize_channel_fields", "args": [{"type": "object", "properties": {"homeserver": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "access_token": {"type": "string"}, "room_id": {"type": "string"}}}, []], "ok": {}, "post": true}
+{"fn": "normalize_channel_fields", "args": [{"type": "object", "properties": {"homeserver": {"type": "string", "x-qwenpaw-normalizer": "strip_trailing_slash"}, "access_token": {"type": "string"}, "room_id": {"type": "string"}}}, [["homeserver", "https://example.com/"]]], "ok": {"homeserver": "https://example.com"}, "post": true}

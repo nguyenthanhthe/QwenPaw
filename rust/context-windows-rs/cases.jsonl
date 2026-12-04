@@ -1,0 +1,541 @@
+{"fn": "known_context_size", "args": ["{name} has {count} items"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["😀"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ünïcödé"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["﻿bom"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hello worlda😀b😀c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a..b"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["line1\nline2"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hello world"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["{name} has {count} itemsΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ünïcödéhello"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["./x/**/*.json"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["HELLO"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [":"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a:b:c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["key_name-1"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["key_name-1ab"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a😀b😀c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["  padded  "], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ns:key.path"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["Hello World"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["abc"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [""], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [".leading"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ab"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ünïcödéHELLO"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["İstanbul"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["trailing.a.b.c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["./x/**/*.jsona..b"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["emoji 👍🏽 mixab"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["trailing."], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["Hello World﻿bom"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ns:key.pathİstanbul"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [":a:b:c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["line1\nline2a😀b😀c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["é"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hello"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["İstanbulHELLO"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["İstanbulns:key.path"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["日本語のテキストhello"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["line1\nline2.leading"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["emoji 👍🏽 mixabc"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a.b.c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["abckey_name-1"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["日本語のテキスト"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["trailing.日本語のテキスト"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["src/a/b.tsünïcödé"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["{name} has {count} itemsa.b.c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["éa😀b😀c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hello worldns:key.path"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["emoji 👍🏽 mixa:b:c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["tab\tseparatedhello world"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a😀b😀ctrailing."], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["straße"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["trailing.😀"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["tab\tseparated"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["İstanbula.b.c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["aΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [".leadinga"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["line1\nline2abc"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["straßestraße"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["straßeİstanbul"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["./x/**/*.jsonkey_name-1"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a..bHello World"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["straßeab"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["  padded  line1\nline2"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["abchello world"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["aba:b:c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ΣΊΣΥΦΟΣhello world"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["abemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hello world.leading"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hellotrailing."], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["  padded  :"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a.b.c😀"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["src/a/b.ts"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a😀b😀ctab\tseparated"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["{name} has {count} itemsa..b"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a😀b😀c日本語のテキスト"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [".leading{name} has {count} items"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["trailing.ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [":./x/**/*.json"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a:"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hello worldHello World"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["😀hello"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["key_name-1:"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["src/a/b.tsHELLO"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["Hello Worldİstanbul"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["trailing.trailing."], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["{name} has {count} itemsHELLO"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [":abc"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["straßehello"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a:b:cemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["tab\tseparatedkey_name-1"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["aünïcödé"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["line1\nline2{name} has {count} items"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["HELLOa.b.c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["HELLOtab\tseparated"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [".leadingΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["HELLO./x/**/*.json"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["étab\tseparated"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["éHELLO"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["{name} has {count} itemsa😀b😀c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hellohello world"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ΣΊΣΥΦΟΣtrailing."], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["line1\nline2a.b.c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hello﻿bom"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ünïcödéa"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["./x/**/*.jsonab"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["emoji 👍🏽 mixé"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["helloİstanbul"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ünïcödéa..b"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a.b.cns:key.path"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["./x/**/*.json:"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hello worldΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ahello"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["aa.b.c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["abc  padded  "], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a:b:cHello World"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a😀b😀cé"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["trailing.hello"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["emoji 👍🏽 mix日本語のテキスト"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["﻿bom😀"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["tab\tseparated:"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["abcΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["Hello Worldsrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["trailing.line1\nline2"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a😀b😀ca.b.c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["straßeline1\nline2"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a:b:ca.b.c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["{name} has {count} items﻿bom"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["İstanbulİstanbul"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["key_name-1src/a/b.ts"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["İstanbula..b"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ns:key.pathline1\nline2"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ΣΊΣΥΦΟΣkey_name-1"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["src/a/b.tsline1\nline2"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["line1\nline2key_name-1"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["./x/**/*.json./x/**/*.json"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["{name} has {count} items😀"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a.b.cabc"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [":﻿bom"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["tab\tseparatedHello World"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["straßea:b:c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["helloemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["  padded  Hello World"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [".leadinghello world"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["{name} has {count} items  padded  "], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["line1\nline2日本語のテキスト"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["abab"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hello worlda"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ab﻿bom"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [":ns:key.path"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ΣΊΣΥΦΟΣHello World"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["src/a/b.tstrailing."], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a😀b😀ca😀b😀c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["éİstanbul"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a..btab\tseparated"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ünïcödéline1\nline2"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a😀b😀ca:b:c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["😀.leading"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["İstanbulünïcödé"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["😀{name} has {count} items"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["emoji 👍🏽 mix.leading"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [".leadinghello"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["HELLO:"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": [":key_name-1"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["straßetab\tseparated"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["İstanbul日本語のテキスト"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["./x/**/*.jsonhello"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["emoji 👍🏽 mixa😀b😀c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["日本語のテキスト😀"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ΣΊΣΥΦΟΣ:"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["﻿bom.leading"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["straßeemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["日本語のテキストünïcödé"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["straße{name} has {count} items"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ünïcödéΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["HELLOa:b:c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ns:key.path:"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["abctrailing."], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["HELLO😀"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["hello:"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["  padded  ünïcödé"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["éns:key.path"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["Hello Worldab"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["{name} has {count} itemsstraße"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a:b:c./x/**/*.json"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["src/a/b.ts﻿bom"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["abca"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a😀b😀chello world"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["日本語のテキストline1\nline2"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["key_name-1a:b:c"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ünïcödéHello World"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ns:key.pathemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a😀b😀ca"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ünïcödé{name} has {count} items"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["line1\nline2emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["  padded  hello world"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["héllo wörld"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["👍🏽 thumbs"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["日本語"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["ılık ırmak"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["👨‍👩‍👧 family"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a b"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a😀b"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a²b x½ y①"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["aⅠb Ⅻ"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["a𐐀b 𝐀bc"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["कि ٣٤"], "ok": null, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["😀"], "kwargs": {"configured": 9223372036854775807, "use_catalog": true}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["﻿bom"], "kwargs": {"auto_detected": -2147483648}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": [":hello world"], "kwargs": {"configured": 1, "configured_is_explicit": true, "use_catalog": true, "auto_detected": -100}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["src/a/b.ts"], "kwargs": {"use_catalog": false, "auto_detected": 1}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["hello world"], "kwargs": {"configured": -1, "use_catalog": true, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["straße"], "kwargs": {"configured": -2147483648, "use_catalog": true, "auto_detected": 0}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["ab"], "kwargs": {"configured": -1}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["straße"], "kwargs": {"configured": 1, "configured_is_explicit": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["hello"], "kwargs": {"configured": 9223372036854775807, "configured_is_explicit": true, "use_catalog": true, "auto_detected": -2147483648}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト:"], "kwargs": {"configured": 1, "use_catalog": false}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["İstanbula:b:c"], "kwargs": {"configured": 9223372036854775807, "configured_is_explicit": true}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["hello world"], "kwargs": {"configured": 2, "configured_is_explicit": true}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["straßeİstanbul"], "kwargs": {"configured": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["a..b"], "kwargs": {"configured": 1, "use_catalog": true, "auto_detected": -2147483648}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["hello world"], "kwargs": {"configured_is_explicit": false, "use_catalog": false, "auto_detected": -2147483648}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["a..b"], "kwargs": {"configured": 0, "auto_detected": -1}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["😀"], "kwargs": {"auto_detected": 2}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["line1\nline2Hello World"], "kwargs": {"configured_is_explicit": true, "use_catalog": true, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["straßetab\tseparated"], "kwargs": {"configured_is_explicit": true}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["ünïcödé"], "kwargs": {"configured": 2147483647, "configured_is_explicit": true, "use_catalog": true}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  straße"], "kwargs": {"configured_is_explicit": false, "auto_detected": 0}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["tab\tseparated"], "kwargs": {"configured_is_explicit": false, "use_catalog": false, "auto_detected": 1}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["a..btab\tseparated"], "kwargs": {"configured": -1, "configured_is_explicit": true, "auto_detected": -1}, "ok": -1, "post": true}
+{"fn": "resolve_context_window", "args": ["ns:key.path"], "kwargs": {"configured": -2147483648, "configured_is_explicit": false, "use_catalog": false}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["ns:key.pathHello World"], "kwargs": {"configured_is_explicit": true, "use_catalog": true, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": ["ΣΊΣΥΦΟΣé"], "kwargs": {"configured": 100, "configured_is_explicit": true}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"use_catalog": true, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": ["HELLO"], "kwargs": {"configured": -2147483648, "use_catalog": false, "auto_detected": 2}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト"], "kwargs": {"configured": 2, "configured_is_explicit": false, "auto_detected": 0}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["İstanbul"], "kwargs": {"configured": -1, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": [":"], "kwargs": {"configured": 0, "configured_is_explicit": false, "use_catalog": true, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["./x/**/*.jsonline1\nline2"], "kwargs": {"configured": 9223372036854775807, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["abc"], "kwargs": {"configured": 2147483647, "use_catalog": true}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["{name} has {count} items"], "kwargs": {"configured_is_explicit": false, "use_catalog": true, "auto_detected": -100}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": 2, "use_catalog": false}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": [":"], "kwargs": {"use_catalog": false}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["﻿bom"], "kwargs": {"configured": 2147483647, "configured_is_explicit": false, "use_catalog": true, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["HELLO"], "kwargs": {"configured": 9223372036854775807, "configured_is_explicit": true, "use_catalog": false, "auto_detected": 1}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": [":"], "kwargs": {"configured_is_explicit": false, "use_catalog": true}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["a.b.c"], "kwargs": {"configured_is_explicit": false, "auto_detected": 0}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["HELLOhello"], "kwargs": {"configured": -1, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 2}, "ok": -1, "post": true}
+{"fn": "resolve_context_window", "args": ["key_name-1"], "kwargs": {"configured": 7, "configured_is_explicit": false, "auto_detected": -2147483648}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["src/a/b.ts"], "kwargs": {"configured_is_explicit": true, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": ["ünïcödéhello world"], "kwargs": {"configured": 42, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["hello"], "kwargs": {"configured": 0, "configured_is_explicit": true, "use_catalog": false, "auto_detected": 2147483647}, "ok": 0, "post": true}
+{"fn": "resolve_context_window", "args": ["éHELLO"], "kwargs": {"configured": 42, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["hello"], "kwargs": {"configured": 1, "configured_is_explicit": true, "use_catalog": false, "auto_detected": -2147483648}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["a😀b😀c"], "kwargs": {"configured": 0, "configured_is_explicit": false, "auto_detected": -100}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["ab"], "kwargs": {"configured": 2, "configured_is_explicit": false}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"configured": 2, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 0}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト"], "kwargs": {"configured": -100, "configured_is_explicit": false, "use_catalog": true, "auto_detected": 2}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["emoji 👍🏽 mix"], "kwargs": {"configured_is_explicit": true, "use_catalog": false}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["HELLOa.b.c"], "kwargs": {"use_catalog": false, "auto_detected": -100}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["hello"], "kwargs": {"configured": 255, "configured_is_explicit": true, "use_catalog": true}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": [""], "kwargs": {"configured": 255, "configured_is_explicit": true, "auto_detected": -1}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": [""], "kwargs": {"configured_is_explicit": true}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["HELLO"], "kwargs": {"configured": 100, "configured_is_explicit": true, "use_catalog": false, "auto_detected": -2147483648}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト日本語のテキスト"], "kwargs": {"configured_is_explicit": false, "use_catalog": false}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["hello world./x/**/*.json"], "kwargs": {"configured_is_explicit": false, "use_catalog": true}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["ns:key.path"], "kwargs": {"configured_is_explicit": false, "use_catalog": true, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["a😀b😀c"], "kwargs": {"configured": -2147483648, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト"], "kwargs": {"configured": 0, "configured_is_explicit": false, "auto_detected": -1}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -1, "use_catalog": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["a.b.c"], "kwargs": {"configured": -2147483648, "configured_is_explicit": false, "auto_detected": -1}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["emoji 👍🏽 mix"], "kwargs": {"configured_is_explicit": false, "use_catalog": true, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["ab"], "kwargs": {"configured": -2147483648, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 0}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["😀"], "kwargs": {"configured_is_explicit": true, "use_catalog": true, "auto_detected": 0}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["hello"], "kwargs": {"configured": 100, "use_catalog": true, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["é"], "kwargs": {"configured": 1, "use_catalog": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["Hello World"], "kwargs": {"configured": -100, "use_catalog": true}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["a.b.cline1\nline2"], "kwargs": {"configured": 255, "configured_is_explicit": false, "use_catalog": true, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": [""], "kwargs": {"configured": 9223372036854775807, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト"], "kwargs": {"configured": 0, "configured_is_explicit": true, "auto_detected": 255}, "ok": 0, "post": true}
+{"fn": "resolve_context_window", "args": ["a.b.chello world"], "kwargs": {"configured": -1, "use_catalog": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": [".leading"], "kwargs": {"configured_is_explicit": true}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["a..b"], "kwargs": {"configured": 1, "configured_is_explicit": false, "use_catalog": true}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["HELLOé"], "kwargs": {"configured_is_explicit": false, "use_catalog": true, "auto_detected": 2}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["a..b"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": false, "auto_detected": 100}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["./x/**/*.json"], "kwargs": {"configured": -2147483648, "use_catalog": false, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": [":"], "kwargs": {"configured": -100, "use_catalog": false, "auto_detected": -1}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["a..b"], "kwargs": {"configured_is_explicit": false, "use_catalog": true}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["ünïcödé"], "kwargs": {"configured": 255, "use_catalog": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": [".leading"], "kwargs": {"configured": 100, "use_catalog": false, "auto_detected": -100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["İstanbul"], "kwargs": {"configured": 0, "configured_is_explicit": true, "auto_detected": -1}, "ok": 0, "post": true}
+{"fn": "resolve_context_window", "args": ["key_name-1"], "kwargs": {"configured": 2147483647, "use_catalog": false, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["ünïcödé"], "kwargs": {"configured_is_explicit": true, "auto_detected": 0}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト"], "kwargs": {"configured": 42, "use_catalog": true}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": ["Hello World"], "kwargs": {"configured": -1, "configured_is_explicit": true, "auto_detected": 100}, "ok": -1, "post": true}
+{"fn": "resolve_context_window", "args": ["hello world"], "kwargs": {"use_catalog": true, "auto_detected": 1}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["trailing."], "kwargs": {"configured": 7, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": ["./x/**/*.json"], "kwargs": {"configured": 42, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 2147483647}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": ["tab\tseparated"], "kwargs": {"configured": 2147483647, "use_catalog": true, "auto_detected": 2}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["src/a/b.ts"], "kwargs": {"configured_is_explicit": true, "use_catalog": true, "auto_detected": -2147483648}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["a..b"], "kwargs": {"configured": 1, "use_catalog": true, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["emoji 👍🏽 mix"], "kwargs": {"configured": 1, "configured_is_explicit": true, "use_catalog": false, "auto_detected": -100}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"configured": 0, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 1}, "ok": 0, "post": true}
+{"fn": "resolve_context_window", "args": ["a..b"], "kwargs": {"configured": 2147483647, "use_catalog": false, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": [":a.b.c"], "kwargs": {"configured": -1, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -1, "post": true}
+{"fn": "resolve_context_window", "args": ["hello worldé"], "kwargs": {"configured": 0, "configured_is_explicit": true}, "ok": 0, "post": true}
+{"fn": "resolve_context_window", "args": ["ab"], "kwargs": {"configured_is_explicit": false, "use_catalog": true, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["a😀b😀ckey_name-1"], "kwargs": {"configured": 1, "use_catalog": true, "auto_detected": -2147483648}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["hello"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": -2147483648}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["ünïcödé"], "kwargs": {"configured_is_explicit": false, "use_catalog": false, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["ünïcödé"], "kwargs": {"configured": -100, "configured_is_explicit": false, "use_catalog": false, "auto_detected": -1}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["é"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 0}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["a..b"], "kwargs": {"configured": 42, "configured_is_explicit": false, "use_catalog": false, "auto_detected": -100}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": ["İstanbul"], "kwargs": {"configured": 2147483647, "configured_is_explicit": false, "use_catalog": true, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": ["trailing."], "kwargs": {"configured": 100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 2147483647}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["a.b.ca..b"], "kwargs": {"configured": 9223372036854775807, "configured_is_explicit": false, "use_catalog": true, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["key_name-1"], "kwargs": {"configured": 7, "configured_is_explicit": true, "use_catalog": true}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["src/a/b.ts"], "kwargs": {"configured_is_explicit": false, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["a.b.c"], "kwargs": {"configured": -100, "configured_is_explicit": false, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": [".leading"], "kwargs": {"configured_is_explicit": true, "use_catalog": true, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["abc"], "kwargs": {"configured": 2, "use_catalog": false, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["HELLO"], "kwargs": {"configured": 2147483647, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"configured": 9223372036854775807, "configured_is_explicit": false, "auto_detected": 1}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["emoji 👍🏽 mixabc"], "kwargs": {"configured": 0, "use_catalog": true, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["a:b:c"], "kwargs": {"configured": 2147483647, "configured_is_explicit": true, "auto_detected": 2}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["a.b.cstraße"], "kwargs": {"configured": -2147483648, "use_catalog": true, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["hello world"], "kwargs": {"use_catalog": false, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": ["abc"], "kwargs": {"configured": 2147483647, "configured_is_explicit": true, "use_catalog": false, "auto_detected": 255}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["a"], "kwargs": {"configured": 9223372036854775807, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["emoji 👍🏽 mix"], "kwargs": {"configured": -2147483648, "configured_is_explicit": false, "auto_detected": 1}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["abc"], "kwargs": {"configured": 7, "use_catalog": true}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["Hello World"], "kwargs": {"configured": -1, "configured_is_explicit": true, "use_catalog": false, "auto_detected": 0}, "ok": -1, "post": true}
+{"fn": "resolve_context_window", "args": ["line1\nline2"], "kwargs": {"configured": 42, "configured_is_explicit": true, "use_catalog": false, "auto_detected": -2147483648}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": ["﻿bom"], "kwargs": {"configured_is_explicit": false}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["line1\nline2"], "kwargs": {"configured": 7, "configured_is_explicit": false, "use_catalog": true, "auto_detected": 0}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": [":ns:key.path"], "kwargs": {"configured": 7, "configured_is_explicit": true, "use_catalog": false}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["﻿bom"], "kwargs": {"configured": 7, "use_catalog": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["é"], "kwargs": {"configured_is_explicit": false, "use_catalog": false, "auto_detected": -1}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["Hello World"], "kwargs": {"use_catalog": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["ns:key.path"], "kwargs": {"configured": 2, "configured_is_explicit": true, "auto_detected": 2147483647}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["./x/**/*.json"], "kwargs": {"configured_is_explicit": false, "use_catalog": true}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["a.b.c"], "kwargs": {"configured": -2147483648, "configured_is_explicit": false}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["ns:key.path"], "kwargs": {"configured": 2, "use_catalog": false}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["./x/**/*.json"], "kwargs": {"configured": 100, "use_catalog": false}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["atab\tseparated"], "kwargs": {"configured": 7, "configured_is_explicit": true, "use_catalog": true}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["tab\tseparated"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト"], "kwargs": {"configured_is_explicit": false, "auto_detected": -100}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["a"], "kwargs": {"configured": 2147483647, "configured_is_explicit": false, "use_catalog": false}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["a.b.c"], "kwargs": {"configured": 1, "use_catalog": true, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["emoji 👍🏽 mix"], "kwargs": {"configured": 2, "use_catalog": true, "auto_detected": 7}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト"], "kwargs": {"configured": -2147483648, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 7}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト"], "kwargs": {"configured": 9223372036854775807, "use_catalog": false, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["😀"], "kwargs": {"configured": 7, "configured_is_explicit": true, "auto_detected": 9223372036854775807}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["ab"], "kwargs": {"configured": -2147483648, "use_catalog": false, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": [".leading"], "kwargs": {"auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["ab"], "kwargs": {"configured_is_explicit": true, "use_catalog": false, "auto_detected": -100}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["a"], "kwargs": {"configured_is_explicit": true, "use_catalog": true, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["é"], "kwargs": {"configured": 1, "configured_is_explicit": true, "use_catalog": true}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["ünïcödéhello world"], "kwargs": {"configured_is_explicit": false, "use_catalog": false, "auto_detected": 7}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["a"], "kwargs": {"configured": 2147483647, "configured_is_explicit": false, "use_catalog": true, "auto_detected": 0}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["İstanbul"], "kwargs": {"use_catalog": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": 2, "configured_is_explicit": true, "use_catalog": true}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured_is_explicit": false, "use_catalog": true, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["a.b.c"], "kwargs": {"configured": 0, "configured_is_explicit": false, "use_catalog": true, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured_is_explicit": true, "use_catalog": true, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["tab\tseparated"], "kwargs": {"configured": 0, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["﻿bom日本語のテキスト"], "kwargs": {"use_catalog": true, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": [":"], "kwargs": {"configured": -1, "configured_is_explicit": false, "use_catalog": true, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["﻿bom"], "kwargs": {"configured": 255, "use_catalog": true}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["İstanbul"], "kwargs": {"configured": 0, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 2147483647}, "ok": 0, "post": true}
+{"fn": "resolve_context_window", "args": ["key_name-1"], "kwargs": {"configured": 9223372036854775807, "configured_is_explicit": false, "use_catalog": true, "auto_detected": -2147483648}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": [":  padded  "], "kwargs": {"configured": 100, "configured_is_explicit": true, "use_catalog": true}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["a..b"], "kwargs": {"configured": 1, "use_catalog": false, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": [""], "kwargs": {"configured_is_explicit": false, "use_catalog": true, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["abc"], "kwargs": {"configured": 7, "use_catalog": true, "auto_detected": -2147483648}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト"], "kwargs": {"configured": 2, "configured_is_explicit": true, "use_catalog": false, "auto_detected": 0}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["abc"], "kwargs": {"configured": 0, "configured_is_explicit": true}, "ok": 0, "post": true}
+{"fn": "resolve_context_window", "args": ["trailing."], "kwargs": {"configured": 255, "configured_is_explicit": false, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["key_name-1"], "kwargs": {"configured_is_explicit": false, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["hello world"], "kwargs": {"use_catalog": false, "auto_detected": 2147483647}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["HELLO.leading"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": false, "auto_detected": 1}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["ns:key.patha"], "kwargs": {"configured": 255, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 2}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["a"], "kwargs": {"configured_is_explicit": false, "use_catalog": true, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["Hello Worldé"], "kwargs": {"configured_is_explicit": false, "auto_detected": 0}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": [":./x/**/*.json"], "kwargs": {"configured": 100, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -2147483648, "use_catalog": true, "auto_detected": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["﻿bom"], "kwargs": {"configured": 2147483647, "use_catalog": false, "auto_detected": 42}, "ok": 42, "post": true}
+{"fn": "resolve_context_window", "args": ["﻿bom"], "kwargs": {"configured_is_explicit": false, "use_catalog": true, "auto_detected": 100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["Hello World"], "kwargs": {"configured": -2147483648, "configured_is_explicit": false, "use_catalog": false, "auto_detected": 1}, "ok": 1, "post": true}
+{"fn": "resolve_context_window", "args": ["src/a/b.ts"], "kwargs": {"configured": 0, "auto_detected": 7}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["emoji 👍🏽 mix"], "kwargs": {"configured": -1, "configured_is_explicit": true, "use_catalog": false}, "ok": -1, "post": true}
+{"fn": "resolve_context_window", "args": ["İstanbul"], "kwargs": {"configured": 100, "use_catalog": false}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"configured": 255, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 2}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["😀"], "kwargs": {"configured": -2147483648, "configured_is_explicit": true, "use_catalog": false}, "ok": -2147483648, "post": true}
+{"fn": "resolve_context_window", "args": ["a.b.c"], "kwargs": {"configured": 2147483647, "configured_is_explicit": true}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["{name} has {count} items"], "kwargs": {"configured": -1, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -1, "post": true}
+{"fn": "resolve_context_window", "args": ["ab"], "kwargs": {"configured": 2, "use_catalog": false}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["é"], "kwargs": {"configured": -2147483648, "auto_detected": 0}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"configured": 100, "use_catalog": false, "auto_detected": -100}, "ok": 100, "post": true}
+{"fn": "resolve_context_window", "args": ["emoji 👍🏽 mix"], "kwargs": {"configured": -1, "configured_is_explicit": true, "use_catalog": true}, "ok": -1, "post": true}
+{"fn": "resolve_context_window", "args": ["HELLO"], "kwargs": {"configured": 2147483647, "configured_is_explicit": false, "use_catalog": true, "auto_detected": 0}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": [":tab\tseparated"], "kwargs": {"configured": 2147483647, "configured_is_explicit": true, "auto_detected": 100}, "ok": 2147483647, "post": true}
+{"fn": "resolve_context_window", "args": ["trailing."], "kwargs": {"configured": 2, "configured_is_explicit": true, "use_catalog": false}, "ok": 2, "post": true}
+{"fn": "resolve_context_window", "args": ["a"], "kwargs": {"configured_is_explicit": true, "use_catalog": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語のテキスト"], "kwargs": {"configured": 9223372036854775807, "use_catalog": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["ünïcödé"], "kwargs": {"configured": 100, "configured_is_explicit": false, "auto_detected": 255}, "ok": 255, "post": true}
+{"fn": "resolve_context_window", "args": ["héllo wörld"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["👍🏽 thumbs"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["日本語"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": [""], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["é"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["İstanbul"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["straße"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["ılık ırmak"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["👨‍👩‍👧 family"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["a b"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["a😀b"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["﻿bom"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["a²b x½ y①"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["aⅠb Ⅻ"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["a𐐀b 𝐀bc"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["कि ٣٤"], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -7, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -7, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -1, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -1, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": 0, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": 0, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": 2147483648, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": 2147483648, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -2147483649, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": -2147483649, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": 9007199254740993, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": {"$int": "9007199254740993"}, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": 9223372036854775807, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -9223372036854775808, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 7}, "ok": {"$int": "-9223372036854775808"}, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "use_catalog": true, "auto_detected": 7}, "ok": 7, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "configured_is_explicit": true, "auto_detected": 7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": -7}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": -1}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 0}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 2147483648}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": -2147483649}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 9007199254740993}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": 9223372036854775807}, "ok": -100, "post": true}
+{"fn": "resolve_context_window", "args": ["  padded  "], "kwargs": {"configured": -100, "configured_is_explicit": true, "use_catalog": true, "auto_detected": -9223372036854775808}, "ok": -100, "post": true}
+{"fn": "known_context_size", "args": [""], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["totally-unknown-model"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["qwen-long"], "ok": 10000000, "post": true}
+{"fn": "known_context_size", "args": ["qwen-flash"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["qwen-turbo-latest"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["qwen-turbo"], "ok": 131072, "post": true}
+{"fn": "known_context_size", "args": ["qwen-turbo-2025-04-28"], "ok": 131072, "post": true}
+{"fn": "known_context_size", "args": ["qwen3.8"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["qwen3.8-instruct"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["qwen3.7-max"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["qwen3.7-plus"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["qwen3.7-plus-2026-01-01"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["qwen3.6-plus"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["qwen-plus-latest"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["qwen-plus"], "ok": 131072, "post": true}
+{"fn": "known_context_size", "args": ["qwen3-coder-plus"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["qwen3-coder"], "ok": 262144, "post": true}
+{"fn": "known_context_size", "args": ["qwen3-coder:30b"], "ok": 262144, "post": true}
+{"fn": "known_context_size", "args": ["qwen3-max"], "ok": 262144, "post": true}
+{"fn": "known_context_size", "args": ["qwen-max"], "ok": 131072, "post": true}
+{"fn": "known_context_size", "args": ["qwq"], "ok": 131072, "post": true}
+{"fn": "known_context_size", "args": ["qwq-32b"], "ok": 131072, "post": true}
+{"fn": "known_context_size", "args": ["claude-instant"], "ok": 100000, "post": true}
+{"fn": "known_context_size", "args": ["claude-instant-1.2"], "ok": 100000, "post": true}
+{"fn": "known_context_size", "args": ["us.anthropic.claude-instant-v1:0"], "ok": 100000, "post": true}
+{"fn": "known_context_size", "args": ["claude-2"], "ok": 100000, "post": true}
+{"fn": "known_context_size", "args": ["claude-2.0"], "ok": 100000, "post": true}
+{"fn": "known_context_size", "args": ["anthropic/claude-2"], "ok": 100000, "post": true}
+{"fn": "known_context_size", "args": ["claude"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["claude-sonnet-4-5"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["anthropic/claude-opus-4.6"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["us.anthropic.claude-haiku-4-5-20251001-v1:0"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["gpt-4.1"], "ok": 1047576, "post": true}
+{"fn": "known_context_size", "args": ["gpt-4.1-mini"], "ok": 1047576, "post": true}
+{"fn": "known_context_size", "args": ["gpt-5"], "ok": 272000, "post": true}
+{"fn": "known_context_size", "args": ["gpt-5-codex"], "ok": 272000, "post": true}
+{"fn": "known_context_size", "args": ["o4-mini"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["o3"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["openai/o3-mini"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["gpt-4o3x"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["foo-bar-o3"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["my_o3_model"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["gpt-4o3-o3"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["xo3"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["1o3"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["o3x"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["中文o3"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["éclaudex"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["gemini-1.5-pro"], "ok": 2097152, "post": true}
+{"fn": "known_context_size", "args": ["google/gemini-1.5-pro-002"], "ok": 2097152, "post": true}
+{"fn": "known_context_size", "args": ["gemini"], "ok": 1048576, "post": true}
+{"fn": "known_context_size", "args": ["gemini-2.5-flash"], "ok": 1048576, "post": true}
+{"fn": "known_context_size", "args": ["MiniMax-M3"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["MiniMax-M2.7"], "ok": 204800, "post": true}
+{"fn": "known_context_size", "args": ["MiniMax-M2.7-highspeed"], "ok": 204800, "post": true}
+{"fn": "known_context_size", "args": ["MiniMax-M2.5"], "ok": null, "post": true}
+{"fn": "known_context_size", "args": ["kimi-k3"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["kimi-k2"], "ok": 262144, "post": true}
+{"fn": "known_context_size", "args": ["kimi-k2-thinking"], "ok": 262144, "post": true}
+{"fn": "known_context_size", "args": ["glm-5.2"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["GLM-5.2[1m]"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["zhipu/glm-5.2"], "ok": 1000000, "post": true}
+{"fn": "known_context_size", "args": ["glm-4.6"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["grok-4-fast"], "ok": 2000000, "post": true}
+{"fn": "known_context_size", "args": ["grok-4"], "ok": 256000, "post": true}
+{"fn": "known_context_size", "args": ["xai/grok-4-fast-reasoning"], "ok": 2000000, "post": true}
+{"fn": "known_context_size", "args": ["CLAUDE-SONNET-4-5"], "ok": 200000, "post": true}
+{"fn": "known_context_size", "args": ["QWEN-LONG"], "ok": 10000000, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {}, "ok": 200000, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"configured": 1000000, "configured_is_explicit": true}, "ok": 1000000, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"configured": 64000, "auto_detected": 1000000}, "ok": 1000000, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"configured": 131072}, "ok": 200000, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"configured": 131072, "configured_is_explicit": true}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"configured": 0, "configured_is_explicit": true}, "ok": 0, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"configured": -1, "configured_is_explicit": true}, "ok": -1, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"configured": 0, "configured_is_explicit": false}, "ok": 200000, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"configured": -5, "configured_is_explicit": false}, "ok": 200000, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"auto_detected": 0}, "ok": 200000, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"auto_detected": -100}, "ok": 200000, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"configured": 64000, "auto_detected": 0}, "ok": 64000, "post": true}
+{"fn": "resolve_context_window", "args": ["claude-sonnet-4-5"], "kwargs": {"configured": 64000, "configured_is_explicit": false, "auto_detected": null}, "ok": 64000, "post": true}
+{"fn": "resolve_context_window", "args": ["qwen3-coder:30b"], "kwargs": {"use_catalog": false}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["qwen3-coder:30b"], "kwargs": {"configured": 32768, "configured_is_explicit": true, "use_catalog": false}, "ok": 32768, "post": true}
+{"fn": "resolve_context_window", "args": ["qwen3-coder:30b"], "kwargs": {"auto_detected": 8192, "use_catalog": false}, "ok": 8192, "post": true}
+{"fn": "resolve_context_window", "args": ["qwen3-coder:30b"], "kwargs": {"configured": 16384, "configured_is_explicit": true, "auto_detected": 8192, "use_catalog": false}, "ok": 16384, "post": true}
+{"fn": "resolve_context_window", "args": ["qwen3-coder:30b"], "kwargs": {"configured": 64000, "use_catalog": false}, "ok": 64000, "post": true}
+{"fn": "resolve_context_window", "args": ["totally-unknown-model"], "kwargs": {}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["totally-unknown-model"], "kwargs": {"configured": 2000000}, "ok": 2000000, "post": true}
+{"fn": "resolve_context_window", "args": ["totally-unknown-model"], "kwargs": {"configured": 2000000, "auto_detected": 3000000}, "ok": 3000000, "post": true}
+{"fn": "resolve_context_window", "args": ["totally-unknown-model"], "kwargs": {"configured": 131072, "use_catalog": true}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": [""], "kwargs": {}, "ok": 131072, "post": true}
+{"fn": "resolve_context_window", "args": ["qwen-long"], "kwargs": {"use_catalog": true}, "ok": 10000000, "post": true}
+{"fn": "resolve_context_window", "args": ["qwen-long"], "kwargs": {"use_catalog": false}, "ok": 131072, "post": true}

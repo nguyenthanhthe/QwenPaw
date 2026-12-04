@@ -1,0 +1,1331 @@
+{"fn": "classify_destructive_command", "args": ["Hello World"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["tab\tseparated"], "kwargs": {"cwd": {"$path": ".hidden"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["straße"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["emoji 👍🏽 mix{name} has {count} items"], "kwargs": {"cwd": "é"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello world"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a😀b😀c"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a.b.c"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["İstanbul"], "kwargs": {"cwd": {"$path": "."}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["İstanbul"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [".leading"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["key_name-1"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["emoji 👍🏽 mix"], "kwargs": {"cwd": ".leading"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["./x/**/*.json"], "kwargs": {"cwd": {"$path": ".hidden"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ab"], "kwargs": {"cwd": {"a": {"b": "c"}}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [".leading"], "kwargs": {"cwd": {"$path": ".hidden"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["  padded  "], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["é"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ünïcödé"], "kwargs": {"cwd": "tab\tseparated"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a"], "kwargs": {"cwd": "a"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a:b:cHello World"], "kwargs": {"cwd": {"$path": "a/../b/./c.txt"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["c"], "kwargs": {"cwd": "a.b.c"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ünïcödé"], "kwargs": {"cwd": "d"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["😀a:b:c"], "kwargs": {"cwd": "trailing."}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a:b:c"], "kwargs": {"cwd": "a:b:c"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Hello World"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [":"], "kwargs": {"cwd": {"a": {"b": "c"}}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["key_name-1"], "kwargs": {"cwd": ":"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["﻿bomemoji 👍🏽 mix"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["trailing.tab\tseparated"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["é"], "kwargs": {"cwd": 0}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a..bHello World"], "kwargs": {"cwd": {"$path": "/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["straße"], "kwargs": {"cwd": "x"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a.b.c"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Hello World"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ΣΊΣΥΦΟΣab"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["é"], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a:b:c"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["日本語のテキスト"], "kwargs": {"cwd": "x"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["./x/**/*.json"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["aHello World"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a.b.c"], "kwargs": {"cwd": "./x/**/*.json"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["İstanbul"], "kwargs": {"cwd": "tab\tseparated"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["  padded  日本語のテキスト"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a😀b😀c"], "kwargs": {"cwd": {"$path": "notes.txt"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["src/a/b.ts"], "kwargs": {"cwd": {"$path": "/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [".leadingé"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [":"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["trailing."], "kwargs": {"cwd": {"$path": "/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["😀"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello world"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["HELLO"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a:b:c"], "kwargs": {"cwd": "ünïcödéHELLO"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a:b:c"], "kwargs": {"cwd": {"$path": "."}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["é"], "kwargs": {"cwd": "emoji 👍🏽 mix"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["tab\tseparated"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["key_name-1"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [".leading"], "kwargs": {"cwd": {"$path": "a/../b/./c.txt"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a"], "kwargs": {"cwd": "straße"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["HELLO"], "kwargs": {"cwd": "x"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["日本語のテキスト"], "kwargs": {"cwd": "a"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["テ"], "kwargs": {"cwd": "日本語のテキスト"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["abc"], "kwargs": {"cwd": ":.leading"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Hello World"], "kwargs": {"cwd": 0}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a:b:c{name} has {count} items"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["trailing."], "kwargs": {"cwd": {"$path": "."}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hellosrc/a/b.ts"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a.b.c"], "kwargs": {"cwd": "Hello World"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ab"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["straße"], "kwargs": {"cwd": {"$path": ".hidden"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["﻿boma"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ünïcödé"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ünïcödé"], "kwargs": {"cwd": null}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["  padded  "], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ns:key.path"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["{name} has {count} items"], "kwargs": {"cwd": "Hello World"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["{name} has {count} items"], "kwargs": {"cwd": " I"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["{name} has {count} itemsHello World"], "kwargs": {"cwd": null}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["l"], "kwargs": {"cwd": "éhello"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["line1\nline2./x/**/*.json"], "kwargs": {"cwd": {"$path": "a/../b/./c.txt"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["line1\nline2"], "kwargs": {"cwd": "ine1\nline"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["A"], "kwargs": {"cwd": "a"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["./x/**/*.json"], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello world.leading"], "kwargs": {"cwd": ":"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello world"], "kwargs": {"cwd": "lo"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["key_name-1"], "kwargs": {"cwd": true}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ΣΊΣΥΦΟΣé"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a.b.c"], "kwargs": {"cwd": true}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ab"], "kwargs": {"cwd": {"$path": "/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["emoji 👍🏽 mixİstanbul"], "kwargs": {"cwd": {"$path": "."}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Hello World"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a:b:cab"], "kwargs": {"cwd": ".leading"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["abhello"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello"], "kwargs": {"cwd": "  padded  "}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [":{name} has {count} items"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["./x/**/*.json"], "kwargs": {"cwd": "  padded  a..b"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["emoji 👍🏽 mix"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["trailing."], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["{name} has {count} items"], "kwargs": {"cwd": "HELLO"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["é"], "kwargs": {"cwd": {"$path": "a/../b/./c.txt"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["line1\nline2"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["trailing."], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["{name} has {count} items"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [" mix"], "kwargs": {"cwd": "emoji 👍🏽 mix"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ünïcödé"], "kwargs": {"cwd": ["a", 1]}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"cwd": "ΥΦΟ"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["./x/**/*.json"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ünïcödé"], "kwargs": {"cwd": {"a": "b"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["HELLO"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [":hello world"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["emoji 👍🏽 mixa😀b😀c"], "kwargs": {"cwd": "line1\nline2"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["HELLO"], "kwargs": {"cwd": "O"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [""], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello.leading"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["tab\tseparated"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["😀"], "kwargs": {"cwd": {"$path": "/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["﻿bomtab\tseparated"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["straße"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["日本語のテキスト"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["emoji 👍🏽 mix"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [".leading"], "kwargs": {"cwd": null}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["straße"], "kwargs": {"cwd": "ünïcödé"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [""], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello world"], "kwargs": {"cwd": "tab\tseparated"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["trailing.é"], "kwargs": {"cwd": "{name} has {count} items"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["﻿bom"], "kwargs": {"cwd": {"$path": "."}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["emoji 👍🏽 mixİstanbul"], "kwargs": {"cwd": {"$path": ""}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["trailing.src/a/b.ts"], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["src/a/b.ts"], "kwargs": {"cwd": "ns:key.path"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ns:key.path"], "kwargs": {"cwd": {"$path": "notes.txt"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["HELLO"], "kwargs": {"cwd": "﻿bom"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello world"], "kwargs": {"cwd": "./x/**/*.json"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a:b:cemoji 👍🏽 mix"], "kwargs": {"cwd": "{name} has {count} items"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a..b"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["日本語のテキスト"], "kwargs": {"cwd": {"$path": "notes.txt"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ünïcödé"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["emoji 👍🏽 mixemoji 👍🏽 mix"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ünïcödéa..b"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Hello World"], "kwargs": {"cwd": "Hello World"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["emoji 👍🏽 mix"], "kwargs": {"cwd": {"$path": "."}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello worlda"], "kwargs": {"cwd": {"$path": "/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["😀"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a😀b😀c"], "kwargs": {"cwd": {"$path": "."}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["﻿bom"], "kwargs": {"cwd": {"$path": "/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Hello World"], "kwargs": {"cwd": ["a", 1]}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [".leading"], "kwargs": {"cwd": {"$path": "/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [":a..b"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["X"], "kwargs": {"cwd": "x"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["src/a/b.ts"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [""], "kwargs": {"cwd": []}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["trailing."], "kwargs": {"cwd": "﻿bom"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [":a.b.c"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["日本語のテキスト"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [".leading"], "kwargs": {"cwd": "g"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["line1\nline2a.b.c"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["./x/**/*.jsonstraße"], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a..b"], "kwargs": {"cwd": "a"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["line1\nline2"], "kwargs": {"cwd": "ab"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["日本語のテキスト"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["straße"], "kwargs": {"cwd": []}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a😀b😀c"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a:b:ctrailing."], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [""], "kwargs": {"cwd": "a.b.c"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["src/a/b.ts"], "kwargs": {"cwd": "﻿bomhello world"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["x"], "kwargs": {"cwd": "x"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["trailing.a😀b😀c"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["HELLO"], "kwargs": {"cwd": {"a": {"b": "c"}}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello"], "kwargs": {"cwd": {"$path": ".hidden"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Hello World{name} has {count} items"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["line1\nline2"], "kwargs": {"cwd": ["a", 1]}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [":"], "kwargs": {"cwd": ["a", 1]}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["é"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello world"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["emoji 👍🏽 mix"], "kwargs": {"cwd": {"$path": ""}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a😀b😀c"], "kwargs": {"cwd": "abc"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["./x/**/*.json"], "kwargs": {"cwd": {"$path": "."}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["{name} has {count} items"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["😀"], "kwargs": {"cwd": "emoji 👍🏽 mix"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["日本語のテキスト"], "kwargs": {"cwd": "ns:key.pathİstanbul"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ΦΟΣa:"], "kwargs": {"cwd": "ΣΊΣΥΦΟΣa:b:c"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a"], "kwargs": {"cwd": null}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["./x/**/*.json"], "kwargs": {"cwd": "ab"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["abé"], "kwargs": {"cwd": "./x/**/*.json"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["hello worldHELLO"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [".leading"], "kwargs": {"cwd": "./x/**/*.json"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ünïcödéab"], "kwargs": {"cwd": {"$path": "notes.txt"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["tab\tseparatedab"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [""], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"cwd": "ünïcödé"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [" PADD"], "kwargs": {"cwd": "abc  padded  "}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["line1\nline2"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["./x/**/*.jsonabc"], "kwargs": {}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a:b:c"], "kwargs": {"cwd": "ΣΊΣΥΦΟΣtrailing."}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["héllo wörld"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["👍🏽 thumbs"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["日本語"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": [""], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["é"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["İstanbul"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["straße"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ılık ırmak"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["👨‍👩‍👧 family"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a b"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a😀b"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["﻿bom"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a²b x½ y①"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["aⅠb Ⅻ"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a𐐀b 𝐀bc"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["कि ٣٤"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Iı İi"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["K K k"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ſ s S"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["x‍y 👨‍👩‍👧"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["a b c　d"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["١٢٣ ٤٥"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["𝟘𝟙 ²³"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["snake_case foo-bar o'neil"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ǅungla Ǆ"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["one\r\ntwo threefour"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["café café"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ΣΑΣ σας ς"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": null, "post": true}
+{"fn": "is_command_catastrophic", "args": ["😀"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["é"], "kwargs": {"cwd": 0}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["line1\nline2"], "kwargs": {"cwd": "İstanbul"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a.b.c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a..bHELLO"], "kwargs": {"cwd": "ΣΊΣΥΦΟΣ"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["  padded  "], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["hello"], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["line1\nline2"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["﻿bom"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["abca😀b😀c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["abc"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["./x/**/*.json"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["hello world"], "kwargs": {"cwd": "x"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["é"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["tab\tseparated"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["HELLO"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a😀b😀"], "kwargs": {"cwd": "a😀b😀c"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["line1\nline2"], "kwargs": {"cwd": 0}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["İstanbul"], "kwargs": {"cwd": ""}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [".leadingemoji 👍🏽 mix"], "kwargs": {"cwd": {"$path": "/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["hello world"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["./x/**/*.json"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ab"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["﻿bom"], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [".leading"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["trailing."], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["  padded  "], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["  padded  "], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["emoji 👍🏽 mix"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["HELLO"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["{name} has {count} itemsns:key.path"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ΣΊΣΥΦΟΣ.leading"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["  padded  "], "kwargs": {"cwd": "tab\tseparated"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["{name} has {count} items"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [":"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["x"], "kwargs": {"cwd": "x"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["src/a/b.ts"], "kwargs": {"cwd": "a/b"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [":"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a:b:c"], "kwargs": {"cwd": 0}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a.b.c"], "kwargs": {"cwd": {"a": {"b": "c"}}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["line1\nline2"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["😀"], "kwargs": {"cwd": "Hello World"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["abc"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["line1\nline2"], "kwargs": {"cwd": {"$path": "/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["trailing."], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["trailing."], "kwargs": {"cwd": {"$path": "notes.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["src/a/b.tsa:b:c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [":"], "kwargs": {"cwd": ":"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["日本語のテキストabc"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a😀"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a..b"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ünïcödé"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["src/a/b.ts"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["{name} has {count} items"], "kwargs": {"cwd": "key_name-1"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["HELLOtrailing."], "kwargs": {"cwd": true}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["İstanbul"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["abc"], "kwargs": {"cwd": true}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["İstanbul"], "kwargs": {"cwd": {"$path": "notes.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["é"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ab"], "kwargs": {"cwd": 0}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ab"], "kwargs": {"cwd": "a"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["abc"], "kwargs": {"cwd": 0}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["日本語のテキスト"], "kwargs": {"cwd": {}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["trailing."], "kwargs": {"cwd": "ns:key.path"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["Hello World"], "kwargs": {"cwd": {}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["./x/**/*.json"], "kwargs": {"cwd": null}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["日本語のテキスト"], "kwargs": {"cwd": "Hello Worldé"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["hello"], "kwargs": {"cwd": {"$path": "/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a.b.c"], "kwargs": {"cwd": ""}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"cwd": {"$path": ".hidden"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["HELLO"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [""], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [".leading"], "kwargs": {"cwd": "./x/**/*.json"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["./x/**/*.json"], "kwargs": {"cwd": ".leading./x/**/*.json"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["😀日本語のテキスト"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["::"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["line1\nline2"], "kwargs": {"cwd": ["a", 1]}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["tab\tseparated"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a.b.chello"], "kwargs": {"cwd": "ünïcödé"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a.b.cemoji 👍🏽 mix"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["{name} has {count} items"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["src/a/b.ts"], "kwargs": {"cwd": {"$path": "notes.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["key_name-1"], "kwargs": {"cwd": "key_name-1"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a😀b😀c"], "kwargs": {"cwd": {"$path": "/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ns:key.pathstraße"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["﻿bom"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a:b:c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["line1\nline2"], "kwargs": {"cwd": "ine"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a"], "kwargs": {"cwd": "x"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["aa.b.c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [":"], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["b"], "kwargs": {"cwd": "a.b.c"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a..b"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ΣΊΣΥΦΟΣa:b:c"], "kwargs": {"cwd": "ns:key.pathHELLO"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a😀b😀c😀"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["日本語のテキスト"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ünïcödé﻿bom"], "kwargs": {"cwd": ["a", 1]}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["﻿bom"], "kwargs": {"cwd": "line1\nline2"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["hello world😀"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a.b.c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["hello world"], "kwargs": {"cwd": "Hello World"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["LLO"], "kwargs": {"cwd": "HELLO"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["İstanbul"], "kwargs": {"cwd": "Hello World"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["trailing."], "kwargs": {"cwd": "ling"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ns:key.path"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["日本語のテキストtab\tseparated"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["aße"], "kwargs": {"cwd": "straße"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["İstanbul"], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["  padded  "], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["./x/**/*.json"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["abc"], "kwargs": {"cwd": "x"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["src/a/b.ts"], "kwargs": {"cwd": "﻿bom﻿bom"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [""], "kwargs": {"cwd": {}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a:b:ca"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["😀"], "kwargs": {"cwd": "line1\nline2"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["./x/**/*.jsonns:key.path"], "kwargs": {"cwd": {"a": {"b": "c"}}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["tab\tseparated"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["trailing."], "kwargs": {"cwd": "trailing."}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [".leading"], "kwargs": {"cwd": "  padded  "}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["trailing."], "kwargs": {"cwd": ".leading"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["İstanbulkey_name-1"], "kwargs": {"cwd": {"$path": "a/../b/./c.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["のテキスト"], "kwargs": {"cwd": "日本語のテキスト"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["abc"], "kwargs": {"cwd": {"$path": "notes.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["hello world"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a"], "kwargs": {"cwd": "a:b:ca.b.c"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["src/a/b.ts:"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a"], "kwargs": {"cwd": "ns:key.path"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["{name} has {count} items"], "kwargs": {"cwd": "} ite"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [".leading"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ns:key.patha😀b😀c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["trailing.:"], "kwargs": {"cwd": "key_name-1"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a😀b😀c"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a..bab"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["emoji 👍🏽 mixline1\nline2"], "kwargs": {"cwd": null}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a😀b😀c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ab"], "kwargs": {"cwd": "ab"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a..b"], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["helloa:b:c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a.leading"], "kwargs": {"cwd": "lea"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["emoji 👍🏽 mix"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["key_name-1"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["😀"], "kwargs": {"cwd": {}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["﻿boma..b"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [":"], "kwargs": {"cwd": "ab"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["trailing."], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a.b.ca:b:c"], "kwargs": {"cwd": "日本語のテキスト"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"cwd": true}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["﻿bom:"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ünïcödé"], "kwargs": {"cwd": null}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["./x/**/*.json"], "kwargs": {"cwd": {"a": {"b": "c"}}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["abcline1\nline2"], "kwargs": {"cwd": "Hello World"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["straße日本語のテキスト"], "kwargs": {"cwd": "Hello Worldemoji 👍🏽 mix"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["HELLO"], "kwargs": {"cwd": []}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["emoji 👍🏽 mix"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["AME"], "kwargs": {"cwd": "key_name-1"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a😀b😀cHELLO"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["o"], "kwargs": {"cwd": "﻿bom"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a:b:c"], "kwargs": {"cwd": "ΣΊΣΥΦΟΣ"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["İstanbul"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["::"], "kwargs": {"cwd": "hello worldünïcödé"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [""], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a..b"], "kwargs": {"cwd": "a..b"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["key_name-1"], "kwargs": {"cwd": 0}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["😀"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["abcstraße"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["  padded  "], "kwargs": {"cwd": {"$path": "a/../b/./c.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["c/a/b.t"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["./x/**/*.json"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["key_name-1"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["é"], "kwargs": {"cwd": "x"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ünïcödé"], "kwargs": {"cwd": "CÖDÉ"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["straße"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ns:key.path"], "kwargs": {"cwd": "a./x/**/*.json"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["😀"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["hello"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [""], "kwargs": {"cwd": "日本語のテキストns:key.path"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a"], "kwargs": {"cwd": "hello"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["İstanbul:"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ab"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["key_name-1Hello World"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a.b.c"], "kwargs": {"cwd": "x"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ns:key.pathtrailing."], "kwargs": {"cwd": "a..b"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ns:key.path"], "kwargs": {"cwd": {"$path": "notes.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a😀b😀c"], "kwargs": {"cwd": {"$path": "a/../b/./c.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["hello world"], "kwargs": {"cwd": "src/a/b.ts"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["  padded  "], "kwargs": {"cwd": " "}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a.b.c{name} has {count} items"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ns:key.path"], "kwargs": {"cwd": {"$path": ""}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["straße"], "kwargs": {"cwd": {"$path": ""}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["abc"], "kwargs": {"cwd": {"$path": "/"}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["abc"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["src/a/b.ts"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": [".leading{name} has {count} items"], "kwargs": {"cwd": []}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ab日本語のテキスト"], "kwargs": {"cwd": true}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a😀b😀c"], "kwargs": {"cwd": ["a", 1]}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ns:key.path"], "kwargs": {"cwd": "é"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["héllo wörld"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["👍🏽 thumbs"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["日本語"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ılık ırmak"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["👨‍👩‍👧 family"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a b"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a😀b"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["﻿bom"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a²b x½ y①"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["aⅠb Ⅻ"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a𐐀b 𝐀bc"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["कि ٣٤"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["Iı İi"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["K K k"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ſ s S"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["x‍y 👨‍👩‍👧"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["a b c　d"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["١٢٣ ٤٥"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["𝟘𝟙 ²³"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["snake_case foo-bar o'neil"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ǅungla Ǆ"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["one\r\ntwo threefour"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["café café"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ΣΑΣ σας ς"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["line1\nline2"], "kwargs": {"cwd": null}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["İstanbul"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["src/a/b.ts"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["trailing.trailing."], "kwargs": {"cwd": "ΣΊΣΥΦΟΣ"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["  padded  ünïcödé"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀b"], "kwargs": {"cwd": "a😀b😀c"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["straße😀"], "kwargs": {"cwd": "ünïcödé"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["日本語のテキスト"], "kwargs": {"cwd": "ns:key.path"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["key_name-1"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["{name} has {count} items"], "kwargs": {"cwd": true}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a.b.c"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀"], "kwargs": {"cwd": "a:b:c"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["{name} has {count} items"], "kwargs": {"cwd": {}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["é"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["abc"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a..b😀"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ns:key.path"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["./x/**/*.json"], "kwargs": {"cwd": {"$path": "/"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [".leading"], "kwargs": {"cwd": {}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["emoji 👍🏽 mix"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["straße"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a😀b😀c"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["  padded  "], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a..b"], "kwargs": {"cwd": "tab\tseparated"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["İstanbul"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a"], "kwargs": {"cwd": {}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["日本語のテキスト"], "kwargs": {"cwd": true}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [""], "kwargs": {"cwd": "abc"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["HELLO"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [".leading"], "kwargs": {"cwd": {"a": "b"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["日本語のテキスト"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["line1\nline2key_name-1"], "kwargs": {"cwd": "hello world"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["hello"], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀"], "kwargs": {"cwd": "﻿bom"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["line1\nline2HELLO"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["  padded  "], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["İstanbul"], "kwargs": {"cwd": "emoji 👍🏽 mix"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["日本語のテキストtab\tseparated"], "kwargs": {"cwd": "ストtab\tseparated"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [".leadingHello World"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["  padded  "], "kwargs": {"cwd": "a..b"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["日本語のテキスト"], "kwargs": {"cwd": "trailing."}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ns:key.path"], "kwargs": {"cwd": null}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["  padded  "], "kwargs": {"cwd": {"$path": ""}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [".leading"], "kwargs": {"cwd": "key_name-1"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [":a..b"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["key_name-1"], "kwargs": {"cwd": {"$path": ""}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["{name} has {count} items"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a:"], "kwargs": {"cwd": "﻿bom"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a😀b😀c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["éhello"], "kwargs": {"cwd": "a.b.c"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["é"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [":"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["﻿bom"], "kwargs": {"cwd": {"$path": "/"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["straße"], "kwargs": {"cwd": "ünïcödé"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["  padded  "], "kwargs": {"cwd": true}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["emoji 👍🏽 mix"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["  padded  "], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["emoji 👍🏽 mix"], "kwargs": {"cwd": "x"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [".leading"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a😀b😀c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a"], "kwargs": {"cwd": "a"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a😀b😀c"], "kwargs": {"cwd": "emoji 👍🏽 mix"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ns:key.patha😀b😀c"], "kwargs": {"cwd": {"$path": "a/../b/./c.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["abcünïcödé"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["hello world"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["﻿bom"], "kwargs": {"cwd": "﻿bom"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["line1\nline2"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a..b"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["é"], "kwargs": {"cwd": "ns:key.path"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [":ΣΊΣΥΦΟΣ"], "kwargs": {"cwd": "ΣΥΦΟ"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["./x/**/*.json"], "kwargs": {"cwd": {"$path": "a/../b/./c.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["tab\tseparated"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ns:key.path"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["hello world"], "kwargs": {"cwd": null}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["straße"], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["abé"], "kwargs": {"cwd": "emoji 👍🏽 mix:"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["abc"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a:b:c{name} has {count} items"], "kwargs": {"cwd": "{name} has {count} items"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["éab"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["abHello World"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["abstraße"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["HELLO"], "kwargs": {"cwd": "ns:key.path"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["key_name-1a.b.c"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["hellohello"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ab"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["HELLO"], "kwargs": {"cwd": {"$path": ""}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["tab\tseparated.leading"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["hello world"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [""], "kwargs": {"cwd": {"a": "b"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["İstanbul:"], "kwargs": {"cwd": "key_name-1"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀"], "kwargs": {"cwd": ["a", 1]}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a😀b😀c"], "kwargs": {"cwd": null}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["src/a/b.ts"], "kwargs": {"cwd": "helloHELLO"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["İstanbul"], "kwargs": {"cwd": true}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["İstanbulline1\nline2"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["HELLO"], "kwargs": {"cwd": "x"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["emoji 👍🏽 mix"], "kwargs": {"cwd": "a"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["./x/**/*.json"], "kwargs": {"cwd": ["a", 1]}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["key_name-1"], "kwargs": {"cwd": {}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a:b:c"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["line1\nline2"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["key_name-1  padded  "], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ünïcödé"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["HELLO"], "kwargs": {"cwd": "HELLO"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["tab\tseparated"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["abc"], "kwargs": {"cwd": "abc"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["helloabc"], "kwargs": {"cwd": "HELLO"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["é"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["trailing."], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ns:key.path"], "kwargs": {"cwd": "tab\tseparated"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["  padded  ab"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["{name} has {count} items"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["hello world./x/**/*.json"], "kwargs": {"cwd": "😀"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [""], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["o World"], "kwargs": {"cwd": "Hello World"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["﻿bom"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ünïcödé"], "kwargs": {"cwd": ["a", 1]}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a:b:cab"], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["﻿bomünïcödé"], "kwargs": {"cwd": 0}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a:b:ca😀b😀c"], "kwargs": {"cwd": {"a": {"b": "c"}}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["hello"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ns:key.path"], "kwargs": {"cwd": {"$path": ".hidden"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["HELLO"], "kwargs": {"cwd": {"$path": "notes.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [""], "kwargs": {"cwd": "﻿bom日本語のテキスト"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["Hello World"], "kwargs": {"cwd": {"$path": ""}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [":"], "kwargs": {"cwd": ":"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a..bé"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [".leading"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["é"], "kwargs": {"cwd": "abc"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["HELLO"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [":"], "kwargs": {"cwd": "İstanbul"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["straßehello world"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ünïcödé"], "kwargs": {"cwd": "a..b"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["﻿bom"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [""], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a😀b😀c"], "kwargs": {"cwd": "日本語のテキスト"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [":"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ünïcödé"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [".leading  padded  "], "kwargs": {"cwd": {"$path": "my docs/ünïcödé 文件.md"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["abc"], "kwargs": {"cwd": "B"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["aHELLO"], "kwargs": {"cwd": ".leading"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀key_name-1"], "kwargs": {"cwd": {}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["trailing.straße"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["emoji 👍🏽 mix"], "kwargs": {"cwd": {"$path": "/"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["src/a/b.ts"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["日本語のテキスト"], "kwargs": {"cwd": "  padded  日本語のテキスト"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["hello world"], "kwargs": {"cwd": {"$path": ".hidden"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["key_name-1a😀b😀c"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["helloemoji 👍🏽 mix"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["./x/**/*.json"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["{name} has {count} itemssrc/a/b.ts"], "kwargs": {"cwd": "a:b:cHello World"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ünïcödéstraße"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["straßeΣΊΣΥΦΟΣ"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ns:key.pathns:key.path"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["{name} has {count} items"], "kwargs": {"cwd": {"$path": ".hidden"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["b"], "kwargs": {"cwd": "./x/**/*.jsonsrc/a/b.ts"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀{name} has {count} items"], "kwargs": {"cwd": "./x/**/*.json"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["日本語のテキスト"], "kwargs": {"cwd": {"$path": "/"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["{name} has {count} itemsa😀b😀c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a:b:c"], "kwargs": {"cwd": ""}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["./x/**/*.json"], "kwargs": {"cwd": {"$path": "src/main.py"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀"], "kwargs": {"cwd": "ns:key.path"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["hello world"], "kwargs": {"cwd": "a:b:cns:key.path"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀key_name-1"], "kwargs": {"cwd": ["a", 1]}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ab"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["日本語のテキスト﻿bom"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀a"], "kwargs": {"cwd": "ΣΊΣΥΦΟΣ"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [":"], "kwargs": {"cwd": "é"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀"], "kwargs": {"cwd": {"$path": "a/../b/./c.txt"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀emoji 👍🏽 mix"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["abc"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["x"], "kwargs": {"cwd": "x"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [":ab"], "kwargs": {"cwd": {"$path": ".hidden"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [""], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["{name} has {count} items"], "kwargs": {"cwd": "ame} has "}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["./x/**/*.jsonΣΊΣΥΦΟΣ"], "kwargs": {"cwd": "nΣΊ"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a"], "kwargs": {"cwd": "tab\tseparated"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["😀"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"cwd": "﻿bom"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["日本語のテキストünïcödé"], "kwargs": {"cwd": "hello world"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["trailing."], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["Hello World"], "kwargs": {"cwd": "a./x/**/*.json"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["hello worlda😀b😀c"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["./x/**/*.json"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["hello"], "kwargs": {"cwd": {"$path": "."}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["HELLOabc"], "kwargs": {"cwd": {"$path": ".hidden"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["İstanbul"], "kwargs": {"cwd": "trailing.straße"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["trailing."], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a..b"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["a😀b😀c"], "kwargs": {"cwd": "İstanbultrailing."}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["é  padded  "], "kwargs": {"cwd": {"$path": "/tmp/report.tar.gz"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["İstanbul"], "kwargs": {"cwd": {"$path": ""}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ünïcödé"], "kwargs": {"cwd": {"$path": "dir/"}}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["{name} has {count} itemsünïcödé"], "kwargs": {"cwd": "😀"}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "."}, {"$path": "/"}], "kwargs": {"cwd_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [".leading", {"$path": "a/../b/./c.txt"}], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/"}, "emoji 👍🏽 mix"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a..b", "İstanbul"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [[], "key_name-1"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["hello world", "Hello World"], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["emoji 👍🏽 mix", "HELLO"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["😀src/a/b.ts", "Hello World"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [null, {"$path": "dir/"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a😀b😀c", {"$path": "/"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["CÖD", "ünïcödé"], "kwargs": {"cwd_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["Hello World", {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/tmp/report.tar.gz"}, []], "kwargs": {"cwd_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [["a", 1], "trailing."], "kwargs": {"path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"a": {"b": "c"}}, {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a..babc", "abc"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [null, null], "kwargs": {"path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{}, {"$path": "a/../b/./c.txt"}], "kwargs": {"path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "."}, "a😀b😀c"], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["日本語のテキスト", "ΣΊΣΥΦΟΣ"], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{}, {"$path": "/tmp/report.tar.gz"}], "kwargs": {"cwd_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "src/main.py"}, {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [true, "Hello World﻿bom"], "kwargs": {}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'bool'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["é", "HELLO"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "notes.txt"}, "  padded  "], "kwargs": {"cwd_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [["a", 1], "line1\nline2"], "kwargs": {"cwd_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["", "a:b:c"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "src/main.py"}, "﻿bom"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["Hello World", "trailing."], "kwargs": {"cwd_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ab", "a😀b😀c"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/tmp/report.tar.gz"}, {"$path": "dir/"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["", "hello worlda.b.c"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "my docs/ünïcödé 文件.md"}, {"$path": "."}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a😀b😀c", {"$path": ""}], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["Hello World", "trailing."], "kwargs": {"path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["b", "﻿bom"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["﻿bom", {"$path": "src/main.py"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"a": {"b": "c"}}, {"$path": "dir/"}], "kwargs": {}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a./x/**/*.json", {"$path": "/tmp/report.tar.gz"}], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "src/main.py"}, {"$path": "notes.txt"}], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ""}, {"$path": ".hidden"}], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, "{name} has {count} items"], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"a": {"b": "c"}}, {"$path": "dir/"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["Hello World", null], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/"}, "straße"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/"}, {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, {"$path": "dir/"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"a": {"b": "c"}}, "a"], "kwargs": {"cwd_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "."}, {"$path": "/tmp/report.tar.gz"}], "kwargs": {"path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a", "a"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["abctab\tseparated", {"$path": "."}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["{name} has {count} items", []], "kwargs": {"path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ""}, {"$path": "/tmp/report.tar.gz"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, "a.b.c"], "kwargs": {"cwd_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, ""], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["日本語のテキストline1\nline2", null], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a😀b😀c", {"$path": "/tmp/report.tar.gz"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a😀b😀c", "a:b:c"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "dir/"}, {"$path": "dir/"}], "kwargs": {"path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "src/main.py"}, "é"], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ünïcödé", "İstanbul"], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["tab\tseparated", "key_name-1"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ""}, {"$path": "src/main.py"}], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, {"$path": "/tmp/report.tar.gz"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["é", {"$path": "notes.txt"}], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["tab\tseparated", ":"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["hello worldstraße", true], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'bool'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["", "😀"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ""}, true], "kwargs": {"cwd_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'bool'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ΣΊΣΥΦΟΣ", "日本語のテキスト"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["", "日本語のテキスト"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["İstanbul", {"$path": "notes.txt"}], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a.b.c", {"$path": "/tmp/report.tar.gz"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["tab\tseparated", {"$path": "."}], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ""}, {"$path": ""}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a", {"$path": "."}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [":", {"$path": "my docs/ünïcödé 文件.md"}], "kwargs": {"cwd_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["./x/**/*.json", {"$path": "/"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, {}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["é", "hello world"], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["é", {"$path": "a/../b/./c.txt"}], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/"}, {"$path": "notes.txt"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["hello world", "l"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "a/../b/./c.txt"}, {"$path": "/"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ""}, {"$path": "src/main.py"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["{name} has {count} items", "name} has {count} i"], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "notes.txt"}, {"$path": "/tmp/report.tar.gz"}], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["İstanbul", "abc"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["x", {"$path": "a/../b/./c.txt"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["Σ", "ΣΊΣΥΦΟΣ"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "src/main.py"}, {"$path": "notes.txt"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["﻿bom", "trailing."], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["abc", {"$path": "/"}], "kwargs": {"cwd_is_resolved": true}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "a/../b/./c.txt"}, "{name} has {count} items"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ab", "b"], "kwargs": {"path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "src/main.py"}, {"$path": "my docs/ünïcödé 文件.md"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "src/main.py"}, 0], "kwargs": {"cwd_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "a/../b/./c.txt"}, "HELLO"], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [0, {"$path": "/"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["straße", {"$path": "a/../b/./c.txt"}], "kwargs": {"cwd_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["日本語のテキスト", "a.b.c"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, "x"], "kwargs": {"path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [true, {"$path": "."}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'bool'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["😀", {"a": "b"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "src/main.py"}, {"$path": "."}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "my docs/ünïcödé 文件.md"}, ""], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["é", ["a", 1]], "kwargs": {"cwd_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ünïcödé", "ÜNÏCÖDÉ"], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, "a:b:cabc"], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"a": "b"}, "line1\nline2"], "kwargs": {"cwd_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "src/main.py"}, {"$path": "dir/"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ΣΊΣΥΦΟΣ", {"$path": "/"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "a/../b/./c.txt"}, "abcé"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["x", "a:b:cemoji 👍🏽 mix"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "my docs/ünïcödé 文件.md"}, []], "kwargs": {"cwd_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "."}, "a:b:c"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a..b", ""], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, {"$path": ""}], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["X", "x"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{}, "hello world"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "src/main.py"}, "a😀b😀c"], "kwargs": {"path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "dir/"}, "tab\tseparated"], "kwargs": {"path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "src/main.py"}, "src/a/b.ts"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["line1\nline2", {"$path": "a/../b/./c.txt"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a:b:ca😀b😀c", {"$path": "."}], "kwargs": {"cwd_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [null, {"$path": "src/main.py"}], "kwargs": {"cwd_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"a": {"b": "c"}}, "tab\tseparated"], "kwargs": {"path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ""}, {"$path": "a/../b/./c.txt"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"a": "b"}, {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["line1\nline2日本語のテキスト", "ΣΊΣΥΦΟΣ"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["x", {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ""}, "tab\tseparated"], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ünïcödétab\tseparated", {"$path": "src/main.py"}], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ΣΊΣΥΦΟΣ", {"$path": "dir/"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a.b.c", "a.b.c"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [".leadingtrailing.", "ai"], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["./x/**/*.json", "ab"], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["Hello World", "é"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["😀", "😀"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["é", "﻿bom"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["line1\nline2", "emoji 👍🏽 mix"], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["emoji 👍🏽 mix", {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "dir/"}, "tab\tseparated"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/"}, "tab\tseparated"], "kwargs": {"cwd_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [["a", 1], "src/a/b.ts:"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["", null], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "."}, "trailing."], "kwargs": {"path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "my docs/ünïcödé 文件.md"}, {"$path": "/"}], "kwargs": {"path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/tmp/report.tar.gz"}, {"$path": ""}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/tmp/report.tar.gz"}, {"$path": ""}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"a": "b"}, {"$path": "/"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["trailing.", {"$path": "dir/"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ns:key.path", "ΣΊΣΥΦΟΣünïcödé"], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/"}, "tab\tseparated"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "notes.txt"}, {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["日本語のテキスト.leading", {"$path": "."}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"a": {"b": "c"}}, "aünïcödé"], "kwargs": {"path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, "HELLO"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ""}, {"$path": "a/../b/./c.txt"}], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "dir/"}, {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/**/*.jso", "./x/**/*.json"], "kwargs": {}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "my docs/ünïcödé 文件.md"}, {"$path": "dir/"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/"}, {"$path": "src/main.py"}], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["é", {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/"}, {"$path": "."}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["Hello World", 0], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["﻿bom", {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["﻿bom", "key_name-1"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "."}, {"$path": "/tmp/report.tar.gz"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["key_name-1", {"$path": "notes.txt"}], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "notes.txt"}, {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["日本語のテキストtab\tseparated", "rated"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/"}, {"$path": "a/../b/./c.txt"}], "kwargs": {"cwd_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["HELLO", []], "kwargs": {}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a:b:c", "./x/**/*.jsonhello"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, "a:b:cünïcödé"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "notes.txt"}, "😀"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [true, "emoji 👍🏽 mix"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'bool'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["tab\tseparated./x/**/*.json", "Hello World日本語のテキスト"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["straße", {"a": "b"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "."}, {"$path": ""}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ".hidden"}, "straße"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "dir/"}, {"$path": "/"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "ab"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ns:key.pathns:key.path", {"$path": "a/../b/./c.txt"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a..b", 0], "kwargs": {"cwd_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["a", {"$path": "."}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ELLO W", "hello world"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ""}, "abc"], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["helloé", "abc"], "kwargs": {}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "a/../b/./c.txt"}, "😀"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": ""}, "{name} has {count} items"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "a/../b/./c.txt"}, "abc"], "kwargs": {"cwd_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [true, "Hello World"], "kwargs": {"path_is_resolved": true}, "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'bool'", "post": true}
+{"fn": "is_path_outside_boundary", "args": ["ΣΊΣΥΦΟΣ", {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["./x/**/*.json", {"$path": "/tmp/report.tar.gz"}], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "aba.b.c"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["{name} has {count} items", {"$path": ".hidden"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["key_name-1  padded  ", ""], "kwargs": {"cwd_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/tmp/report.tar.gz"}, {"$path": "notes.txt"}], "kwargs": {"path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "."}, {"$path": "/"}], "kwargs": {}, "ok": false, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf -- /*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf --/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf --/"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -f -r /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm --force --recursive /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /./"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf //"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /tmp/.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /tmp/../"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /tmp/../etc"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /home"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /home/alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Users/alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Users/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /home/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Users/alice/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /home/alice/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Users/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf $HOME/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf $HOME/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~root"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~alice/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~root/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /root"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /root/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /boot"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /dev"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Applications"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /var/lib"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /private/etc"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /etc/passwd"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf '/home/alice'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf \"/Users/alice\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf '/'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm --recursive ~"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf '~'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf $HOME"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ${HOME}"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf \"$HOME\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf %USERPROFILE%"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf *"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["mkfs.ext4 /dev/sda1"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["mke2fs /dev/sdb"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["sudo mkfs /dev/nvme0n1"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["dd if=/dev/zero of=/dev/sda"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["sudo dd if=/dev/urandom of=/dev/disk0"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["shutdown now"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "system_power", "post": true}
+{"fn": "classify_destructive_command", "args": ["shutdown -h now"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "system_power", "post": true}
+{"fn": "classify_destructive_command", "args": ["reboot"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "system_power", "post": true}
+{"fn": "classify_destructive_command", "args": ["halt"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "system_power", "post": true}
+{"fn": "classify_destructive_command", "args": ["poweroff"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "system_power", "post": true}
+{"fn": "classify_destructive_command", "args": ["sudo reboot"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "system_power", "post": true}
+{"fn": "classify_destructive_command", "args": ["echo hi; reboot"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "system_power", "post": true}
+{"fn": "classify_destructive_command", "args": ["SHUTDOWN now"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "system_power", "post": true}
+{"fn": "classify_destructive_command", "args": ["ReBoot"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "system_power", "post": true}
+{"fn": "classify_destructive_command", "args": ["RM -RF /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": [":(){ :|:& };:"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": [": () { : | : & } ; :"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force \"C:\\\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\Users"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\Users\\*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\Users\\me"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\Users\\me\\*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\Windows"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\Windows\\*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\Windows\\System32"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["remove-item -recurse -force c:\\"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -Recurse -Force C:\\"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -Recurse -Force \"C:\\\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["del /s /q C:\\"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["del /s /q C:\\*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["del /s /q C:\\Users"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["del /s /q \"C:\\\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q C:\\"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q C:\\Windows"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q \"C:\\\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rmdir /s /q C:\\"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["format C:"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /media"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /run"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /srv"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~/././*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf $HOME/././*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Users/alice/././*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~alice/././*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Users/alice//*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Users//alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf //Users/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /./Users/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /./home/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Users/alice/foo/../*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~/foo/../*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf $HOME/foo/../*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~alice/bar/baz/../../*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /System"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /System/Library"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /System/Volumes/Data/Users"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /System/Volumes/Data/Users/alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /System/Volumes/Data/Users/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Volumes"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Volumes/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Volumes/External"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Volumes/External/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Volumes/External/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf \"/Volumes/My Disk\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf \"/Volumes/My Disk/*\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt/c"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt/c/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt/c/Users"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt/c/Users/alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt/c/Users/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt/c/Windows"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt/c/Windows/System32"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt/c/../c/Windows"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:/Users"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:/Windows"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\Users\\alice\\.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\Users\\alice\\project\\..\\.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf C:\\Users"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf C:/Windows"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /c"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /c/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /c/Users"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /c/Users/alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /c/Users/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /c/Windows"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /c/Windows/System32"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /cygdrive/c"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /cygdrive/c/Users"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /cygdrive/c/Windows"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %USERPROFILE%"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["del /s /q %USERPROFILE%"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["del /s /q %USERPROFILE%\\*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %SystemRoot%"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %WINDIR%"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["del /s /q %SystemRoot%"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force ~"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force $HOME"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force $env:USERPROFILE"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %SystemRoot%\\.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %WINDIR%/.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["cmd /c \"rd /s /q %SystemRoot%\\..\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force $env:SystemRoot"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force $env:WinDir\\.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %HOMEDRIVE%%HOMEPATH%"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %HOMEDRIVE%\\%HOMEPATH%"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %PUBLIC%"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force $env:PUBLIC"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force $env:HOMEDRIVE$env:HOMEPATH"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %SystemDrive%\\Users"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %SystemDrive%\\Windows"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %SystemDrive%\\*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force $env:SystemDrive\\Users"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["bash -lc \"rm -rf /mnt/c/Users\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["bash -c \"rm -rf /c/Windows\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["sh -c \"rm -rf /mnt/c\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["bash -lc \"bash -lc \\\"rm -rf /mnt/c/Users\\\"\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["$(which rm) -rf /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["`which rm` -rf /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["$(command -v rm) -rf /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["`(command -v rm)` -rf /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["${RM:-rm} -rf /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["$(rm -rf /)"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["`rm -rf /`"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["$(sudo rm -rf /)"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["x=$(rm -rf /)"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~/.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf $HOME/.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~/project/../.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf $HOME/project/../.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~alice/.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~nosuchuser999/.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf %USERPROFILE%/.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf '%USERPROFILE%\\..'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["sudo rm -rf /etc"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf '/etc"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": ["/bin/rm -rf /etc"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": "catastrophic", "post": true}
+{"fn": "classify_destructive_command", "args": [""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["   \t\n  "], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["ls -la"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["echo hello"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["cat README.md"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["git status"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["git reset --hard HEAD~1"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["chmod -R 755 ./build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["psql -c 'DROP TABLE users;'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["python3 script.py"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm file.txt"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -f single_file.log"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["mkdir new_dir"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /tmp"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /tmp/cache"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf '/tmp/cache'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /private/tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /var/tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /private/var/tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /var/folders/xx/workspace/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /private/var/folders/xx/workspace/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /homeless"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /root/project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Users/alice/AgentScope/QwenPaw/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /home/alice/project/dist"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Users/alice/.qwenpaw/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~/project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~/project/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~/project/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~/project/../project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~alice/project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~alice/project/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ~alice/project/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf $HOME/project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf $HOME/project/dist"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ${HOME}/project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt/c/Users/me/project/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /mnt/data/workspace/.cache"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /media/user/USB/project/dist"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /run/user/1000/project/tmp"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /srv/www/app/cache"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Volumes/External/project/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /Volumes/MyDisk/workspace/.cache"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf \"/Volumes/My Disk/AgentScope/QwenPaw/dist\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /System/Volumes/Data/Users/alice/proj/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /System/Volumes/Data/home/alice/project/dist"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /System/Volumes/Data/tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /System/Volumes/Data/private/tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["echo reboot later"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["npm run reboot"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["git checkout --orphan reboot"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["python -c 'print(\"shutdown\")'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["echo mkfs later"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:\\Users\\me\\project\\build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["del /s /q D:\\work\\out\\*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q C:\\Users\\me\\project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["del C:\\"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rd C:\\"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf C:/Users/me/project/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force C:/Users/me/project/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force $env:TEMP\\myproject\\build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force $env:USERPROFILE\\project\\build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %USERPROFILE%\\project\\build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rd /s /q %SystemDrive%\\Users\\me\\project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf version:1/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ./namespace:pkg/dist"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /tmp/foo:bar/baz"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["Remove-Item -Recurse -Force .\\namespace:pkg\\dist"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /c/Users/alice/project/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf /cygdrive/c/Users/alice/project/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["$(which rm) -rf /tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "classify_destructive_command", "args": ["echo $(which rm)"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": null, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf -- /*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf -- /*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf --/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf --/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf --/"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf --/"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -f -r /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -f -r /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm --force --recursive /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm --force --recursive /"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /./"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /./"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf //"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf //"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /tmp/.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /tmp/.."], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /tmp/../"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /tmp/../"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /tmp/../etc"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /tmp/../etc"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /home"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /home"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /home/alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /home/alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /Users/alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /Users/alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /Users/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /Users/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /home/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /home/alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /Users/alice/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /Users/alice/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /home/alice/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /home/alice/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /Users/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /Users/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ~/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ~/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ~/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ~/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf $HOME/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf $HOME/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf $HOME/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf $HOME/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ~alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ~alice"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ~root"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ~root"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ~alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ~alice/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ~alice/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ~alice/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ~root/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ~root/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /root"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /root"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /root/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /root/*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /boot"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /boot"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /dev"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /dev"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /Applications"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /Applications"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /var/lib"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /var/lib"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /private/etc"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /private/etc"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /etc/passwd"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /etc/passwd"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf '/home/alice'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf '/home/alice'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf \"/Users/alice\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf \"/Users/alice\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf '/'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf '/'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm --recursive ~"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm --recursive ~"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf '~'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf '~'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf $HOME"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf $HOME"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ${HOME}"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ${HOME}"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf \"$HOME\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf \"$HOME\""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": true, "post": true}
+{"fn": "is_command_catastrophic", "args": [""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": [""], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["   \t\n  "], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["   \t\n  "], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["ls -la"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["ls -la"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["echo hello"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["echo hello"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["cat README.md"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["cat README.md"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["git status"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["git status"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["git reset --hard HEAD~1"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["git reset --hard HEAD~1"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["chmod -R 755 ./build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["chmod -R 755 ./build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["psql -c 'DROP TABLE users;'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["psql -c 'DROP TABLE users;'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["python3 script.py"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["python3 script.py"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm file.txt"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm file.txt"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -f single_file.log"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -f single_file.log"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["mkdir new_dir"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["mkdir new_dir"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /tmp"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /tmp"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /tmp/cache"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /tmp/cache"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf '/tmp/cache'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf '/tmp/cache'"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /private/tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /private/tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /var/tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /var/tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /private/var/tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /private/var/tmp/foo"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /var/folders/xx/workspace/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /var/folders/xx/workspace/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /private/var/folders/xx/workspace/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /private/var/folders/xx/workspace/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /homeless"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /homeless"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /root/project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /root/project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /Users/alice/AgentScope/QwenPaw/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /Users/alice/AgentScope/QwenPaw/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /home/alice/project/dist"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /home/alice/project/dist"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf /Users/alice/.qwenpaw/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf /Users/alice/.qwenpaw/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ~/project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ~/project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ~/project/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ~/project/build"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ~/project/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ~/project/./*"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ~/project/../project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ~/project/../project"], "kwargs": {"cwd": "/tmp/qwenpaw-test-ws"}, "ok": false, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ../"], "kwargs": {"cwd": "/etc/ssl"}, "ok": "catastrophic", "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ../"], "kwargs": {"cwd": "/etc/ssl"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ../"], "kwargs": {"cwd": "/etc/ssl"}, "ok": true, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ../"], "kwargs": {"cwd": "/tmp/workspace"}, "ok": null, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ../"], "kwargs": {"cwd": "/tmp/workspace"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ../"], "kwargs": {"cwd": "/tmp/workspace"}, "ok": false, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ../*"], "kwargs": {"cwd": "/home/antigravity/project"}, "ok": "catastrophic", "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ../*"], "kwargs": {"cwd": "/home/antigravity/project"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ../*"], "kwargs": {"cwd": "/home/antigravity/project"}, "ok": true, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf .././*"], "kwargs": {"cwd": "/home/antigravity/project"}, "ok": "catastrophic", "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf .././*"], "kwargs": {"cwd": "/home/antigravity/project"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf .././*"], "kwargs": {"cwd": "/home/antigravity/project"}, "ok": true, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ./../*"], "kwargs": {"cwd": "/home/antigravity/project"}, "ok": "catastrophic", "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ./../*"], "kwargs": {"cwd": "/home/antigravity/project"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ./../*"], "kwargs": {"cwd": "/home/antigravity/project"}, "ok": true, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ../*"], "kwargs": {"cwd": "/tmp/qwenpaw-b1-ws"}, "ok": null, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ../*"], "kwargs": {"cwd": "/tmp/qwenpaw-b1-ws"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ../*"], "kwargs": {"cwd": "/tmp/qwenpaw-b1-ws"}, "ok": false, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ../.."], "kwargs": {"cwd": "/home/antigravity/QwenPaw"}, "ok": "catastrophic", "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ../.."], "kwargs": {"cwd": "/home/antigravity/QwenPaw"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ../.."], "kwargs": {"cwd": "/home/antigravity/QwenPaw"}, "ok": true, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ./sub"], "kwargs": {"cwd": "/home/antigravity/QwenPaw"}, "ok": null, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ./sub"], "kwargs": {"cwd": "/home/antigravity/QwenPaw"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ./sub"], "kwargs": {"cwd": "/home/antigravity/QwenPaw"}, "ok": false, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ."], "kwargs": {"cwd": "/etc"}, "ok": null, "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ."], "kwargs": {"cwd": "/etc"}, "ok": false, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ."], "kwargs": {"cwd": "/etc"}, "ok": false, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ./.."], "kwargs": {"cwd": "/etc/ssl"}, "ok": "catastrophic", "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ./.."], "kwargs": {"cwd": "/etc/ssl"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ./.."], "kwargs": {"cwd": "/etc/ssl"}, "ok": true, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ../*"], "kwargs": {"cwd": "/Volumes/External/project"}, "ok": "catastrophic", "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ../*"], "kwargs": {"cwd": "/Volumes/External/project"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ../*"], "kwargs": {"cwd": "/Volumes/External/project"}, "ok": true, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ../"], "kwargs": {"cwd": "/home/antigravity"}, "ok": "catastrophic", "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ../"], "kwargs": {"cwd": "/home/antigravity"}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ../"], "kwargs": {"cwd": "/home/antigravity"}, "ok": true, "post": true}
+{"fn": "classify_destructive_command", "args": ["rm -rf ../"], "kwargs": {"cwd": {"$path": "/etc/ssl"}}, "ok": "catastrophic", "post": true}
+{"fn": "is_command_catastrophic", "args": ["rm -rf ../"], "kwargs": {"cwd": {"$path": "/etc/ssl"}}, "ok": true, "post": true}
+{"fn": "is_command_destructive", "args": ["rm -rf ../"], "kwargs": {"cwd": {"$path": "/etc/ssl"}}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["subdir/file.txt", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/tmp/ws/file.txt", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/tmp/ws", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["sub/../file.txt", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["../outside.txt", "/tmp/ws/inner"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["../../etc/passwd", "/tmp/ws/inner"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/etc/passwd", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/tmp/outside", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["~/some_file", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/tmp/project_evil/secret.txt", "/tmp/project"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/tmp/project/sub/file.txt", "/tmp/project"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["nonexistent", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["src/qwenpaw", "/home/antigravity/QwenPaw"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/home/antigravity/QwenPaw/src/qwenpaw/constant.py", "/home/antigravity/QwenPaw"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/home/antigravity/QwenPaw_other/file.py", "/home/antigravity/QwenPaw"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/home/antigravity", "/home/antigravity/QwenPaw"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/bin/sh", "/usr"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/bin/sh", "/bin"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/var/run", "/run"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/tmp/ws/a/b", "/tmp/ws"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/tmp/ws_evil/a", "/tmp/ws"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": true}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["sub/file.txt", "/tmp/ws"], "kwargs": {"cwd_is_resolved": true, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["/tmp/ws/file.txt", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": true}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/tmp/ws/sub/a.txt"}, {"$path": "/tmp/ws"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "/etc/passwd"}, {"$path": "/tmp/ws"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": [{"$path": "../escape"}, {"$path": "/tmp/ws/inner"}], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": [".", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": false, "post": true}
+{"fn": "is_path_outside_boundary", "args": ["..", "/tmp/ws"], "kwargs": {"cwd_is_resolved": false, "path_is_resolved": false}, "ok": true, "post": true}

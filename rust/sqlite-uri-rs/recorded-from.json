@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/utils/sqlite_uri.py",
+  "files": 1,
+  "fingerprint": "de612c3509b910c8",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 255,
+  "cases_hash": "72af5adeaae72c80",
+  "coverage": {
+    "lines": 27,
+    "reached": 20,
+    "files": [
+      {
+        "file": "src/qwenpaw/utils/sqlite_uri.py",
+        "lines": 27,
+        "reached": 20,
+        "missed": "15-19, 29, 37"
+      }
+    ]
+  },
+  "generated": 255,
+  "dropped": 0,
+  "inapplicable": 0
+}

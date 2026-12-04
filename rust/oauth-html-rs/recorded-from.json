@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/utils/oauth_callback.py",
+  "files": 1,
+  "fingerprint": "8a4f26aa8a01fdad",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 435,
+  "cases_hash": "bd19173c1fc46b3e",
+  "coverage": {
+    "lines": 17,
+    "reached": 13,
+    "files": [
+      {
+        "file": "src/qwenpaw/utils/oauth_callback.py",
+        "lines": 17,
+        "reached": 13,
+        "missed": "16-19"
+      }
+    ]
+  },
+  "generated": 435,
+  "dropped": 0,
+  "inapplicable": 0
+}

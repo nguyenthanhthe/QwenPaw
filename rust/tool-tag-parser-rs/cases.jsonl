@@ -1,0 +1,753 @@
+{"fn": "text_contains_think_tag", "args": ["﻿bom"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["trailing."], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["Hello World"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a.b.c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hello"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": [".leading"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["é"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["İstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["asrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": [":"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["tab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["HELLO日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hello world"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["./x/**/*.json😀"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ΣΊΣΥΦΟΣns:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["line1\nline2"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hello worldİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["İstanbul  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["src/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a.b.cΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ans:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["src/a/b.tstrailing."], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["emoji 👍🏽 mixtab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["emoji 👍🏽 mixa😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": [":ab"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["😀emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["key_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["HELLO:"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": [""], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ab"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["line1\nline2é"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["line1\nline2hello world"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a:b:c日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ns:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ΣΊΣΥΦΟΣhello world"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a..b"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["aİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["line1\nline2.leading"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["straße"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["{name} has {count} itemsünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["Hello WorldΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a..bhello world"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abcline1\nline2"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abc"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": [".leadingtab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abcab"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["emoji 👍🏽 mixa:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["  padded  hello world"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ünïcödéa😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abns:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["HELLO"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["éé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["😀日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["line1\nline2{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["İstanbultrailing."], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["./x/**/*.jsonsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a😀b😀chello world"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["😀"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["Hello Worldline1\nline2"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["HELLOİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["﻿boma:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["src/a/b.tsstraße"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ns:key.path./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["日本語のテキストünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a.b.ctab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a.b.ca"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hello world./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abchello world"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["İstanbula😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a:b:cHELLO"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["emoji 👍🏽 mix﻿bom"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["key_name-1tab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ΣΊΣΥΦΟΣ日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ΣΊΣΥΦΟΣa:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ünïcödéemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["key_name-1  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hello worlda:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["tab\tseparated./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hello worldns:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["key_name-1a😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abcns:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["İstanbulHello World"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["﻿bom{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["key_name-1ünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["helloab"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["😀ns:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["trailing.a:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": [":trailing."], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["straße{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["astraße"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["İstanbula..b"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["./x/**/*.jsontrailing."], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ünïcödéé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["src/a/b.tsΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["﻿boma.b.c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["日本語のテキスト./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["src/a/b.ts日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["emoji 👍🏽 mix😀"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["{name} has {count} itemsa"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": [":﻿bom"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["aba.b.c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": [".leadinghello"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["😀hello world"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hello{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["Hello World😀"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a.b.ca..b"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abca:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ünïcödéns:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["straßeİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["./x/**/*.jsonİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["absrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["key_name-1a:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["HELLOstraße"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["Hello World日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hello worldemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["line1\nline2a:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["İstanbulns:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["Hello WorldHELLO"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["{name} has {count} items日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["Hello Worldé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["src/a/b.tsHello World"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["﻿bomsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ns:key.pathns:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abckey_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["tab\tseparated{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["src/a/b.tstab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["日本語のテキストabc"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ünïcödé日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ünïcödéΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["./x/**/*.json  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["trailing..leading"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["key_name-1hello world"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["﻿boma"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["src/a/b.tsemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["straße.leading"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["日本語のテキスト😀"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["line1\nline2src/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["./x/**/*.jsonHello World"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["{name} has {count} itemsns:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["日本語のテキスト{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["key_name-1:"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["😀trailing."], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["src/a/b.tskey_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["line1\nline2😀"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a..bHello World"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a:b:cİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a.b.cab"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["HELLOé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ns:key.patha😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["key_name-1straße"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["src/a/b.tsé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["İstanbulstraße"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["straße日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["aba:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abc  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hellotab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ΣΊΣΥΦΟΣ./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": [":é"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["HELLOa😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["é.leading"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["{name} has {count} items.leading"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hellons:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["éa😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["İstanbulünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["﻿bomİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abcHELLO"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["trailing.a..b"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["aa..b"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["tab\tseparatedsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["key_name-1abc"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hello worldΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["é  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a.b.cé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ns:key.path﻿bom"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["Hello World./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["./x/**/*.jsonabc"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["atab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hello:"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["İstanbul😀"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a😀b😀cé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["İstanbula"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["abHello World"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["helloé"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["line1\nline2abc"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ΣΊΣΥΦΟΣİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a.b.c{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a😀b😀cHELLO"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ünïcödé.leading"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["héllo wörld"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["👍🏽 thumbs"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["日本語"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ılık ırmak"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["👨‍👩‍👧 family"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a b"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a😀b"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a²b x½ y①"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["aⅠb Ⅻ"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a𐐀b 𝐀bc"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["कि ٣٤"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["Iı İi"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["K K k"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ſ s S"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["x‍y 👨‍👩‍👧"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a b c　d"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["١٢٣ ٤٥"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["𝟘𝟙 ²³"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["snake_case foo-bar o'neil"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ǅungla Ǆ"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["one\r\ntwo threefour"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["café café"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["ΣΑΣ σας ς"], "ok": false, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ΣΊΣΥΦΟΣ😀"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ΣΊΣΥΦΟΣ😀", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [".leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ".leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a..bemoji 👍🏽 mix"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a..bemoji 👍🏽 mix", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["straße"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "straße", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [":"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ":", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["straßeHELLO"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "straßeHELLO", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a{name} has {count} items"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a{name} has {count} items", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [""], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["trailing."], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "trailing.", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["line1\nline2./x/**/*.json"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "line1\nline2./x/**/*.json", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["./x/**/*.json"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "./x/**/*.json", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["é"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "é", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["😀"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "😀", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["tab\tseparatedHELLO"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "tab\tseparatedHELLO", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["tab\tseparated"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "tab\tseparated", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["日本語のテキスト./x/**/*.json"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "日本語のテキスト./x/**/*.json", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["{name} has {count} items"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "{name} has {count} items", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ab"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ab", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["﻿bom"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "﻿bom", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["emoji 👍🏽 mix"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "emoji 👍🏽 mix", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a😀b😀cHELLO"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a😀b😀cHELLO", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ΣΊΣΥΦΟΣ"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ΣΊΣΥΦΟΣ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["key_name-1"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "key_name-1", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["日本語のテキスト"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "日本語のテキスト", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a.b.c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a.b.c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a😀b😀c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a😀b😀c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [":trailing."], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ":trailing.", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["abcns:key.path"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "abcns:key.path", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["Hello World"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "Hello World", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a..b"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a..b", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["line1\nline2hello"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "line1\nline2hello", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello world"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello world", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["İstanbul"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "İstanbul", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["  padded  a:b:c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "  padded  a:b:c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["  padded  "], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "  padded  ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a😀b😀chello world"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a😀b😀chello world", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a:b:c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a:b:c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["{name} has {count} itemsHELLO"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "{name} has {count} itemsHELLO", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["Hello WorldHELLO"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "Hello WorldHELLO", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["abc"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "abc", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["HELLO"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "HELLO", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello worldtrailing."], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello worldtrailing.", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [":straße"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ":straße", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["src/a/b.ts"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "src/a/b.ts", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ünïcödé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ünïcödé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a😀b😀c😀"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a😀b😀c😀", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["aé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "aé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ns:key.path"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ns:key.path", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ΣΊΣΥΦΟΣtrailing."], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ΣΊΣΥΦΟΣtrailing.", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ΣΊΣΥΦΟΣa..b"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ΣΊΣΥΦΟΣa..b", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello worldline1\nline2"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello worldline1\nline2", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a..ba:b:c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a..ba:b:c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["key_name-1a:b:c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "key_name-1a:b:c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["key_name-1./x/**/*.json"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "key_name-1./x/**/*.json", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["helloab"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "helloab", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["abcstraße"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "abcstraße", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["src/a/b.ts日本語のテキスト"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "src/a/b.ts日本語のテキスト", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello worldstraße"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello worldstraße", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["./x/**/*.jsonstraße"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "./x/**/*.jsonstraße", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["日本語のテキストé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "日本語のテキストé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["line1\nline2"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "line1\nline2", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello.leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello.leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["éabc"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "éabc", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello world{name} has {count} items"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello world{name} has {count} items", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["helloa..b"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "helloa..b", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a😀b😀csrc/a/b.ts"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a😀b😀csrc/a/b.ts", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ünïcödéHELLO"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ünïcödéHELLO", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["abctab\tseparated"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "abctab\tseparated", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["key_name-1a😀b😀c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "key_name-1a😀b😀c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["abcsrc/a/b.ts"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "abcsrc/a/b.ts", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["src/a/b.tsünïcödé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "src/a/b.tsünïcödé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["line1\nline2İstanbul"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "line1\nline2İstanbul", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ünïcödéΣΊΣΥΦΟΣ"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ünïcödéΣΊΣΥΦΟΣ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["straßens:key.path"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "straßens:key.path", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [":hello"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ":hello", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["src/a/b.ts:"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "src/a/b.ts:", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["emoji 👍🏽 mixabc"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "emoji 👍🏽 mixabc", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["emoji 👍🏽 mixa..b"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "emoji 👍🏽 mixa..b", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ünïcödéns:key.path"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ünïcödéns:key.path", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["日本語のテキストemoji 👍🏽 mix"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "日本語のテキストemoji 👍🏽 mix", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a﻿bom"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a﻿bom", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ünïcödé./x/**/*.json"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ünïcödé./x/**/*.json", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [":﻿bom"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ":﻿bom", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a..bkey_name-1"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a..bkey_name-1", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["key_name-1tab\tseparated"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "key_name-1tab\tseparated", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [".leadingkey_name-1"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ".leadingkey_name-1", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["😀a"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "😀a", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["trailing../x/**/*.json"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "trailing../x/**/*.json", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["./x/**/*.jsonns:key.path"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "./x/**/*.jsonns:key.path", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["é.leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "é.leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [".leading./x/**/*.json"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ".leading./x/**/*.json", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ns:key.patha:b:c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ns:key.patha:b:c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["helloHELLO"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "helloHELLO", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["étab\tseparated"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "étab\tseparated", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a:b:chello world"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a:b:chello world", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["abc.leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "abc.leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["./x/**/*.json  padded  "], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "./x/**/*.json  padded  ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["éünïcödé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "éünïcödé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["./x/**/*.jsonHello World"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "./x/**/*.jsonHello World", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["Hello Worldtab\tseparated"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "Hello Worldtab\tseparated", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["éİstanbul"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "éİstanbul", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a😀b😀c﻿bom"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a😀b😀c﻿bom", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ns:key.patha.b.c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ns:key.patha.b.c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["日本語のテキストünïcödé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "日本語のテキストünïcödé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello worlda.b.c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello worlda.b.c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello worlda😀b😀c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello worlda😀b😀c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [".leadingemoji 👍🏽 mix"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ".leadingemoji 👍🏽 mix", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [".leadingstraße"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ".leadingstraße", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["tab\tseparatedab"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "tab\tseparatedab", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["HELLOemoji 👍🏽 mix"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "HELLOemoji 👍🏽 mix", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["trailing.src/a/b.ts"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "trailing.src/a/b.ts", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["  padded  ﻿bom"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "  padded  ﻿bom", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a.b.chello"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a.b.chello", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["éa..b"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "éa..b", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["日本語のテキスト﻿bom"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "日本語のテキスト﻿bom", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["src/a/b.tsns:key.path"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "src/a/b.tsns:key.path", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["line1\nline2日本語のテキスト"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "line1\nline2日本語のテキスト", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["straßesrc/a/b.ts"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "straßesrc/a/b.ts", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a..b./x/**/*.json"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a..b./x/**/*.json", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["Hello Worldhello"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "Hello Worldhello", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["line1\nline2straße"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "line1\nline2straße", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["helloabc"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "helloabc", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["helloa:b:c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "helloa:b:c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a:b:chello"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a:b:chello", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["{name} has {count} itemsline1\nline2"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "{name} has {count} itemsline1\nline2", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ünïcödéemoji 👍🏽 mix"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ünïcödéemoji 👍🏽 mix", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ns:key.path.leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ns:key.path.leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["aba.b.c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "aba.b.c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["straßeabc"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "straßeabc", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["日本語のテキストsrc/a/b.ts"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "日本語のテキストsrc/a/b.ts", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [".leading.leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ".leading.leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["İstanbulünïcödé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "İstanbulünïcödé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["emoji 👍🏽 mixtab\tseparated"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "emoji 👍🏽 mixtab\tseparated", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["tab\tseparateda:b:c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "tab\tseparateda:b:c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ns:key.pathΣΊΣΥΦΟΣ"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ns:key.pathΣΊΣΥΦΟΣ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a:b:cab"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a:b:cab", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["key_name-1a.b.c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "key_name-1a.b.c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a😀b😀c.leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a😀b😀c.leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["﻿boma.b.c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "﻿boma.b.c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a.b.cabc"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a.b.cabc", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["./x/**/*.jsonabc"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "./x/**/*.jsonabc", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a.b.c./x/**/*.json"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a.b.c./x/**/*.json", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["HELLOkey_name-1"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "HELLOkey_name-1", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["trailing.emoji 👍🏽 mix"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "trailing.emoji 👍🏽 mix", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a:b:c:"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a:b:c:", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["key_name-1﻿bom"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "key_name-1﻿bom", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ns:key.pathab"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ns:key.pathab", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ns:key.patha..b"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ns:key.patha..b", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["HELLO.leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "HELLO.leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["İstanbul😀"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "İstanbul😀", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["  padded  ΣΊΣΥΦΟΣ"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "  padded  ΣΊΣΥΦΟΣ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["😀😀"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "😀😀", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello worldİstanbul"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello worldİstanbul", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["./x/**/*.jsonİstanbul"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "./x/**/*.jsonİstanbul", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ahello"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ahello", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [":abc"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ":abc", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ünïcödéline1\nline2"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ünïcödéline1\nline2", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["{name} has {count} itemshello world"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "{name} has {count} itemshello world", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["{name} has {count} items  padded  "], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "{name} has {count} items  padded  ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["src/a/b.tsa..b"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "src/a/b.tsa..b", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["./x/**/*.json:"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "./x/**/*.json:", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [".leadinga.b.c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ".leadinga.b.c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["HELLOhello"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "HELLOhello", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ab😀"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ab😀", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [":a..b"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ":a..b", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["tab\tseparatedΣΊΣΥΦΟΣ"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "tab\tseparatedΣΊΣΥΦΟΣ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello world.leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello world.leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a:b:ca😀b😀c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a:b:ca😀b😀c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": [".leadingé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": ".leadingé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["  padded  a.b.c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "  padded  a.b.c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a.b.cé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a.b.cé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["abns:key.path"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "abns:key.path", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ns:key.patha😀b😀c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ns:key.patha😀b😀c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["trailing.{name} has {count} items"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "trailing.{name} has {count} items", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["HELLOHello World"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "HELLOHello World", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["abchello world"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "abchello world", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["helloünïcödé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "helloünïcödé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["{name} has {count} itemstrailing."], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "{name} has {count} itemstrailing.", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["日本語のテキストhello world"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "日本語のテキストhello world", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "./x/**/*.jsonemoji 👍🏽 mix", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ünïcödéé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ünïcödéé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello日本語のテキスト"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello日本語のテキスト", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["straßeünïcödé"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "straßeünïcödé", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["trailing..leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "trailing..leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["﻿bom  padded  "], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "﻿bom  padded  ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["./x/**/*.json.leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "./x/**/*.json.leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a:b:cHello World"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a:b:cHello World", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["emoji 👍🏽 mix.leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "emoji 👍🏽 mix.leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["abΣΊΣΥΦΟΣ"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "abΣΊΣΥΦΟΣ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["tab\tseparateda.b.c"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "tab\tseparateda.b.c", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["abcİstanbul"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "abcİstanbul", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a😀b😀ca"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a😀b😀ca", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ünïcödé.leading"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ünïcödé.leading", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello worldkey_name-1"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "hello worldkey_name-1", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["trailing.tab\tseparated"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "trailing.tab\tseparated", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a.b.cline1\nline2"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a.b.cline1\nline2", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["İstanbul  padded  "], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "İstanbul  padded  ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["héllo wörld"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "héllo wörld", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["👍🏽 thumbs"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "👍🏽 thumbs", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["日本語"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "日本語", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ılık ırmak"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ılık ırmak", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["👨‍👩‍👧 family"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "👨‍👩‍👧 family", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a b"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a b", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a😀b"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a😀b", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a²b x½ y①"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a²b x½ y①", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["aⅠb Ⅻ"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "aⅠb Ⅻ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a𐐀b 𝐀bc"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a𐐀b 𝐀bc", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["कि ٣٤"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "कि ٣٤", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["Iı İi"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "Iı İi", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["K K k"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "K K k", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ſ s S"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ſ s S", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["x‍y 👨‍👩‍👧"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "x‍y 👨‍👩‍👧", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a b c　d"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "a b c　d", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["١٢٣ ٤٥"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "١٢٣ ٤٥", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["𝟘𝟙 ²³"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "𝟘𝟙 ²³", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["snake_case foo-bar o'neil"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "snake_case foo-bar o'neil", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ǅungla Ǆ"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ǅungla Ǆ", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["one\r\ntwo threefour"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "one\r\ntwo threefour", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["café café"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "café café", "has_open_tag": false}}, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["ΣΑΣ σας ς"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "ΣΑΣ σας ς", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["straße"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["﻿bom"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["trailing.src/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": [".leading"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["İstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a.b.c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a.b.cabc"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["é"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a:b:c:"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["straße  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": [""], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello world"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["line1\nline2key_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["abc"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": [":"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["src/a/b.tsİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ab"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a..b"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ns:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a..bhello"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["HELLO"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["İstanbul﻿bom"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["line1\nline2"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ünïcödéemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["key_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["trailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["./x/**/*.jsonHELLO"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a..bemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["HELLOstraße"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["Hello World"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a😀b😀csrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["😀"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["trailing.straße"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["日本語のテキスト{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["Hello World:"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["./x/**/*.json  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["helloΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a..bstraße"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["emoji 👍🏽 mixkey_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": [":  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello worlda.b.c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": [":line1\nline2"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["  padded  日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["emoji 👍🏽 mixa..b"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["line1\nline2straße"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["İstanbulline1\nline2"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["{name} has {count} itemshello"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["straßestraße"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["日本語のテキストhello"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ΣΊΣΥΦΟΣa:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["tab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ns:key.patha:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["{name} has {count} items{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["﻿boma..b"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a.b.ca..b"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["straßeab"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["src/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["  padded  ab"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hellokey_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["src/a/b.tsstraße"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello world  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["  padded  trailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello worldünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a😀b😀chello"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello worlda..b"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["﻿bomtab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["emoji 👍🏽 mixline1\nline2"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["src/a/b.ts  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": [":hello"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["straße﻿bom"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["﻿bom日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a.b.c﻿bom"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ns:key.patha"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["emoji 👍🏽 mixünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ésrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["😀日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["abcé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["é./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["abİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["Hello World./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["abc.leading"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["Hello Worldé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["emoji 👍🏽 mixtrailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["line1\nline2hello world"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["éa😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ünïcödéline1\nline2"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ünïcödékey_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a:b:ca:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["日本語のテキスト./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["İstanbulHELLO"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["straße{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["key_name-1{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["Hello Worlda.b.c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["abcstraße"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["étrailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["emoji 👍🏽 mixa.b.c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["{name} has {count} items:"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["  padded  src/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["trailing.ünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["straße😀"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["abstraße"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["{name} has {count} itemstrailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["  padded  key_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ünïcödétrailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["abchello world"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["trailing.hello world"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["Hello WorldHELLO"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["HELLO.leading"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a😀b😀c  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["HELLO﻿bom"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["HELLOa:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["straßeé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["étab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["HELLOa..b"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["emoji 👍🏽 mix  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["éHELLO"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["trailing.  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a:b:ctab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a..bΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["😀a..b"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello worldHello World"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["日本語のテキストünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["tab\tseparatedİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["tab\tseparatedünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ΣΊΣΥΦΟΣ:"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["straße:"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["line1\nline2trailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": [":ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ΣΊΣΥΦΟΣab"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ab  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["src/a/b.ts﻿bom"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["key_name-1trailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello worldé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["abtrailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["Hello Worlda😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello worldline1\nline2"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["tab\tseparatedhello world"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["abcİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["abcsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ΣΊΣΥΦΟΣHELLO"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["trailing.trailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["abcabc"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["key_name-1./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a:b:ckey_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["日本語のテキストΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["😀hello"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["İstanbultrailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["﻿bomemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ns:key.path.leading"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["emoji 👍🏽 mixhello"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["﻿bomünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["emoji 👍🏽 mixa😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": [":trailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["😀ab"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a:b:cab"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello world日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["src/a/b.tshello"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a:b:c{name} has {count} items"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["straßens:key.path"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["HELLOHELLO"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["emoji 👍🏽 mixa"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["éünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["日本語のテキストsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["İstanbulΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["line1\nline2line1\nline2"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["日本語のテキストtab\tseparated"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["key_name-1a..b"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["﻿boma:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["é  padded  "], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["{name} has {count} itemsa:b:c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ns:key.pathİstanbul"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["HELLOhello"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["﻿bomΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a.b.c日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["tab\tseparatedkey_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello worldtrailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["straße./x/**/*.json"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["é日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a:b:cline1\nline2"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a..bünïcödé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ab.leading"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["tab\tseparatedtrailing."], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["{name} has {count} itemsé"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a..ba😀b😀c"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ab日本語のテキスト"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["src/a/b.tskey_name-1"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": [".leading:"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["héllo wörld"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["👍🏽 thumbs"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["日本語"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ılık ırmak"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["👨‍👩‍👧 family"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a b"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a😀b"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a²b x½ y①"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["aⅠb Ⅻ"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a𐐀b 𝐀bc"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["कि ٣٤"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["Iı İi"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["K K k"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ſ s S"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["x‍y 👨‍👩‍👧"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a b c　d"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["١٢٣ ٤٥"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["𝟘𝟙 ²³"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["snake_case foo-bar o'neil"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ǅungla Ǆ"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["one\r\ntwo threefour"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["café café"], "ok": false, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["ΣΑΣ σας ς"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": [""], "ok": false, "post": true}
+{"fn": "extract_thinking_from_text", "args": [""], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": [""], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["plain text"], "ok": false, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["plain text"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "plain text", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["plain text"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["   plain with spaces   "], "ok": false, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["   plain with spaces   "], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "   plain with spaces   ", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["   plain with spaces   "], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<think>hello</think>"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<think>hello</think>"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "hello", "remaining_text": "", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<think>hello</think>"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["before<think>reasoning</think>after"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["before<think>reasoning</think>after"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "reasoning", "remaining_text": "beforeafter", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["before<think>reasoning</think>after"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["  before  <think>  spaced  </think>  rest  "], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["  before  <think>  spaced  </think>  rest  "], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "spaced", "remaining_text": "before    rest", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["  before  <think>  spaced  </think>  rest  "], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["hello<think>partial reasoning"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["hello<think>partial reasoning"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "partial reasoning", "remaining_text": "hello", "has_open_tag": true}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["hello<think>partial reasoning"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<think>   unclosed   "], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<think>   unclosed   "], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "unclosed", "remaining_text": "", "has_open_tag": true}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<think>   unclosed   "], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<think></think>content"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<think></think>content"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "content", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<think></think>content"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<think>\nline1\nline2\n</think>after"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<think>\nline1\nline2\n</think>after"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "line1\nline2", "remaining_text": "after", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<think>\nline1\nline2\n</think>after"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<think>first</think>mid<think>second</think>end"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<think>first</think>mid<think>second</think>end"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "first", "remaining_text": "mid<think>second</think>end", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<think>first</think>mid<think>second</think>end"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<think>outer<think>inner</think>rest</think>"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<think>outer<think>inner</think>rest</think>"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "outer<think>inner", "remaining_text": "rest</think>", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<think>outer<think>inner</think>rest</think>"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["</think>before<think>inside</think>after"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["</think>before<think>inside</think>after"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "inside", "remaining_text": "</think>beforeafter", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["</think>before<think>inside</think>after"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["</think>only close"], "ok": false, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["</think>only close"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "</think>only close", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["</think>only close"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["</think><think>unclosed after close"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["</think><think>unclosed after close"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "unclosed after close", "remaining_text": "</think>", "has_open_tag": true}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["</think><think>unclosed after close"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<THINK>upper</THINK>"], "ok": false, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<THINK>upper</THINK>"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "<THINK>upper</THINK>", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<THINK>upper</THINK>"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<think>中文推理\n第二行</think>最终答案🎉"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<think>中文推理\n第二行</think>最终答案🎉"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "中文推理\n第二行", "remaining_text": "最终答案🎉", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<think>中文推理\n第二行</think>最终答案🎉"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["思考前<think>未闭合的中文思考"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["思考前<think>未闭合的中文思考"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "未闭合的中文思考", "remaining_text": "思考前", "has_open_tag": true}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["思考前<think>未闭合的中文思考"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<think>plan</think><tool_call>{\"name\":\"get_weather\",\"arguments\":{\"city\":\"NYC\"}}</tool_call>"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<think>plan</think><tool_call>{\"name\":\"get_weather\",\"arguments\":{\"city\":\"NYC\"}}</tool_call>"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "plan", "remaining_text": "<tool_call>{\"name\":\"get_weather\",\"arguments\":{\"city\":\"NYC\"}}</tool_call>", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<think>plan</think><tool_call>{\"name\":\"get_weather\",\"arguments\":{\"city\":\"NYC\"}}</tool_call>"], "ok": true, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<tool_call><function=search><parameter=q>hi</parameter></function></tool_call>"], "ok": false, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<tool_call><function=search><parameter=q>hi</parameter></function></tool_call>"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "<tool_call><function=search><parameter=q>hi</parameter></function></tool_call>", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<tool_call><function=search><parameter=q>hi</parameter></function></tool_call>"], "ok": true, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<tool_call>{}</tool_call>"], "ok": false, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<tool_call>{}</tool_call>"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "<tool_call>{}</tool_call>", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<tool_call>{}</tool_call>"], "ok": true, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<tool_call>"], "ok": false, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<tool_call>"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "<tool_call>", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<tool_call>"], "ok": true, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<TOOL_CALL>{}</TOOL_CALL>"], "ok": false, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<TOOL_CALL>{}</TOOL_CALL>"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "<TOOL_CALL>{}</TOOL_CALL>", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<TOOL_CALL>{}</TOOL_CALL>"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["prefix<tool_call>partial"], "ok": false, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["prefix<tool_call>partial"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "prefix<tool_call>partial", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["prefix<tool_call>partial"], "ok": true, "post": true}
+{"fn": "text_contains_think_tag", "args": ["a<think>b</think>\n\n<tool_call><function=f><parameter=x>1</function></tool_call>"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["a<think>b</think>\n\n<tool_call><function=f><parameter=x>1</function></tool_call>"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "b", "remaining_text": "a\n\n<tool_call><function=f><parameter=x>1</function></tool_call>", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["a<think>b</think>\n\n<tool_call><function=f><parameter=x>1</function></tool_call>"], "ok": true, "post": true}
+{"fn": "text_contains_think_tag", "args": ["  <think>only think</think>  "], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["  <think>only think</think>  "], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "only think", "remaining_text": "", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["  <think>only think</think>  "], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["<think>   </think>"], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["<think>   </think>"], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "", "has_open_tag": false}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["<think>   </think>"], "ok": false, "post": true}
+{"fn": "text_contains_think_tag", "args": ["before  <think>   "], "ok": true, "post": true}
+{"fn": "extract_thinking_from_text", "args": ["before  <think>   "], "ok": {"$object": "TextWithThinking", "attrs": {"thinking": "", "remaining_text": "before", "has_open_tag": true}}, "post": true}
+{"fn": "text_contains_tool_call_tag", "args": ["before  <think>   "], "ok": false, "post": true}

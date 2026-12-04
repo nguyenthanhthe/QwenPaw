@@ -1,0 +1,39 @@
+[package]
+name = "qwenpaw-tools"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-Rust built-in agent toolkit (26 tools), ToolCallTracker, and safe WorkspaceFileService for QwenPaw"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+globset = "0.4"
+qwenpaw-browser = { path = "../qwenpaw-browser" }
+qwenpaw-config = { path = "../qwenpaw-config" }
+qwenpaw-memory = { path = "../qwenpaw-memory" }
+qwenpaw-sandbox = { path = "../qwenpaw-sandbox" }
+qwenpaw-security = { path = "../qwenpaw-security" }
+qwenpaw-storage = { path = "../qwenpaw-storage" }
+qwenpaw-types = { path = "../qwenpaw-types" }
+qwenpaw-utils = { path = "../qwenpaw-utils" }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+uuid = { version = "1", features = ["v4"] }
+walkdir = "2"
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

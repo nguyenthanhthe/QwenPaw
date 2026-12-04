@@ -1,0 +1,10 @@
+[request]
+method = "GET"
+path = "/api/console/frontend"
+
+[response]
+status = 503
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"

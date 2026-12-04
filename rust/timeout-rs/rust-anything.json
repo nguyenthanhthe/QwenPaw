@@ -1,0 +1,72 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/utils/timeout.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "timeout-rs",
+  "exports": [
+    {
+      "name": "parse_positive_timeout_seconds",
+      "file": "src/qwenpaw/utils/timeout.py",
+      "line": 29,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "field_name",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"timeout\"",
+          "keyword_only": true
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolve_stream_task_timeout",
+      "file": "src/qwenpaw/utils/timeout.py",
+      "line": 76,
+      "params": [
+        {
+          "name": "raw_timeout",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "field_name",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"timeout\"",
+          "keyword_only": true
+        },
+        {
+          "name": "default_seconds",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "DEFAULT_STREAM_TASK_TIMEOUT_SECONDS",
+          "keyword_only": true
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

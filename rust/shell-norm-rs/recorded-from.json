@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/utils/shell_normalization.py",
+  "files": 1,
+  "fingerprint": "3bd041e370f64efe",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 250,
+  "cases_hash": "fb2ff073ef1f29b9",
+  "coverage": {
+    "lines": 47,
+    "reached": 42,
+    "files": [
+      {
+        "file": "src/qwenpaw/utils/shell_normalization.py",
+        "lines": 47,
+        "reached": 42,
+        "missed": "12-16"
+      }
+    ]
+  },
+  "generated": 250,
+  "dropped": 0,
+  "inapplicable": 0
+}

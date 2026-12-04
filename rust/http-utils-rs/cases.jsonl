@@ -1,0 +1,988 @@
+{"fn": "probe_host_for_bind_host", "args": ["abc"], "ok": "abc", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a.b.c"], "ok": "a.b.c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["tab\tseparated"], "ok": "tab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hello worldtrailing."], "ok": "hello worldtrailing.", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["İstanbul"], "ok": "İstanbul", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [":"], "ok": ":", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [""], "ok": "127.0.0.1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [".leading"], "ok": ".leading", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a"], "ok": "a", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["﻿bom"], "ok": "﻿bom", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a..b"], "ok": "a..b", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ns:key.path"], "ok": "ns:key.path", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ünïcödé"], "ok": "ünïcödé", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["key_name-1"], "ok": "key_name-1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["HELLO"], "ok": "HELLO", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["😀"], "ok": "😀", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hellons:key.path"], "ok": "hellons:key.path", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["key_name-1a.b.c"], "ok": "key_name-1a.b.c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["  padded  src/a/b.ts"], "ok": "padded  src/a/b.ts", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ab"], "ok": "ab", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hello"], "ok": "hello", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["tab\tseparated  padded  "], "ok": "tab\tseparated  padded", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["日本語のテキスト"], "ok": "日本語のテキスト", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["  padded  "], "ok": "padded", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a:b:cab"], "ok": "a:b:cab", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ns:key.path日本語のテキスト"], "ok": "ns:key.path日本語のテキスト", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a..bkey_name-1"], "ok": "a..bkey_name-1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["tab\tseparated﻿bom"], "ok": "tab\tseparated﻿bom", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hello world"], "ok": "hello world", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a:b:c"], "ok": "a:b:c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ΣΊΣΥΦΟΣİstanbul"], "ok": "ΣΊΣΥΦΟΣİstanbul", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["trailing."], "ok": "trailing.", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a:b:cHello World"], "ok": "a:b:cHello World", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["src/a/b.ts"], "ok": "src/a/b.ts", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2"], "ok": "line1\nline2", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["emoji 👍🏽 mixab"], "ok": "emoji 👍🏽 mixab", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["helloΣΊΣΥΦΟΣ"], "ok": "helloΣΊΣΥΦΟΣ", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["straße"], "ok": "straße", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["é"], "ok": "é", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["{name} has {count} items"], "ok": "{name} has {count} items", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["key_name-1﻿bom"], "ok": "key_name-1﻿bom", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["src/a/b.tsa..b"], "ok": "src/a/b.tsa..b", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["{name} has {count} itemsa"], "ok": "{name} has {count} itemsa", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["éΣΊΣΥΦΟΣ"], "ok": "éΣΊΣΥΦΟΣ", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["İstanbula:b:c"], "ok": "İstanbula:b:c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["日本語のテキストtrailing."], "ok": "日本語のテキストtrailing.", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["./x/**/*.json"], "ok": "./x/**/*.json", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["Hello World"], "ok": "Hello World", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ΣΊΣΥΦΟΣ{name} has {count} items"], "ok": "ΣΊΣΥΦΟΣ{name} has {count} items", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a.b.ckey_name-1"], "ok": "a.b.ckey_name-1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hello world  padded  "], "ok": "hello world  padded", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["src/a/b.tsΣΊΣΥΦΟΣ"], "ok": "src/a/b.tsΣΊΣΥΦΟΣ", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["./x/**/*.jsontab\tseparated"], "ok": "./x/**/*.jsontab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["😀HELLO"], "ok": "😀HELLO", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a.b.cΣΊΣΥΦΟΣ"], "ok": "a.b.cΣΊΣΥΦΟΣ", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["日本語のテキストhello"], "ok": "日本語のテキストhello", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hello worlda.b.c"], "ok": "hello worlda.b.c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ns:key.pathHELLO"], "ok": "ns:key.pathHELLO", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["src/a/b.ts:"], "ok": "src/a/b.ts:", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["HELLOa"], "ok": "HELLOa", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a..b.leading"], "ok": "a..b.leading", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["é😀"], "ok": "é😀", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["emoji 👍🏽 mix😀"], "ok": "emoji 👍🏽 mix😀", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["﻿bom﻿bom"], "ok": "﻿bom﻿bom", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a😀b😀c"], "ok": "a😀b😀c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["Hello WorldΣΊΣΥΦΟΣ"], "ok": "Hello WorldΣΊΣΥΦΟΣ", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["abc./x/**/*.json"], "ok": "abc./x/**/*.json", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["日本語のテキストa..b"], "ok": "日本語のテキストa..b", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a😀b😀cİstanbul"], "ok": "a😀b😀cİstanbul", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2İstanbul"], "ok": "line1\nline2İstanbul", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ΣΊΣΥΦΟΣtab\tseparated"], "ok": "ΣΊΣΥΦΟΣtab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a.b.cab"], "ok": "a.b.cab", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["HELLOa..b"], "ok": "HELLOa..b", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["日本語のテキストtab\tseparated"], "ok": "日本語のテキストtab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a.b.c日本語のテキスト"], "ok": "a.b.c日本語のテキスト", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["emoji 👍🏽 mixHello World"], "ok": "emoji 👍🏽 mixHello World", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2a:b:c"], "ok": "line1\nline2a:b:c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a😀b😀ctab\tseparated"], "ok": "a😀b😀ctab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["./x/**/*.jsona😀b😀c"], "ok": "./x/**/*.jsona😀b😀c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [".leadingtrailing."], "ok": ".leadingtrailing.", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["abns:key.path"], "ok": "abns:key.path", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2  padded  "], "ok": "line1\nline2  padded", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["abstraße"], "ok": "abstraße", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a..ba"], "ok": "a..ba", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["abctrailing."], "ok": "abctrailing.", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["tab\tseparatedline1\nline2"], "ok": "tab\tseparatedline1\nline2", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["absrc/a/b.ts"], "ok": "absrc/a/b.ts", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["日本語のテキストİstanbul"], "ok": "日本語のテキストİstanbul", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ünïcödéünïcödé"], "ok": "ünïcödéünïcödé", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["abca:b:c"], "ok": "abca:b:c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["éline1\nline2"], "ok": "éline1\nline2", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ΣΊΣΥΦΟΣé"], "ok": "ΣΊΣΥΦΟΣé", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["tab\tseparatedabc"], "ok": "tab\tseparatedabc", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [":😀"], "ok": ":😀", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["straßeHELLO"], "ok": "straßeHELLO", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["Hello Worlda:b:c"], "ok": "Hello Worlda:b:c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["﻿bomtab\tseparated"], "ok": "﻿bomtab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ünïcödéİstanbul"], "ok": "ünïcödéİstanbul", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hello world﻿bom"], "ok": "hello world﻿bom", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [":.leading"], "ok": ":.leading", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["{name} has {count} itemsemoji 👍🏽 mix"], "ok": "{name} has {count} itemsemoji 👍🏽 mix", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["key_name-1a..b"], "ok": "key_name-1a..b", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["src/a/b.tsa.b.c"], "ok": "src/a/b.tsa.b.c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["{name} has {count} itemsİstanbul"], "ok": "{name} has {count} itemsİstanbul", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2é"], "ok": "line1\nline2é", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ΣΊΣΥΦΟΣa😀b😀c"], "ok": "ΣΊΣΥΦΟΣa😀b😀c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["trailing.a"], "ok": "trailing.a", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["﻿bomtrailing."], "ok": "﻿bomtrailing.", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["abtab\tseparated"], "ok": "abtab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["helloabc"], "ok": "helloabc", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["key_name-1a"], "ok": "key_name-1a", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a.b.cline1\nline2"], "ok": "a.b.cline1\nline2", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["😀abc"], "ok": "😀abc", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["éHELLO"], "ok": "éHELLO", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["./x/**/*.json.leading"], "ok": "./x/**/*.json.leading", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["HELLO.leading"], "ok": "HELLO.leading", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["Hello World日本語のテキスト"], "ok": "Hello World日本語のテキスト", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "ok": "./x/**/*.jsonemoji 👍🏽 mix", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["İstanbulabc"], "ok": "İstanbulabc", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["src/a/b.tstrailing."], "ok": "src/a/b.tstrailing.", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ΣΊΣΥΦΟΣhello world"], "ok": "ΣΊΣΥΦΟΣhello world", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["straße😀"], "ok": "straße😀", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["﻿bomab"], "ok": "﻿bomab", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [":a.b.c"], "ok": ":a.b.c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["abc.leading"], "ok": "abc.leading", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a.b.ca😀b😀c"], "ok": "a.b.ca😀b😀c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [":a"], "ok": ":a", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["éab"], "ok": "éab", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a.b.cİstanbul"], "ok": "a.b.cİstanbul", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["./x/**/*.jsonabc"], "ok": "./x/**/*.jsonabc", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["tab\tseparateda😀b😀c"], "ok": "tab\tseparateda😀b😀c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["Hello Worldtab\tseparated"], "ok": "Hello Worldtab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a😀b😀ca:b:c"], "ok": "a😀b😀ca:b:c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [".leading  padded  "], "ok": ".leading  padded", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["{name} has {count} itemsa..b"], "ok": "{name} has {count} itemsa..b", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["  padded  hello world"], "ok": "padded  hello world", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["日本語のテキストa😀b😀c"], "ok": "日本語のテキストa😀b😀c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a:b:cé"], "ok": "a:b:cé", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["aab"], "ok": "aab", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["emoji 👍🏽 mixHELLO"], "ok": "emoji 👍🏽 mixHELLO", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["src/a/b.ts./x/**/*.json"], "ok": "src/a/b.ts./x/**/*.json", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hello日本語のテキスト"], "ok": "hello日本語のテキスト", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hellokey_name-1"], "ok": "hellokey_name-1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["é  padded  "], "ok": "é  padded", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["  padded  ./x/**/*.json"], "ok": "padded  ./x/**/*.json", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["tab\tseparatedünïcödé"], "ok": "tab\tseparatedünïcödé", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["İstanbul日本語のテキスト"], "ok": "İstanbul日本語のテキスト", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [".leading.leading"], "ok": ".leading.leading", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["abcHELLO"], "ok": "abcHELLO", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2﻿bom"], "ok": "line1\nline2﻿bom", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [".leadinga.b.c"], "ok": ".leadinga.b.c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["😀straße"], "ok": "😀straße", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ünïcödéabc"], "ok": "ünïcödéabc", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["{name} has {count} itemsa😀b😀c"], "ok": "{name} has {count} itemsa😀b😀c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["straße  padded  "], "ok": "straße  padded", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["😀line1\nline2"], "ok": "😀line1\nline2", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["tab\tseparatedtab\tseparated"], "ok": "tab\tseparatedtab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2trailing."], "ok": "line1\nline2trailing.", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["helloa😀b😀c"], "ok": "helloa😀b😀c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a..btrailing."], "ok": "a..btrailing.", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ns:key.path:"], "ok": "ns:key.path:", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2a..b"], "ok": "line1\nline2a..b", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["src/a/b.tssrc/a/b.ts"], "ok": "src/a/b.tssrc/a/b.ts", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["tab\tseparatedemoji 👍🏽 mix"], "ok": "tab\tseparatedemoji 👍🏽 mix", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a😀b😀chello"], "ok": "a😀b😀chello", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["src/a/b.ts😀"], "ok": "src/a/b.ts😀", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["emoji 👍🏽 mixa..b"], "ok": "emoji 👍🏽 mixa..b", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2line1\nline2"], "ok": "line1\nline2line1\nline2", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a:b:c﻿bom"], "ok": "a:b:c﻿bom", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ahello world"], "ok": "ahello world", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2hello world"], "ok": "line1\nline2hello world", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hello worldtab\tseparated"], "ok": "hello worldtab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["  padded  abc"], "ok": "padded  abc", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ünïcödéline1\nline2"], "ok": "ünïcödéline1\nline2", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ΣΊΣΥΦΟΣemoji 👍🏽 mix"], "ok": "ΣΊΣΥΦΟΣemoji 👍🏽 mix", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2{name} has {count} items"], "ok": "line1\nline2{name} has {count} items", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["line1\nline2tab\tseparated"], "ok": "line1\nline2tab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hello worlda"], "ok": "hello worlda", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["abİstanbul"], "ok": "abİstanbul", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["hello world.leading"], "ok": "hello world.leading", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a..bline1\nline2"], "ok": "a..bline1\nline2", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["{name} has {count} itemskey_name-1"], "ok": "{name} has {count} itemskey_name-1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["key_name-1abc"], "ok": "key_name-1abc", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["./x/**/*.jsonhello world"], "ok": "./x/**/*.jsonhello world", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["./x/**/*.jsonİstanbul"], "ok": "./x/**/*.jsonİstanbul", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["Hello World./x/**/*.json"], "ok": "Hello World./x/**/*.json", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [":hello"], "ok": ":hello", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["helloa..b"], "ok": "helloa..b", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["😀a.b.c"], "ok": "😀a.b.c", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [":é"], "ok": ":é", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["./x/**/*.jsontrailing."], "ok": "./x/**/*.jsontrailing.", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["key_name-1emoji 👍🏽 mix"], "ok": "key_name-1emoji 👍🏽 mix", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["İstanbultab\tseparated"], "ok": "İstanbultab\tseparated", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["src/a/b.tshello"], "ok": "src/a/b.tshello", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [".leading{name} has {count} items"], "ok": ".leading{name} has {count} items", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["emoji 👍🏽 mixhello"], "ok": "emoji 👍🏽 mixhello", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a:b:cHELLO"], "ok": "a:b:cHELLO", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["﻿bomhello world"], "ok": "﻿bomhello world", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["héllo wörld"], "ok": "héllo wörld", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["👍🏽 thumbs"], "ok": "👍🏽 thumbs", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["日本語"], "ok": "日本語", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["ılık ırmak"], "ok": "ılık ırmak", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["👨‍👩‍👧 family"], "ok": "👨‍👩‍👧 family", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a b"], "ok": "a b", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a😀b"], "ok": "a😀b", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a²b x½ y①"], "ok": "a²b x½ y①", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["aⅠb Ⅻ"], "ok": "aⅠb Ⅻ", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["a𐐀b 𝐀bc"], "ok": "a𐐀b 𝐀bc", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["कि ٣٤"], "ok": "कि ٣٤", "post": true}
+{"fn": "is_loopback_host", "args": ["helloHello World"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [""], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["abc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello worlda😀b😀c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [":"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["Hello World"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["😀"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [":😀"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["HELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a..b"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["line1\nline2{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["İstanbul"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["trailing."], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ab"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["  padded  "], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["key_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["abckey_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello world"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["line1\nline2"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語のテキストünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["emoji 👍🏽 mixab"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["é"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["straßesrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello worlda:b:c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a:b:c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["straße"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ns:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["./x/**/*.jsonHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a.b.cab"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ünïcödésrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["helloab"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [":ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語のテキスト  padded  "], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["Hello World{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [".leading"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["étab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a.b.csrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["HELLO﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ΣΊΣΥΦΟΣİstanbul"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["İstanbulsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["😀straße"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["src/a/b.ts  padded  "], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a:b:chello world"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["﻿bom:"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["abcns:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a..ba😀b😀c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["Hello Worlda.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a.b.ca..b"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ünïcödé:"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["tab\tseparateda:b:c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語のテキスト.leading"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["é﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a😀b😀ckey_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["İstanbula..b"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [":a.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ünïcödé./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["tab\tseparatedtrailing."], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello.leading"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a.b.c:"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a.b.ca"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello world:"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["./x/**/*.json:"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["tab\tseparated日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [".leadingemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語のテキストabc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["key_name-1  padded  "], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello worldab"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["helloé"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [":line1\nline2"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["😀abc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ns:key.patha..b"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a..b日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["trailing.straße"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["😀.leading"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a.b.cabc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [":straße"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["emoji 👍🏽 mixabc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a..bsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ns:key.pathtab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ünïcödétab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["abc  padded  "], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ünïcödé.leading"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["key_name-1./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["line1\nline2a"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語のテキストa.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["{name} has {count} items{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello world.leading"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello worldHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["tab\tseparatedhello world"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["İstanbulabc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["line1\nline2:"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["emoji 👍🏽 mixstraße"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["src/a/b.tshello"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["key_name-1abc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["./x/**/*.json😀"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["﻿bomabc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["key_name-1a..b"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["abünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello worldstraße"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a😀b😀ca😀b😀c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語のテキストHello World"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["İstanbulstraße"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["{name} has {count} items😀"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["line1\nline2  padded  "], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["abc日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [".leadingé"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a😀b😀chello world"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello worldhello"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["{name} has {count} itemstrailing."], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["tab\tseparated﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["straßeemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ns:key.path./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [":src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["abc:"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["key_name-1é"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a.b.cİstanbul"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["./x/**/*.json﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["src/a/b.tstrailing."], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["  padded  trailing."], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語のテキストa..b"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語のテキストa:b:c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["Hello Worldé"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["tab\tseparated./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ΣΊΣΥΦΟΣHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語のテキスト😀"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["{name} has {count} itemstab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a.b.ca.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello worldkey_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語のテキストHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["trailing.hello"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["hello worlda.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ünïcödé😀"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["emoji 👍🏽 mixns:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["abcİstanbul"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["{name} has {count} items﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["trailing.😀"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["trailing.ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["  padded  ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a..b﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["aba:b:c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["straßea"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["tab\tseparatedtab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ünïcödéΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ans:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["aab"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["helloa:b:c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["straße.leading"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["Hello WorldHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [":ab"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["éİstanbul"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["key_name-1{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["😀a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["emoji 👍🏽 mix日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["é.leading"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["straßeab"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a😀b😀cstraße"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [":{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["abcHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ΣΊΣΥΦΟΣab"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["aa😀b😀c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["key_name-1ünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ab:"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["emoji 👍🏽 mixünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["{name} has {count} itemsab"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ünïcödéé"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a.b.ckey_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["﻿bomtab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["trailing.ns:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["Hello Worldtrailing."], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ab﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["trailing.{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ünïcödéabc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["line1\nline2é"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ünïcödéab"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["emoji 👍🏽 mixa😀b😀c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["abcabc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["﻿bomé"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ns:key.pathsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["abchello world"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["line1\nline2abc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a😀b😀ca"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [":hello world"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ns:key.patha.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a😀b😀c﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ΣΊΣΥΦΟΣtrailing."], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["line1\nline2src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["héllo wörld"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["👍🏽 thumbs"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["日本語"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["ılık ırmak"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["👨‍👩‍👧 family"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a b"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a😀b"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a²b x½ y①"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["aⅠb Ⅻ"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["a𐐀b 𝐀bc"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["कि ٣٤"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["trailing."], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["./x/**/*.jsonline1\nline2"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["hello"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [""], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["  padded  "], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["hello world"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a..b"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [":"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["key_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ab  padded  "], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a:b:c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [".leading"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["é"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["  padded  Hello World"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["straße"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["😀"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ab"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a..bHello World"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["key_name-1ünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["HELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["abc"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["Hello World"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["İstanbula:b:c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a😀b😀ctab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["src/a/b.ts:"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a😀b😀ca"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["日本語のテキストemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["İstanbul"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["trailing../x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2straße"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ns:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["tab\tseparateda"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["emoji 👍🏽 mixline1\nline2"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["key_name-1hello"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["key_name-1:"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["key_name-1line1\nline2"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["﻿bomİstanbul"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["İstanbulline1\nline2"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["helloabc"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["{name} has {count} itemsİstanbul"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["﻿bomé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [".leadingline1\nline2"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a.b.cHello World"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a.b.cİstanbul"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["./x/**/*.json😀"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["straßehello world"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["src/a/b.ts./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ékey_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["hello worlda.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["日本語のテキストΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["hello worldtab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["﻿bom{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["éünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["İstanbul日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["İstanbulünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["😀Hello World"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["tab\tseparatedabc"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["src/a/b.tsa"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a..bHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ans:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [":.leading"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [".leadingé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ΣΊΣΥΦΟΣa"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a😀b😀c😀"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["İstanbultab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["hello worldhello"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["emoji 👍🏽 mixkey_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["./x/**/*.jsonsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["😀emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["😀a..b"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a.b.cünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a.b.c﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [".leadingkey_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a.b.c  padded  "], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["abcstraße"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["key_name-1a.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["{name} has {count} itemsé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["Hello Worldhello world"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["straßea😀b😀c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2İstanbul"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["  padded  ns:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a:b:cé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [".leadingHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["hello worldns:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ns:key.pathünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["trailing.a"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ΣΊΣΥΦΟΣtab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a:b:ckey_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2key_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["HELLOa.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a:b:c😀"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a😀b😀c日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["trailing.ns:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["é😀"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["abcΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["src/a/b.ts{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a..btrailing."], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a..bns:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["tab\tseparatedab"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a:b:csrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["{name} has {count} itemshello"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["{name} has {count} itemsHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["hello worldHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["trailing.a:b:c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["hello worldabc"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2.leading"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ab﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["hello日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["﻿bomhello world"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [".leadinga.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["src/a/b.ts日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["HELLOé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["emoji 👍🏽 mixhello world"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [":tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["hellostraße"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a:b:cHello World"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["straßesrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ΣΊΣΥΦΟΣ﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ΣΊΣΥΦΟΣ{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [":﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["tab\tseparatedtrailing."], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["abhello world"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ΣΊΣΥΦΟΣab"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ns:key.path./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ns:key.path日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["﻿bomtrailing."], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["./x/**/*.jsontab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["😀😀"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["İstanbulHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["key_name-1😀"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [".leadingtrailing."], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["src/a/b.tsé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a:b:c.leading"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a.b.ctrailing."], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2a.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a:b:ca😀b😀c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["HELLO日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["straßeé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ΣΊΣΥΦΟΣns:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [":😀"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["hello world./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["key_name-1a"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["é:"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a:b:c./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["éab"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["HELLOhello"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["{name} has {count} itemsstraße"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["😀{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a..ba.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["Hello World日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["./x/**/*.jsonabc"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["abcns:key.path"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["trailing.日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["./x/**/*.jsontrailing."], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [":a:b:c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["日本語のテキストHELLO"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a..bhello"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["Hello Worldabc"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ns:key.path😀"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["HELLOa:b:c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["tab\tseparated﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a😀b😀cΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["aba..b"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ab:"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["straßestraße"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [".leadingünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [":ab"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2line1\nline2"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["straße😀"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["éΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [".leadingİstanbul"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["src/a/b.tstab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a..b😀"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["  padded  trailing."], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["aa.b.c"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a:b:ctab\tseparated"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["straßekey_name-1"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [":日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["trailing.ab"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["İstanbulabc"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["abcsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": [".leading﻿bom"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["line1\nline2ünïcödé"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["héllo wörld"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["👍🏽 thumbs"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["日本語"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ılık ırmak"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["👨‍👩‍👧 family"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a b"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a😀b"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a²b x½ y①"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["aⅠb Ⅻ"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["a𐐀b 𝐀bc"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["कि ٣٤"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["a..b"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["hello world"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ab"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["straßeabc"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["hello.leading"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["abcns:key.path"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["src/a/b.ts﻿bom"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["straßeHello World"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["﻿bom"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a😀b😀c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["straße"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["tab\tseparated"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a😀"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["key_name-1"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["😀"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["  padded  hello"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["key_name-1a.b.c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [":"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["helloab"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["é"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["HELLO"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["日本語のテキスト"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [""], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["{name} has {count} items"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ns:key.path"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["abc"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["İstanbul"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["  padded  é"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["key_name-1line1\nline2"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [".leading"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["hello"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["line1\nline2"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["  padded  "], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ünïcödé"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["line1\nline2src/a/b.ts"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["Hello World"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a.b.c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["key_name-1a"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ns:key.pathkey_name-1"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["./x/**/*.json"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ΣΊΣΥΦΟΣa.b.c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["trailing."], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["日本語のテキストkey_name-1"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["{name} has {count} items:"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [".leading:"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ünïcödéünïcödé"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a.b.ckey_name-1"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ns:key.patha😀b😀c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a😀b😀cé"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["straßea..b"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["日本語のテキストa😀b😀c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["hello worldline1\nline2"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a😀b😀ctrailing."], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["straße./x/**/*.json"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["line1\nline2.leading"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["line1\nline2hello"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["İstanbulabc"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["emoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [".leadinga"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["aΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["İstanbulab"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["line1\nline2emoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["src/a/b.tsHELLO"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["straßeab"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["src/a/b.ts"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a😀b😀ca"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["straßeemoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["😀HELLO"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["helloa:b:c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [".leadinghello"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["é😀"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["日本語のテキスト﻿bom"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a:b:c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["key_name-1a:b:c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["İstanbula"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["tab\tseparatedΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["./x/**/*.jsonhello"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["  padded  ab"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ΣΊΣΥΦΟΣ﻿bom"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["{name} has {count} items😀"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["trailing.emoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a:b:ctrailing."], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["tab\tseparatedline1\nline2"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["tab\tseparatedhello"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["{name} has {count} itemsa.b.c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["hello worldhello world"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["trailing.Hello World"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["src/a/b.tsa😀b😀c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a.b.cemoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["﻿bomΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [":ns:key.path"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["aHELLO"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [".leading  padded  "], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["日本語のテキストHello World"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["tab\tseparatedHello World"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a.b.ca:b:c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["  padded  key_name-1"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["straßeHELLO"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["Hello Worlda..b"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["hello world.leading"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["HELLOİstanbul"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["line1\nline2  padded  "], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [":./x/**/*.json"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["HELLOtrailing."], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["日本語のテキストtrailing."], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a😀b😀cΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["./x/**/*.jsonİstanbul"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["abcab"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["line1\nline2ns:key.path"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a..bemoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["İstanbulünïcödé"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a😀b😀c.leading"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["line1\nline2key_name-1"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["trailing..leading"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ab./x/**/*.json"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["helloa😀b😀c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [".leadinghello world"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a.b.cΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [".leadingemoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["{name} has {count} items日本語のテキスト"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["Hello World:"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ns:key.path./x/**/*.json"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["key_name-1ΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["éa"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ab😀"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ünïcödé.leading"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["İstanbulkey_name-1"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["{name} has {count} itemskey_name-1"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a..b:"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [":trailing."], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["abİstanbul"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["trailing.﻿bom"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["./x/**/*.json  padded  "], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["{name} has {count} itemsΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["😀abc"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a:b:c﻿bom"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["aab"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["  padded  İstanbul"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["Hello World{name} has {count} items"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a:b:c./x/**/*.json"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["straße{name} has {count} items"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["  padded  ./x/**/*.json"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["hello world{name} has {count} items"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ΣΊΣΥΦΟΣkey_name-1"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["日本語のテキスト.leading"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ab  padded  "], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["Hello WorldHello World"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["key_name-1日本語のテキスト"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["helloemoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["line1\nline2a😀b😀c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a:b:csrc/a/b.ts"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["HELLO./x/**/*.json"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [".leadingünïcödé"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["line1\nline2İstanbul"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["{name} has {count} itemstab\tseparated"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ab﻿bom"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a.b.c:"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["src/a/b.tsline1\nline2"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ΣΊΣΥΦΟΣline1\nline2"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["abé"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a..b日本語のテキスト"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["éa:b:c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["./x/**/*.jsonHello World"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["./x/**/*.jsona.b.c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["key_name-1a..b"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ahello world"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["emoji 👍🏽 mix:"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["emoji 👍🏽 mix日本語のテキスト"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a:b:cünïcödé"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["abtab\tseparated"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["  padded  ns:key.path"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [":straße"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ababc"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["tab\tseparatedhello world"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["hellohello"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a..b{name} has {count} items"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a😀b😀c日本語のテキスト"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["./x/**/*.json./x/**/*.json"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["./x/**/*.jsona:b:c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["İstanbula😀b😀c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a😀b😀ca:b:c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["😀{name} has {count} items"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["hello world😀"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a..bünïcödé"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ΣΊΣΥΦΟΣİstanbul"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["straßeünïcödé"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["src/a/b.tsünïcödé"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["hello worlda"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ünïcödéa😀b😀c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["{name} has {count} itemsHELLO"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": [":src/a/b.ts"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["aba:b:c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["Hello Worldemoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["﻿bom  padded  "], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["İstanbulΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["emoji 👍🏽 mixHELLO"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["line1\nline2Hello World"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["日本語のテキストa.b.c"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["héllo wörld"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["👍🏽 thumbs"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["日本語"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ılık ırmak"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["👨‍👩‍👧 family"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a b"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a😀b"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a²b x½ y①"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["aⅠb Ⅻ"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["a𐐀b 𝐀bc"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["कि ٣٤"], "ok": true, "post": true}
+{"fn": "probe_host_for_bind_host", "args": [""], "ok": "127.0.0.1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["   "], "ok": "127.0.0.1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["\t\n "], "ok": "127.0.0.1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [" :: "], "ok": "::1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["0.0.0.0"], "ok": "127.0.0.1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["  0.0.0.0  "], "ok": "127.0.0.1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["[0.0.0.0]"], "ok": "127.0.0.1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["::"], "ok": "::1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["[::]"], "ok": "::1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["  [::]  "], "ok": "::1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["[[::]]"], "ok": "::1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["][::]["], "ok": "::1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["[ :: ]"], "ok": " :: ", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["[]"], "ok": "127.0.0.1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["[  ]"], "ok": "  ", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["127.0.0.1"], "ok": "127.0.0.1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["::1"], "ok": "::1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["[::1]"], "ok": "::1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["192.168.1.10"], "ok": "192.168.1.10", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["localhost"], "ok": "localhost", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["  [example.com]  "], "ok": "example.com", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["[fe80::1]"], "ok": "fe80::1", "post": true}
+{"fn": "probe_host_for_bind_host", "args": ["0:0:0:0:0:0:0:0"], "ok": "0:0:0:0:0:0:0:0", "post": true}
+{"fn": "probe_host_for_bind_host", "args": [" [127.0.0.1] "], "ok": "127.0.0.1", "post": true}
+{"fn": "is_loopback_host", "args": [""], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": [" "], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["."], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["..."], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["localhost"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["LOCALHOST"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["LocalHost."], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["localhost..."], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["  [LOCALHOST.]  "], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["localhost.localdomain"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["sub.localhost"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["127.0.0.1"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["127.0.0.0"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["127.1.2.3"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["127.255.255.255"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["127.0.0.1."], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["[127.0.0.1]"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["128.0.0.1"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["126.255.255.255"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["127.1"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["0127.0.0.1"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["::1"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["[::1]"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["  [::1].  "], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["0:0:0:0:0:0:0:1"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["::0:1"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["::0001"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["::ffff:127.0.0.1"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["::ffff:7f00:1"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["::1%lo0"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["::1%1"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["0.0.0.0"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["::"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["[::]"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["192.168.1.10"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["10.0.0.1"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["example.com"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["fe80::1"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["2001:db8::1"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["not-an-ip"], "ok": false, "post": true}
+{"fn": "is_loopback_host", "args": ["[::1"], "ok": true, "post": true}
+{"fn": "is_loopback_host", "args": ["::1]"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": [""], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": [""], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["   "], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["   "], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["http://localhost:8088/api"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://localhost:8088/api"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://localhost.:8088/api"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://localhost.:8088/api"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["https://LOCALHOST/path?q=1#frag"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["https://LOCALHOST/path?q=1#frag"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://user:pass@localhost:8080/"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://user:pass@localhost:8080/"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://127.0.0.1:8088/api"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://127.0.0.1:8088/api"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://127.1.2.3:8088/api"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://127.1.2.3:8088/api"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://[::1]:8088/api"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://[::1]:8088/api"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://[::1]/api"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://[::1]/api"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://[0:0:0:0:0:0:0:1]:80/"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://[0:0:0:0:0:0:0:1]:80/"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://[::ffff:127.0.0.1]:8080/a"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://[::ffff:127.0.0.1]:8080/a"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://[::1%25lo0]:8080/a"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://[::1%25lo0]:8080/a"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://0.0.0.0:8088"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://0.0.0.0:8088"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["http://[::]:8088"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://[::]:8088"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["http://192.168.1.10:8088/api"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://192.168.1.10:8088/api"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["https://example.com/api"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["https://example.com/api"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["http://10.0.0.1:8088/api"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://10.0.0.1:8088/api"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["localhost:8080"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["localhost:8080"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["//localhost:8080/foo"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["//localhost:8080/foo"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["//127.0.0.1/bar"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["//127.0.0.1/bar"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["//[::1]/baz"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["//[::1]/baz"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ws://127.0.0.1:9000/ws"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ws://127.0.0.1:9000/ws"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["ftp://[::1]/file"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["ftp://[::1]/file"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["file:///etc/hosts"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["file:///etc/hosts"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["not a url"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["not a url"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["http://user@127.0.0.1/"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://user@127.0.0.1/"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://localhost:8080@evil.com/"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://localhost:8080@evil.com/"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["http://evil.com:80@localhost/"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://evil.com:80@localhost/"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["\t\nhttp://localhost/foo"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["\t\nhttp://localhost/foo"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://localhost/foo\r\n"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://localhost/foo\r\n"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["  http://localhost:8080  "], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["  http://localhost:8080  "], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://127.0.0.1./test"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://127.0.0.1./test"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://LOCALHOST../test"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://LOCALHOST../test"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://[::1]:/test"], "ok": true, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://[::1]:/test"], "ok": false, "post": true}
+{"fn": "is_loopback_url", "args": ["http://:8080/test"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["http://:8080/test"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["http:///path"], "ok": false, "post": true}
+{"fn": "trust_env_for_url", "args": ["http:///path"], "ok": true, "post": true}
+{"fn": "is_loopback_url", "args": ["http://[invalid"], "error": "ValueError: Invalid IPv6 URL", "post": true}
+{"fn": "trust_env_for_url", "args": ["http://[invalid"], "error": "ValueError: Invalid IPv6 URL", "post": true}
+{"fn": "is_loopback_url", "args": ["http://a]b/c"], "error": "ValueError: Invalid IPv6 URL", "post": true}
+{"fn": "trust_env_for_url", "args": ["http://a]b/c"], "error": "ValueError: Invalid IPv6 URL", "post": true}

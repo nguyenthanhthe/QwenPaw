@@ -1,0 +1,445 @@
+{"fn": "safe_json_loads", "args": ["ΣΊΣΥΦΟΣ"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["abc", "abc"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ΣΊΣΥΦΟΣ", "key_name-1"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ns:key.path", "emoji 👍🏽 mix"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["😀"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ab", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["straßea.b.c", "Hello World"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["emoji 👍🏽 mix", "straße"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a  padded  ", "  padded  "], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a:b:c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ab", ".leading"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{name} has {count} items", "é"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["trailing.", "abc"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a", "hello world"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [":", ":"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["abc😀", "a:b:c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["emoji 👍🏽 mixa", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["Hello World", "hello world"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["src/a/b.ts"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a.b.c", "Hello World"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["", "ΣΊΣΥΦΟΣ"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello", "﻿bom"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["日本語のテキスト", "のテキ"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [".leading", ":"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["HELLO", "ünïcödé"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["SEPARATE", "tab\tseparated"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["src/a/b.ts", "straßea..b"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["  padded  "], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ödé", "ünïcödé"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["key_name-1", "İstanbul"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a.b.c", ".c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["abc"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["key_name-1", "e-"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["key_name-1", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ab日本語のテキスト", "キ"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["key_name-1"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [":", "a"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [":", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a.b.c", "ΣΊΣΥΦΟΣHello World"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{name} has {count} itemsé"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a..b", "straße"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ΣΊΣΥΦΟΣ", ":HELLO"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["İstanbul:", "İstanbul:"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["emoji 👍🏽 mix", ":"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a😀b😀c", "é"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["./x/**/*.json", "é"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["Hello World"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["line1\nline2  padded  "], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["HELLO", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [".leading日本語のテキスト", "Hello World"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["日本語のテキスト", "abc"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["Hello World", "HELLO"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["trailing.", "trailing."], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["HELLO", "LL"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ünïcödé", "a:b:c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a.b.chello"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ΣΊΣΥΦΟΣ", "éns:key.path"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["emoji 👍🏽 mix"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a..b", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a.b.c", "hello"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["İstanbul", "é./x/**/*.json"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [".b.c", "a.b.c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["é", "ab  padded  "], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["src/a/b.ts", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a.b.c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ünïcödé./x/**/*.json", "  padded  "], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["./x/**/*.json", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ünïcödé", "İstanbul"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["line1\nline2", ":"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [":", ":line1\nline2"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["key_name-1", "a"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["HELLO{name} has {count} items", "  padded  "], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["tab\tseparated", "ΣΊΣΥΦΟΣ"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ΣΊΣΥΦΟΣ", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["HELLO", "LLO"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["h", "ns:key.path"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [".leading", "straße"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ünïcödé", "日本語のテキストstraße"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ab", "./x/**/*.json"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["😀", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["İstanbul", "emoji 👍🏽 mix"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a.b.c", "😀key_name-1"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello world", "trailing."], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [":", "a..b"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ünïcödé", "tab\tseparated"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["", "ab"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["Hello Worlda..b", "{name} has {count} items"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a:b:c", "a😀b😀c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [":", "ünïcödé"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a:b:c.leading", "a..b"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [".leading﻿bom", "é"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a.b.cabc", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["line1\nline2", ".leading"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["é", ":trailing."], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["éHELLO"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a:b:c", "  padded  "], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["src/a/b.tsé", "hello world"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [".", "a..b"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ab"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{name} has {count} itemsabc", "emoji 👍🏽 mix"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a", "İstanbul"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["straßeünïcödé", "Hello World"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["HELLO", "é"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ns:key.path", "h"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["key_name-1", "a.b.c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["straße", "日本語のテキスト{name} has {count} items"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["d", "hello world"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ünïcödé", "NÏCÖD"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello", "ab"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{name} has {count} items", "ünïcödé"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a..b", "hello world"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["abc", "a😀b😀c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["line1\nline2a😀b😀c", "a..b"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["İstanbula..b", "./x/**/*.json"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["b😀c", "a😀b😀c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ns:key.pathline1\nline2", "2"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [".leading", "日本語のテキスト😀"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["é", "ab"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["./x/**/*.json"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["﻿bom", "a.b.chello"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["key_name-1", ".leading"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a..b", "İstanbulemoji 👍🏽 mix"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a:b:c", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a.b.ca😀b😀c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["﻿bom", "ΣΊΣΥΦΟΣ"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a..b"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello日本語のテキスト"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["trailing.", "t"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [" Wo", "Hello World"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["src/a/b.ts", "s"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ing.", "trailing."], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["İstanbul", "src/a/b.ts"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello world"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["é{name} has {count} items", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["  padded  ", "hello"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["key_name-1", "line1\nline2"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["line1\nline2", "tab\tseparated"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["trailing.Hello World", " Worl"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["line1\nline2"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a..b  padded  ", "D "], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["﻿bom", "hello world"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ünïcödé", ".leading"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["line1\nline2a", "line1\nline2"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["İstanbul"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["./x/**/*.json", "hello"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["line1\nline2ünïcödé", "abc"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["emoji 👍🏽 mix", "a"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello", ".leadinga:b:c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a", "key_name-1"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [":  padded  ", "a:b:c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a..b", "a"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello", "o"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["Hello World", "trailing."], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["HELLO"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [".leading"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello", "emoji 👍🏽 mix"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["src/a/b.ts", "key_name-1"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["line1\nline2", "emoji 👍🏽 mix"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["éΣΊΣΥΦΟΣ"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["key_name-1é", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["", "line1\nline2a😀b😀c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["trailing.", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a..bstraße", "e"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["éstraße", "hello world"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{name} has {count} items", "./x/**/*.jsontab\tseparated"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["İstanbul", "a..b"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a", ".leadingline1\nline2"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["HELLO", "😀  padded  "], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ns:key.path", "ATH"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["日本語のテキスト", "ns:key.pathns:key.path"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["tab\tseparated", "a"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["Hello World", "日本語のテキスト"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["abc", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["./x/**/*.json", "{name} has {count} items"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["日本語のテキストHELLO"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["﻿bom"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ünïcödé😀"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello", "abc"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["Hello World{name} has {count} items", "line1\nline2"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["", "a:b:c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["  padded  ", "a.b.c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [".leading", ".leadingHELLO"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["abns:key.path"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["./x/**/*.json", "trailing."], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["emoji 👍🏽 mixünïcödé", {"$undefined": true}], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["a:b:cé", "trailing."], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello worldhello world"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["hello", "{name} has {count} items"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["g", "a.leading"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{name} has {count} itemsa..b", "trailing.emoji 👍🏽 mix"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [".leading", "n"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["aili", "trailing."], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["emoji 👍🏽 mix", "a.b.c"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ΣΊΣΥΦΟΣ", "  padded  "], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["straße", "stra"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["ΣΊΣΥΦΟΣ", "a"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 1, \"b\": \"hello\", \"c\": [true, false, null, 3.14]}", "config.json"], "ok": {"a": 1, "b": "hello", "c": [true, false, null, 3.14]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\": {\"k\": [1, -2, 0, 1.5e2, {\"deep\": \"中文🚀\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [1, -2, 0, {"$float": "150.0"}, {"deep": "中文🚀"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\": \"\\u4e2d\\u6587\\ud83d\\ude00\"}", ""], "ok": {"unicode": "中文😀"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\": \"\\u4e2d\\u6587\\ud83d\\ude00\"}"], "ok": {"unicode": "中文😀"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\": 1, \"dup\": 2}", ""], "ok": {"dup": 2}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\": 1, \"dup\": 2}"], "ok": {"dup": 2}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\": -0.0, \"big\": 9007199254740993}", ""], "ok": {"neg_zero": {"$num": "-0"}, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\": -0.0, \"big\": 9007199254740993}"], "ok": {"neg_zero": {"$num": "-0"}, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\": \"\"}", ""], "ok": {"empty_key": ""}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\": \"\"}"], "ok": {"empty_key": ""}, "post": true}
+{"fn": "safe_json_loads", "args": ["[]", "list.json"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1, 2, 3]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1, 2, 3]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["\"hello\"", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["\"hello\""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["123", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["123"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["-45.6", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["-45.6"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["true", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["true"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["false", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["false"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["null", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["null"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 1} trailing garbage", "corrupt.json"], "ok": {"a": 1}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 1}{\"b\": 2}", "concat.json"], "ok": {"a": 1}, "post": true}
+{"fn": "safe_json_loads", "args": ["   \n\t\r {\"a\": 1, \"b\": [1, 2]} extra{{{", "ws.json"], "ok": {"a": 1, "b": [1, 2]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"brace } in string\"} trailing }", ""], "ok": {"a": "brace } in string"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"brace } in string\"} trailing }"], "ok": {"a": "brace } in string"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"escaped \\\" quote\"} garbage", ""], "ok": {"a": "escaped \" quote"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"escaped \\\" quote\"} garbage"], "ok": {"a": "escaped \" quote"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 1}, \"b\": 2", ""], "ok": {"a": 1}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 1}, \"b\": 2"], "ok": {"a": 1}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": {\"b\": 2}} \u0000 binary", ""], "ok": {"a": {"b": 2}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": {\"b\": 2}} \u0000 binary"], "ok": {"a": {"b": 2}}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1, 2] {\"a\": 1}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1, 2] {\"a\": 1}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["123 {\"a\": 1}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["123 {\"a\": 1}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["\"str\" {\"a\": 1}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["\"str\" {\"a\": 1}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["true {\"a\": 1}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["true {\"a\": 1}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["null {\"a\": 1}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["null {\"a\": 1}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["   [1] garbage", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["   [1] garbage"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["﻿{\"a\": 1}", "bom.json"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["\u000b{\"a\": 1}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["\u000b{\"a\": 1}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["\f{\"a\": 1}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["\f{\"a\": 1}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [" {\"a\": 1}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [" {\"a\": 1}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [" \t\r\n {\"ok\": true} \t\r\n ", ""], "ok": {"ok": true}, "post": true}
+{"fn": "safe_json_loads", "args": [" \t\r\n {\"ok\": true} \t\r\n "], "ok": {"ok": true}, "post": true}
+{"fn": "safe_json_loads", "args": ["", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": [""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["   \n\t  ", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["   \n\t  "], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": }", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": }"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 1", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 1"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["not json at all", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["not json at all"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 1,}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 1,}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{'a': 1}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{'a': 1}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{a: 1}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{a: 1}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"line1\nline2\"}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"line1\nline2\"}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"\u0000\"}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"\u0000\"}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"\\x41\"}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"\\x41\"}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 01}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 01}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": .5}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": .5}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": +1}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": +1}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 1.}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": 1.}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"\\u123\"}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"\\u123\"}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"\\uZZZZ\"}", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\": \"\\uZZZZ\"}"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":-7,\"b\":\"hello\",\"c\":[true,false,null,3.14]}", "config.json"], "ok": {"a": -7, "b": "hello", "c": [true, false, null, 3.14]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[-7,-2,0,150.0,{\"deep\":\"中文🚀\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [-7, -2, 0, {"$float": "150.0"}, {"deep": "中文🚀"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"héllo wörld\"}", ""], "ok": {"unicode": "héllo wörld"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"héllo wörld\"}"], "ok": {"unicode": "héllo wörld"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":-7}", ""], "ok": {"dup": -7}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":-7}"], "ok": {"dup": -7}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-7,\"big\":9007199254740993}", ""], "ok": {"neg_zero": -7, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-7,\"big\":9007199254740993}"], "ok": {"neg_zero": -7, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"héllo wörld\"}", ""], "ok": {"empty_key": "héllo wörld"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"héllo wörld\"}"], "ok": {"empty_key": "héllo wörld"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[-7,2,3]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[-7,2,3]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"ok\":false}", ""], "ok": {"ok": false}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"ok\":false}"], "ok": {"ok": false}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":1,\"b\":\"héllo wörld\",\"c\":[true,false,null,3.14]}", "config.json"], "ok": {"a": 1, "b": "héllo wörld", "c": [true, false, null, 3.14]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[1,-7,0,150.0,{\"deep\":\"中文🚀\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [1, -7, 0, {"$float": "150.0"}, {"deep": "中文🚀"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"👍🏽 thumbs\"}", ""], "ok": {"unicode": "👍🏽 thumbs"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"👍🏽 thumbs\"}"], "ok": {"unicode": "👍🏽 thumbs"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":-1}", ""], "ok": {"dup": -1}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":-1}"], "ok": {"dup": -1}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":-7}", ""], "ok": {"neg_zero": {"$num": "-0"}, "big": -7}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":-7}"], "ok": {"neg_zero": {"$num": "-0"}, "big": -7}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"👍🏽 thumbs\"}", ""], "ok": {"empty_key": "👍🏽 thumbs"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"👍🏽 thumbs\"}"], "ok": {"empty_key": "👍🏽 thumbs"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,-7,3]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,-7,3]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"ok\":null}", ""], "ok": {"ok": null}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"ok\":null}"], "ok": {"ok": null}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":1,\"b\":\"hello\",\"c\":[false,false,null,3.14]}", "config.json"], "ok": {"a": 1, "b": "hello", "c": [false, false, null, 3.14]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[1,-2,-7,150.0,{\"deep\":\"中文🚀\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [1, -2, -7, {"$float": "150.0"}, {"deep": "中文🚀"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"日本語\"}", ""], "ok": {"unicode": "日本語"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"日本語\"}"], "ok": {"unicode": "日本語"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":0}", ""], "ok": {"dup": 0}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":0}"], "ok": {"dup": 0}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-1,\"big\":9007199254740993}", ""], "ok": {"neg_zero": -1, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-1,\"big\":9007199254740993}"], "ok": {"neg_zero": -1, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"日本語\"}", ""], "ok": {"empty_key": "日本語"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"日本語\"}"], "ok": {"empty_key": "日本語"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,2,-7]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,2,-7]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":1,\"b\":\"hello\",\"c\":[true,true,null,3.14]}", "config.json"], "ok": {"a": 1, "b": "hello", "c": [true, true, null, 3.14]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[1,-2,0,-7,{\"deep\":\"中文🚀\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [1, -2, 0, -7, {"deep": "中文🚀"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"\"}", ""], "ok": {"unicode": ""}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"\"}"], "ok": {"unicode": ""}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":2147483648}", ""], "ok": {"dup": 2147483648}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":2147483648}"], "ok": {"dup": 2147483648}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":-1}", ""], "ok": {"neg_zero": {"$num": "-0"}, "big": -1}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":-1}"], "ok": {"neg_zero": {"$num": "-0"}, "big": -1}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"é\"}", ""], "ok": {"empty_key": "é"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"é\"}"], "ok": {"empty_key": "é"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[-1,2,3]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[-1,2,3]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":1,\"b\":\"hello\",\"c\":[true,false,true,3.14]}", "config.json"], "ok": {"a": 1, "b": "hello", "c": [true, false, true, 3.14]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[1,-2,0,150.0,{\"deep\":\"héllo wörld\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [1, -2, 0, {"$float": "150.0"}, {"deep": "héllo wörld"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"é\"}", ""], "ok": {"unicode": "é"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"é\"}"], "ok": {"unicode": "é"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":-2147483649}", ""], "ok": {"dup": -2147483649}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":-2147483649}"], "ok": {"dup": -2147483649}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":0,\"big\":9007199254740993}", ""], "ok": {"neg_zero": 0, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":0,\"big\":9007199254740993}"], "ok": {"neg_zero": 0, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"İstanbul\"}", ""], "ok": {"empty_key": "İstanbul"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"İstanbul\"}"], "ok": {"empty_key": "İstanbul"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,-1,3]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,-1,3]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":1,\"b\":\"hello\",\"c\":[true,false,null,-7]}", "config.json"], "ok": {"a": 1, "b": "hello", "c": [true, false, null, -7]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[-1,-2,0,150.0,{\"deep\":\"中文🚀\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [-1, -2, 0, {"$float": "150.0"}, {"deep": "中文🚀"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"İstanbul\"}", ""], "ok": {"unicode": "İstanbul"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"İstanbul\"}"], "ok": {"unicode": "İstanbul"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":9007199254740993}", ""], "ok": {"dup": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":9007199254740993}"], "ok": {"dup": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":0}", ""], "ok": {"neg_zero": {"$num": "-0"}, "big": 0}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":0}"], "ok": {"neg_zero": {"$num": "-0"}, "big": 0}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"straße\"}", ""], "ok": {"empty_key": "straße"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"straße\"}"], "ok": {"empty_key": "straße"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,2,-1]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,2,-1]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":-1,\"b\":\"hello\",\"c\":[true,false,null,3.14]}", "config.json"], "ok": {"a": -1, "b": "hello", "c": [true, false, null, 3.14]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[1,-1,0,150.0,{\"deep\":\"中文🚀\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [1, -1, 0, {"$float": "150.0"}, {"deep": "中文🚀"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"straße\"}", ""], "ok": {"unicode": "straße"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"straße\"}"], "ok": {"unicode": "straße"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":9223372036854775807}", ""], "ok": {"dup": {"$int": "9223372036854775807"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":9223372036854775807}"], "ok": {"dup": {"$int": "9223372036854775807"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":2147483648,\"big\":9007199254740993}", ""], "ok": {"neg_zero": 2147483648, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":2147483648,\"big\":9007199254740993}"], "ok": {"neg_zero": 2147483648, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"ılık ırmak\"}", ""], "ok": {"empty_key": "ılık ırmak"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"ılık ırmak\"}"], "ok": {"empty_key": "ılık ırmak"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[0,2,3]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[0,2,3]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":1,\"b\":\"👍🏽 thumbs\",\"c\":[true,false,null,3.14]}", "config.json"], "ok": {"a": 1, "b": "👍🏽 thumbs", "c": [true, false, null, 3.14]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[1,-2,-1,150.0,{\"deep\":\"中文🚀\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [1, -2, -1, {"$float": "150.0"}, {"deep": "中文🚀"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"ılık ırmak\"}", ""], "ok": {"unicode": "ılık ırmak"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"ılık ırmak\"}"], "ok": {"unicode": "ılık ırmak"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":-9223372036854775808}", ""], "ok": {"dup": {"$int": "-9223372036854775808"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":-9223372036854775808}"], "ok": {"dup": {"$int": "-9223372036854775808"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":2147483648}", ""], "ok": {"neg_zero": {"$num": "-0"}, "big": 2147483648}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":2147483648}"], "ok": {"neg_zero": {"$num": "-0"}, "big": 2147483648}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"👨‍👩‍👧 family\"}", ""], "ok": {"empty_key": "👨‍👩‍👧 family"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"👨‍👩‍👧 family\"}"], "ok": {"empty_key": "👨‍👩‍👧 family"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,0,3]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,0,3]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":1,\"b\":\"hello\",\"c\":[null,false,null,3.14]}", "config.json"], "ok": {"a": 1, "b": "hello", "c": [null, false, null, 3.14]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[1,-2,0,-1,{\"deep\":\"中文🚀\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [1, -2, 0, -1, {"deep": "中文🚀"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"👨‍👩‍👧 family\"}", ""], "ok": {"unicode": "👨‍👩‍👧 family"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"👨‍👩‍👧 family\"}"], "ok": {"unicode": "👨‍👩‍👧 family"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":-7.5}", ""], "ok": {"dup": -7.5}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":-7.5}"], "ok": {"dup": -7.5}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-2147483649,\"big\":9007199254740993}", ""], "ok": {"neg_zero": -2147483649, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-2147483649,\"big\":9007199254740993}"], "ok": {"neg_zero": -2147483649, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"a b\"}", ""], "ok": {"empty_key": "a b"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"a b\"}"], "ok": {"empty_key": "a b"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,2,0]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,2,0]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":1,\"b\":\"hello\",\"c\":[true,null,null,3.14]}", "config.json"], "ok": {"a": 1, "b": "hello", "c": [true, null, null, 3.14]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[1,-2,0,150.0,{\"deep\":\"👍🏽 thumbs\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [1, -2, 0, {"$float": "150.0"}, {"deep": "👍🏽 thumbs"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"a b\"}", ""], "ok": {"unicode": "a b"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"a b\"}"], "ok": {"unicode": "a b"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":0.1}", ""], "ok": {"dup": 0.1}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":0.1}"], "ok": {"dup": 0.1}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":-2147483649}", ""], "ok": {"neg_zero": {"$num": "-0"}, "big": -2147483649}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":-2147483649}"], "ok": {"neg_zero": {"$num": "-0"}, "big": -2147483649}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"ΣΊΣΥΦΟΣ\"}", ""], "ok": {"empty_key": "ΣΊΣΥΦΟΣ"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"ΣΊΣΥΦΟΣ\"}"], "ok": {"empty_key": "ΣΊΣΥΦΟΣ"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[2147483648,2,3]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[2147483648,2,3]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":1,\"b\":\"hello\",\"c\":[true,false,0,3.14]}", "config.json"], "ok": {"a": 1, "b": "hello", "c": [true, false, 0, 3.14]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[0,-2,0,150.0,{\"deep\":\"中文🚀\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [0, -2, 0, {"$float": "150.0"}, {"deep": "中文🚀"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"ΣΊΣΥΦΟΣ\"}", ""], "ok": {"unicode": "ΣΊΣΥΦΟΣ"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"ΣΊΣΥΦΟΣ\"}"], "ok": {"unicode": "ΣΊΣΥΦΟΣ"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":0.30000000000000004}", ""], "ok": {"dup": 0.30000000000000004}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":0.30000000000000004}"], "ok": {"dup": 0.30000000000000004}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":9007199254740993,\"big\":9007199254740993}", ""], "ok": {"neg_zero": {"$int": "9007199254740993"}, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":9007199254740993,\"big\":9007199254740993}"], "ok": {"neg_zero": {"$int": "9007199254740993"}, "big": {"$int": "9007199254740993"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"a😀b\"}", ""], "ok": {"empty_key": "a😀b"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"a😀b\"}"], "ok": {"empty_key": "a😀b"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,2147483648,3]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,2147483648,3]"], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"a\":1,\"b\":\"hello\",\"c\":[true,false,null,-1]}", "config.json"], "ok": {"a": 1, "b": "hello", "c": [true, false, null, -1]}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"nested\":{\"k\":[1,0,0,150.0,{\"deep\":\"中文🚀\"}]}}", "/tmp/a.json"], "ok": {"nested": {"k": [1, 0, 0, {"$float": "150.0"}, {"deep": "中文🚀"}]}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"a😀b\"}", ""], "ok": {"unicode": "a😀b"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"unicode\":\"a😀b\"}"], "ok": {"unicode": "a😀b"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":1e+21}", ""], "ok": {"dup": {"$float": "1e+21"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"dup\":1e+21}"], "ok": {"dup": {"$float": "1e+21"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":9223372036854775807}", ""], "ok": {"neg_zero": {"$num": "-0"}, "big": {"$int": "9223372036854775807"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"neg_zero\":-0.0,\"big\":9223372036854775807}"], "ok": {"neg_zero": {"$num": "-0"}, "big": {"$int": "9223372036854775807"}}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"﻿bom\"}", ""], "ok": {"empty_key": "﻿bom"}, "post": true}
+{"fn": "safe_json_loads", "args": ["{\"empty_key\":\"﻿bom\"}"], "ok": {"empty_key": "﻿bom"}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,2,2147483648]", ""], "ok": {}, "post": true}
+{"fn": "safe_json_loads", "args": ["[1,2,2147483648]"], "ok": {}, "post": true}

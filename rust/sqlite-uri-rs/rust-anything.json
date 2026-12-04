@@ -1,0 +1,36 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/utils/sqlite_uri.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "sqlite_uri_rs",
+  "exports": [
+    {
+      "name": "sqlite_uri",
+      "file": "src/qwenpaw/utils/sqlite_uri.py",
+      "line": 22,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "pypath",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "mode",
+          "ts_type": "'ro' | 'rw' | 'rwc'",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

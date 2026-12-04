@@ -1,0 +1,73 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/qwenpaw/agents/utils/media_token_estimate.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "media-tokens-rs",
+  "exports": [
+    {
+      "name": "estimate_inline_media_tokens",
+      "file": "src/qwenpaw/agents/utils/media_token_estimate.py",
+      "line": 38,
+      "params": [
+        {
+          "name": "media_type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "estimate_data_url_tokens",
+      "file": "src/qwenpaw/agents/utils/media_token_estimate.py",
+      "line": 53,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "int | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "iter_data_url_spans",
+      "file": "src/qwenpaw/agents/utils/media_token_estimate.py",
+      "line": 64,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "tuple[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

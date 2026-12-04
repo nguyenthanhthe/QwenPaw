@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/envs/registry.py",
+  "files": 8,
+  "fingerprint": "84025f70b3ef1704",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 669,
+  "cases_hash": "68ba8091c30c986e",
+  "coverage": {
+    "lines": 183,
+    "reached": 141,
+    "files": [
+      {
+        "file": "src/qwenpaw/envs/registry.py",
+        "lines": 183,
+        "reached": 141,
+        "missed": "37, 197-203, 205, 210-215, 217-221, 226-241, 246-251"
+      }
+    ]
+  },
+  "generated": 669,
+  "dropped": 0,
+  "inapplicable": 0
+}

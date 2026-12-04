@@ -1,0 +1,1 @@
+# Clean isolated seed directory copied per run by `rust-anything app record --fresh rust/app-seed`

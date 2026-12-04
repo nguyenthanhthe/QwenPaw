@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/config/channel_normalizers.py",
+  "files": 1,
+  "fingerprint": "6ce1e2e6e6b375ad",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 341,
+  "cases_hash": "1511824cf0cf337d",
+  "coverage": {
+    "lines": 22,
+    "reached": 22,
+    "files": [
+      {
+        "file": "src/qwenpaw/config/channel_normalizers.py",
+        "lines": 22,
+        "reached": 22,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 341,
+  "dropped": 0,
+  "inapplicable": 0
+}

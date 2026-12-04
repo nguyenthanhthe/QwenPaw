@@ -1,0 +1,26 @@
+[package]
+name = "qwenpaw-utils"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Core pure-Rust utilities for QwenPaw (JSON recovery, CJK markdown, HTML-to-MD, HTTP/media/SQLite paths, token estimation, env store, FS name rules)"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+html-escape = "0.3"
+imagesize = { version = "0.14", default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp", "tiff", "ico"] }
+qwenpaw-types = { path = "../qwenpaw-types" }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+unicode-general-category = "0.6"
+unicode-normalization = "0.1"
+uuid = { version = "1", features = ["v4"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

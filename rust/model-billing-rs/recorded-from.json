@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/providers/model_billing.py",
+  "files": 1,
+  "fingerprint": "0b213ff4083d82f9",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 284,
+  "cases_hash": "f1f09abdbc30912e",
+  "coverage": {
+    "lines": 46,
+    "reached": 33,
+    "files": [
+      {
+        "file": "src/qwenpaw/providers/model_billing.py",
+        "lines": 46,
+        "reached": 33,
+        "missed": "50-52, 54-63"
+      }
+    ]
+  },
+  "generated": 284,
+  "dropped": 0,
+  "inapplicable": 0
+}

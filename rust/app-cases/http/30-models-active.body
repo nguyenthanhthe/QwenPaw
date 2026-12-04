@@ -1,0 +1,1 @@
+{"active_llm":{"provider_id":"kilo","model":"kilo-auto/free"},"default_models":{"chat":{"provider_id":"kilo","model":"kilo-auto/free"},"decision":null},"effective_max_input_length":256000}

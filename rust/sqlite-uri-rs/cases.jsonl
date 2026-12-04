@@ -1,0 +1,255 @@
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "./x/**/*.json{name} has {count} items"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "hello world"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "a:b:c"], "ok": "file:///tmp/report.tar.gz?mode=a:b:c", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "a"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "😀"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "HELLO"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "trailing."], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "hello worldtrailing."], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "key_name-1"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "a"], "ok": "file:///?mode=a", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "﻿boma.b.c"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "İstanbul"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "Hello World  padded  "], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "Hello World"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "line1\nline2"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "straße"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "ab"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "İstanbul"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "ΣΊΣΥΦΟΣ"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "key_name-1"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "straße"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "HELLO"], "ok": "file:///tmp/report.tar.gz?mode=HELLO", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "line1\nline2"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "a😀b😀c:"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "HELLO"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "ns:key.path"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "ΣΊΣΥΦΟΣ"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "HELLO"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "é"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "hello world"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "{name} has {count} items"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "src/a/b.ts"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "ünïcödéé"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "a:b:cemoji 👍🏽 mix"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "日本語のテキスト﻿bom"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "ΣΊΣΥΦΟΣ"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "ab"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "  padded  "], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "tab\tseparated"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "  padded  "], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "HELLO"], "ok": "file:///?mode=HELLO", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "ns:key.pathstraße"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "İstanbul"], "ok": "file:///tmp/report.tar.gz?mode=İstanbul", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "key_name-1é"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "a:b:c"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "ΣΊΣΥΦΟΣa😀b😀c"], "ok": "file:///?mode=ΣΊΣΥΦΟΣa😀b😀c", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "a.b.c"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "日本語のテキスト"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "a..bhello"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, ".leading"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "日本語のテキスト"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "ns:key.path"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "a"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "İstanbul"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "abc"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "a😀b😀c"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "😀"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "ab"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "😀"], "ok": "file:///?mode=😀", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "straße"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "Hello Worldstraße"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "ünïcödéΣΊΣΥΦΟΣ"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "é"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "line1\nline2"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "a😀b😀c"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "straße"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "HELLO"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "a😀b😀ca😀b😀c"], "ok": "file:///tmp/report.tar.gz?mode=a😀b😀ca😀b😀c", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "src/a/b.tstrailing."], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "trailing."], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "  padded  "], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "./x/**/*.json"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "a:b:c"], "ok": "file:///?mode=a:b:c", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "hello"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "src/a/b.ts"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "ünïcödé"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, ":"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "İstanbul"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "abc"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "helloa"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "trailing."], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "日本語のテキスト"], "ok": "file:///?mode=日本語のテキスト", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "hello world"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "emoji 👍🏽 mix"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "  padded  "], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "HELLOstraße"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "İstanbul"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "ns:key.path"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, ""], "ok": "file:///?mode=", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "﻿bomtab\tseparated"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "tab\tseparated"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "é"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, ".leading"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "ünïcödé"], "ok": "file:///tmp/report.tar.gz?mode=ünïcödé", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "./x/**/*.json"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "line1\nline2"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "a.b.c"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "trailing."], "ok": "file:///tmp/report.tar.gz?mode=trailing.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "ΣΊΣΥΦΟΣ"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, ":"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "ns:key.pathHello World"], "ok": "file:///?mode=ns:key.pathHello World", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "hello"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "é"], "ok": "file:///?mode=é", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, ""], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "key_name-1"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, ".leading"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "😀./x/**/*.json"], "ok": "file:///?mode=😀./x/**/*.json", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "a..b"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "a"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "{name} has {count} items"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "a.b.c"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "﻿bom"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "tab\tseparateda"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "ns:key.path"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "trailing."], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "HELLOHELLO"], "ok": "file:///tmp/report.tar.gz?mode=HELLOHELLO", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "trailing."], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "trailing.a😀b😀c"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "straße"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "é"], "ok": "file:///tmp/report.tar.gz?mode=é", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "a..bünïcödé"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "a..b﻿bom"], "ok": "file:///?mode=a..b﻿bom", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "hello world"], "ok": "file:///?mode=hello world", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "  padded  日本語のテキスト"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "a..ba:b:c"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "key_name-1"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "Hello World"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "ünïcödéemoji 👍🏽 mix"], "ok": "file:///?mode=ünïcödéemoji 👍🏽 mix", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "é"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "ns:key.path"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "😀"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "a..b﻿bom"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "a.b.c"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "ünïcödé"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "﻿bom"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "a"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "tab\tseparated"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "line1\nline2key_name-1"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, ".leadingab"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "hello"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "hello world"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "a.b.c"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "ns:key.pathtab\tseparated"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "😀"], "ok": "file:///tmp/report.tar.gz?mode=😀", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "{name} has {count} items"], "ok": "file:///?mode={name} has {count} items", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "{name} has {count} items{name} has {count} items"], "ok": "file:///tmp/report.tar.gz?mode={name} has {count} items{name} has {count} items", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "Hello World"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "a😀b😀c"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, ""], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "key_name-1a:b:c"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "Hello Worlda"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "straße.leading"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "abc"], "ok": "file:///tmp/report.tar.gz?mode=abc", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "a..b"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "a:b:c"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "hello"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "ünïcödékey_name-1"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "src/a/b.ts"], "ok": "file:///tmp/report.tar.gz?mode=src/a/b.ts", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "a.b.c  padded  "], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "ΣΊΣΥΦΟΣ"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "ns:key.path"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "straße"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "﻿bom"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "abc😀"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "ab"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "  padded  "], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "HELLO"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "emoji 👍🏽 mixsrc/a/b.ts"], "ok": "file:///tmp/report.tar.gz?mode=emoji 👍🏽 mixsrc/a/b.ts", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "hello"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "﻿bom:"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "a..b"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "  padded  "], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "helloa..b"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "{name} has {count} itemsns:key.path"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "ns:key.path"], "ok": "file:///tmp/report.tar.gz?mode=ns:key.path", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "key_name-1"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "./x/**/*.json"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "./x/**/*.jsonsrc/a/b.ts"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "a😀b😀c"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "a..b"], "ok": "file:///?mode=a..b", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "emoji 👍🏽 mix"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "tab\tseparated"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "a😀b😀chello"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "./x/**/*.json"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "a😀b😀ctrailing."], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "tab\tseparatedİstanbul"], "ok": "file:///?mode=tab\tseparatedİstanbul", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "{name} has {count} items"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "helloHello World"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "İstanbul"], "ok": "file:///?mode=İstanbul", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "a"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "abc"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "hello"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, ""], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "a:b:chello world"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "src/a/b.ts"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "İstanbul"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "  padded  "], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "a..bΣΊΣΥΦΟΣ"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "ns:key.pathhello world"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "a..bΣΊΣΥΦΟΣ"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ""}, "./x/**/*.json{name} has {count} items"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "."}, "./x/**/*.json{name} has {count} items"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "notes.txt"}, "./x/**/*.json{name} has {count} items"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'notes.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "src/main.py"}, "./x/**/*.json{name} has {count} items"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'src/main.py'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/report.tar.gz"}, "./x/**/*.json{name} has {count} items"], "ok": "file:///tmp/report.tar.gz?mode=./x/**/*.json{name} has {count} items", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": ".hidden"}, "./x/**/*.json{name} has {count} items"], "error": "ValueError: sqlite_uri() needs an absolute path, got '.hidden'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "dir/"}, "./x/**/*.json{name} has {count} items"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'dir'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "a/../b/./c.txt"}, "./x/**/*.json{name} has {count} items"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'a/../b/c.txt'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/"}, "./x/**/*.json{name} has {count} items"], "ok": "file:///?mode=./x/**/*.json{name} has {count} items", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "héllo wörld"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "👍🏽 thumbs"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "日本語"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, ""], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "ılık ırmak"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "👨‍👩‍👧 family"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "a b"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "ΣΊΣΥΦΟΣ"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "a😀b"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "﻿bom"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "a²b x½ y①"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "aⅠb Ⅻ"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "a𐐀b 𝐀bc"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "my docs/ünïcödé 文件.md"}, "कि ٣٤"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'my docs/ünïcödé 文件.md'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/history.db"}, "rw"], "ok": "file:///tmp/history.db?mode=rw", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/history ?#%.db"}, "rw"], "ok": "file:///tmp/history%20%3F%23%25.db?mode=rw", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": {"$bytes": [47, 116, 109, 112, 47, 104, 105, 115, 116, 111, 114, 121, 45, 255, 46, 100, 98]}}, "rw"], "ok": "file:///tmp/history-%FF.db?mode=rw", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "C:\\Users\\runneradmin\\history.db"}, "rw"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'C:\\\\Users\\\\runneradmin\\\\history.db'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\C:\\Users\\runneradmin\\history.db"}, "rw"], "error": "ValueError: sqlite_uri() needs an absolute path, got '\\\\\\\\?\\\\C:\\\\Users\\\\runneradmin\\\\history.db'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\C:\\记忆 #%.db"}, "rw"], "error": "ValueError: sqlite_uri() needs an absolute path, got '\\\\\\\\?\\\\C:\\\\记忆 #%.db'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\server\\share\\history.db"}, "rw"], "error": "ValueError: sqlite_uri() needs an absolute path, got '\\\\\\\\server\\\\share\\\\history.db'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\UNC\\server\\share\\history.db"}, "rw"], "error": "ValueError: sqlite_uri() needs an absolute path, got '\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\history.db'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\unc\\server\\share\\history.db"}, "rw"], "error": "ValueError: sqlite_uri() needs an absolute path, got '\\\\\\\\?\\\\unc\\\\server\\\\share\\\\history.db'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "history.db"}, "ro"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'history.db'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "logs\\history.db"}, "ro"], "error": "ValueError: sqlite_uri() needs an absolute path, got 'logs\\\\history.db'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\Volume{dad3333c-0000-0000-0000-500600000000}\\history.db"}, "ro"], "error": "ValueError: sqlite_uri() needs an absolute path, got '\\\\\\\\?\\\\Volume{dad3333c-0000-0000-0000-500600000000}\\\\history.db'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\GLOBALROOT\\Device\\HarddiskVolume3\\history.db"}, "ro"], "error": "ValueError: sqlite_uri() needs an absolute path, got '\\\\\\\\?\\\\GLOBALROOT\\\\Device\\\\HarddiskVolume3\\\\history.db'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "\\\\?\\volume{lower-case-guid}\\history.db"}, "ro"], "error": "ValueError: sqlite_uri() needs an absolute path, got '\\\\\\\\?\\\\volume{lower-case-guid}\\\\history.db'.", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn0/history.db"}, "ro"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn0/history.db?mode=ro", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn0/history.db"}, "rwc"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn0/history.db?mode=rwc", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn1/history.db"}, "rw"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn1/history.db?mode=rw", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn1/history.db"}, "rwc"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn1/history.db?mode=rwc", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn2/history.db"}, "rwc"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_sqlite_uri_preserves_conn2/history.db?mode=rwc", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/记忆 #%.db"}, "rwc"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/%E8%AE%B0%E5%BF%86%20%23%25.db?mode=rwc", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/记忆 #%.db"}, "ro"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/%E8%AE%B0%E5%BF%86%20%23%25.db?mode=ro", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/记忆 #%.db"}, "rw"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/%E8%AE%B0%E5%BF%86%20%23%25.db?mode=rw", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/snapshot #%.db"}, "rw"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/snapshot%20%23%25.db?mode=rw", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/worker snapshot #%.db"}, "ro"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo0/worker%20snapshot%20%23%25.db?mode=ro", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": {"$bytes": [47, 116, 109, 112, 47, 112, 121, 116, 101, 115, 116, 45, 111, 102, 45, 97, 110, 116, 105, 103, 114, 97, 118, 105, 116, 121, 47, 112, 121, 116, 101, 115, 116, 45, 53, 47, 116, 101, 115, 116, 95, 104, 105, 115, 116, 111, 114, 121, 95, 99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 115, 95, 115, 117, 112, 112, 111, 49, 47, 104, 105, 115, 116, 111, 114, 121, 45, 255, 46, 100, 98]}}, "rwc"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo1/history-%FF.db?mode=rwc", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": {"$bytes": [47, 116, 109, 112, 47, 112, 121, 116, 101, 115, 116, 45, 111, 102, 45, 97, 110, 116, 105, 103, 114, 97, 118, 105, 116, 121, 47, 112, 121, 116, 101, 115, 116, 45, 53, 47, 116, 101, 115, 116, 95, 104, 105, 115, 116, 111, 114, 121, 95, 99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 115, 95, 115, 117, 112, 112, 111, 49, 47, 104, 105, 115, 116, 111, 114, 121, 45, 255, 46, 100, 98]}}, "ro"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo1/history-%FF.db?mode=ro", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": {"$bytes": [47, 116, 109, 112, 47, 112, 121, 116, 101, 115, 116, 45, 111, 102, 45, 97, 110, 116, 105, 103, 114, 97, 118, 105, 116, 121, 47, 112, 121, 116, 101, 115, 116, 45, 53, 47, 116, 101, 115, 116, 95, 104, 105, 115, 116, 111, 114, 121, 95, 99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 115, 95, 115, 117, 112, 112, 111, 49, 47, 104, 105, 115, 116, 111, 114, 121, 45, 255, 46, 100, 98]}}, "rw"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo1/history-%FF.db?mode=rw", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo1/snapshot #%.db"}, "rw"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo1/snapshot%20%23%25.db?mode=rw", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo1/worker snapshot #%.db"}, "ro"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_history_connections_suppo1/worker%20snapshot%20%23%25.db?mode=ro", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_history_maintenance_open_0/missing.db"}, "rw"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_history_maintenance_open_0/missing.db?mode=rw", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_standalone_recall_and_bac0/history #%.db"}, "rwc"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_standalone_recall_and_bac0/history%20%23%25.db?mode=rwc", "post": true}
+{"fn": "sqlite_uri", "args": [{"$path": "/tmp/pytest-of-antigravity/pytest-5/test_standalone_recall_and_bac0/snapshot.db"}, "ro"], "ok": "file:///tmp/pytest-of-antigravity/pytest-5/test_standalone_recall_and_bac0/snapshot.db?mode=ro", "post": true}

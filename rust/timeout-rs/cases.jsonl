@@ -1,0 +1,531 @@
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "straße"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000.0], "kwargs": {}, "ok": 1000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "NaN"}], "kwargs": {"field_name": "hello world"}, "error": "ValueError: 'hello world' must be a positive number (seconds), got nan", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": ""}, "error": "ValueError: '' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "{name} has {count} items"}, "error": "ValueError: '{name} has {count} items' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {"field_name": "aa..b"}, "error": "ValueError: 'aa..b' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "a😀b😀c"}, "error": "ValueError: 'a😀b😀c' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "trailing."}, "error": "ValueError: 'trailing.' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": ":"}, "error": "ValueError: ':' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10.0], "kwargs": {"field_name": "ab"}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740992.0], "kwargs": {"field_name": "hello world"}, "ok": 9007199254740992, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3], "kwargs": {"field_name": "emoji 👍🏽 mix"}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "ns:key.path"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "日本語のテキスト"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000.0], "kwargs": {"field_name": ":"}, "ok": 1000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2147483648], "kwargs": {"field_name": "hello world"}, "ok": 2147483648, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-Infinity"}], "kwargs": {"field_name": "é"}, "error": "ValueError: 'é' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "😀abc"}, "error": "ValueError: '😀abc' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {"field_name": "emoji 👍🏽 mixsrc/a/b.ts"}, "error": "ValueError: 'emoji 👍🏽 mixsrc/a/b.ts' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3], "kwargs": {}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": ""}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": "trailing."}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "NaN"}], "kwargs": {"field_name": "a"}, "error": "ValueError: 'a' must be a positive number (seconds), got nan", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1], "kwargs": {"field_name": "😀"}, "error": "ValueError: '😀' must be a positive number (seconds), got -1", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-2.5], "kwargs": {"field_name": "ns:key.path"}, "error": "ValueError: 'ns:key.path' must be a positive number (seconds), got -2.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": "İstanbulHello World"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000000.0], "kwargs": {}, "ok": 1000000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {"field_name": "emoji 👍🏽 mix"}, "error": "ValueError: 'emoji 👍🏽 mix' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.0], "kwargs": {"field_name": "  padded  "}, "error": "ValueError: '  padded  ' must be a positive number (seconds), got 0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2147483648.0], "kwargs": {"field_name": "  padded  "}, "ok": 2147483648, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2147483648.0], "kwargs": {"field_name": "é"}, "ok": 2147483648, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10], "kwargs": {}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740992.0], "kwargs": {"field_name": ".leadingkey_name-1"}, "ok": 9007199254740992, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000000.0], "kwargs": {"field_name": "Hello World"}, "ok": 1000000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10.0], "kwargs": {}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100], "kwargs": {}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.0], "kwargs": {"field_name": "abc"}, "error": "ValueError: 'abc' must be a positive number (seconds), got 0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-Infinity"}], "kwargs": {"field_name": "a:b:cabc"}, "error": "ValueError: 'a:b:cabc' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10.0], "kwargs": {"field_name": "helloline1\nline2"}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got -1", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000000.0], "kwargs": {"field_name": "key_name-1"}, "ok": 1000000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000000.0], "kwargs": {"field_name": "a:b:c"}, "ok": 1000000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {"field_name": "trailing."}, "error": "ValueError: 'trailing.' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-2.5], "kwargs": {"field_name": "src/a/b.ts"}, "error": "ValueError: 'src/a/b.ts' must be a positive number (seconds), got -2.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2147483648.0], "kwargs": {}, "ok": 2147483648, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "trailing."}, "error": "ValueError: 'trailing.' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "hello"}, "error": "ValueError: 'hello' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740992.0], "kwargs": {}, "ok": 9007199254740992, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "abc"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "./x/**/*.json"}, "error": "ValueError: './x/**/*.json' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1.0], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got -1.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740992.0], "kwargs": {"field_name": "ünïcödé"}, "ok": 9007199254740992, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-2.5], "kwargs": {"field_name": "a😀b😀c"}, "error": "ValueError: 'a😀b😀c' must be a positive number (seconds), got -2.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "NaN"}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got nan", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": "{name} has {count} items"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "line1\nline2"}, "error": "ValueError: 'line1\nline2' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.0], "kwargs": {"field_name": "😀"}, "error": "ValueError: '😀' must be a positive number (seconds), got 0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": "hello"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "tab\tseparatedline1\nline2"}, "error": "ValueError: 'tab\tseparatedline1\nline2' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "NaN"}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got nan", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-Infinity"}], "kwargs": {"field_name": "ΣΊΣΥΦΟΣ"}, "error": "ValueError: 'ΣΊΣΥΦΟΣ' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-2.5], "kwargs": {"field_name": "key_name-1"}, "error": "ValueError: 'key_name-1' must be a positive number (seconds), got -2.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000], "kwargs": {"field_name": "ab"}, "ok": 1000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3.0], "kwargs": {"field_name": "a.b.c"}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2147483648.0], "kwargs": {"field_name": "﻿bom"}, "ok": 2147483648, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3.0], "kwargs": {"field_name": "İstanbul"}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0], "kwargs": {"field_name": ".leading"}, "error": "ValueError: '.leading' must be a positive number (seconds), got 0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740992.0], "kwargs": {"field_name": "ab"}, "ok": 9007199254740992, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "ab"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "NaN"}], "kwargs": {"field_name": "  padded  "}, "error": "ValueError: '  padded  ' must be a positive number (seconds), got nan", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42], "kwargs": {}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "line1\nline2"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740992.0], "kwargs": {"field_name": "line1\nline2a.b.c"}, "ok": 9007199254740992, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740992.0], "kwargs": {"field_name": "Hello World"}, "ok": 9007199254740992, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000000.0], "kwargs": {"field_name": "﻿bomsrc/a/b.ts"}, "ok": 1000000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-Infinity"}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "a..b"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10], "kwargs": {"field_name": "trailing."}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": "Hello Worldtab\tseparated"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1.0], "kwargs": {"field_name": "abc"}, "error": "ValueError: 'abc' must be a positive number (seconds), got -1.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.0], "kwargs": {"field_name": "key_name-1"}, "error": "ValueError: 'key_name-1' must be a positive number (seconds), got 0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2147483648], "kwargs": {"field_name": "ünïcödéns:key.path"}, "ok": 2147483648, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": "line1\nline2"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1.0], "kwargs": {}, "ok": 1, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1], "kwargs": {"field_name": "hello"}, "ok": 1, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3.0], "kwargs": {"field_name": ""}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "line1\nline2ünïcödé"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3.0], "kwargs": {"field_name": "src/a/b.ts"}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10], "kwargs": {"field_name": "abtrailing."}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": ":"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1.0], "kwargs": {"field_name": "a.b.c"}, "error": "ValueError: 'a.b.c' must be a positive number (seconds), got -1.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": "hello world"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1], "kwargs": {"field_name": "hello world"}, "error": "ValueError: 'hello world' must be a positive number (seconds), got -1", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "﻿bom"}, "error": "ValueError: '﻿bom' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "  padded  a😀b😀c"}, "error": "ValueError: '  padded  a😀b😀c' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-Infinity"}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": "emoji 👍🏽 mix"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "src/a/b.ts"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1], "kwargs": {"field_name": "key_name-1"}, "ok": 1, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "tab\tseparated"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": "a:b:c"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3.0], "kwargs": {"field_name": "straßea"}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "NaN"}], "kwargs": {"field_name": "tab\tseparated"}, "error": "ValueError: 'tab\tseparated' must be a positive number (seconds), got nan", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10.0], "kwargs": {"field_name": "emoji 👍🏽 mix"}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3.0], "kwargs": {}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": ""}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000000], "kwargs": {"field_name": "﻿bom"}, "ok": 1000000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-2.5], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got -2.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1.0], "kwargs": {"field_name": ".leadingemoji 👍🏽 mix"}, "error": "ValueError: '.leadingemoji 👍🏽 mix' must be a positive number (seconds), got -1.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10.0], "kwargs": {"field_name": "a"}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1], "kwargs": {"field_name": "ünïcödé"}, "error": "ValueError: 'ünïcödé' must be a positive number (seconds), got -1", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-2.5], "kwargs": {"field_name": "line1\nline2"}, "error": "ValueError: 'line1\nline2' must be a positive number (seconds), got -2.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": "﻿bomHELLO"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-2.5], "kwargs": {"field_name": "  padded  Hello World"}, "error": "ValueError: '  padded  Hello World' must be a positive number (seconds), got -2.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-Infinity"}], "kwargs": {"field_name": "{name} has {count} items"}, "error": "ValueError: '{name} has {count} items' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.0], "kwargs": {"field_name": "{name} has {count} items"}, "error": "ValueError: '{name} has {count} items' must be a positive number (seconds), got 0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "a😀b😀c"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10.0], "kwargs": {"field_name": "ünïcödé"}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "NaN"}], "kwargs": {"field_name": "emoji 👍🏽 mix"}, "error": "ValueError: 'emoji 👍🏽 mix' must be a positive number (seconds), got nan", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.0], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1.0], "kwargs": {"field_name": "a:b:c"}, "error": "ValueError: 'a:b:c' must be a positive number (seconds), got -1.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "İstanbul"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {"field_name": "ns:key.path"}, "error": "ValueError: 'ns:key.path' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "hello world"}, "error": "ValueError: 'hello world' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "😀"}, "error": "ValueError: '😀' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "trailing."}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2], "kwargs": {"field_name": "İstanbul"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-2.5], "kwargs": {"field_name": "  padded  "}, "error": "ValueError: '  padded  ' must be a positive number (seconds), got -2.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-Infinity"}], "kwargs": {"field_name": "straße"}, "error": "ValueError: 'straße' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {"field_name": "ΣΊΣΥΦΟΣ"}, "error": "ValueError: 'ΣΊΣΥΦΟΣ' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "a..b"}, "error": "ValueError: 'a..b' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-Infinity"}], "kwargs": {"field_name": "abc"}, "error": "ValueError: 'abc' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "NaN"}], "kwargs": {"field_name": ".leading"}, "error": "ValueError: '.leading' must be a positive number (seconds), got nan", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "{name} has {count} itemsab"}, "error": "ValueError: '{name} has {count} itemsab' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2], "kwargs": {"field_name": "straße﻿bom"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-2.5], "kwargs": {"field_name": "a:b:c"}, "error": "ValueError: 'a:b:c' must be a positive number (seconds), got -2.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2147483648.0], "kwargs": {"field_name": "日本語のテキスト"}, "ok": 2147483648, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "line1\nline2"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {"field_name": "a..b"}, "error": "ValueError: 'a..b' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-Infinity"}], "kwargs": {"field_name": "hello"}, "error": "ValueError: 'hello' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10.0], "kwargs": {"field_name": ".leading"}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740992.0], "kwargs": {"field_name": "line1\nline2"}, "ok": 9007199254740992, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000000], "kwargs": {"field_name": "İstanbul"}, "ok": 1000000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "straße"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {"field_name": "abc"}, "error": "ValueError: 'abc' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10.0], "kwargs": {"field_name": "key_name-1ünïcödé"}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3], "kwargs": {"field_name": "﻿bomns:key.path"}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740992.0], "kwargs": {}, "ok": 9007199254740992, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2.0], "kwargs": {"field_name": "a😀b😀c"}, "ok": 2, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-Infinity"}], "kwargs": {"field_name": "﻿bom"}, "error": "ValueError: '﻿bom' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {"field_name": "é"}, "error": "ValueError: 'é' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "hello"}, "error": "ValueError: 'hello' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "a"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1.0], "kwargs": {"field_name": "tab\tseparated"}, "ok": 1, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2147483648], "kwargs": {"field_name": "./x/**/*.json"}, "ok": 2147483648, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "kwargs": {"field_name": "tab\tseparated"}, "error": "ValueError: 'tab\tseparated' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000.0], "kwargs": {"field_name": ":ΣΊΣΥΦΟΣ"}, "ok": 1000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-2.5], "kwargs": {"field_name": "./x/**/*.json"}, "error": "ValueError: './x/**/*.json' must be a positive number (seconds), got -2.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "😀"}, "error": "ValueError: '😀' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.0], "kwargs": {"field_name": "src/a/b.ts"}, "error": "ValueError: 'src/a/b.ts' must be a positive number (seconds), got 0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000.0], "kwargs": {"field_name": "a"}, "ok": 1000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "é"}, "error": "ValueError: 'é' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42], "kwargs": {"field_name": "emoji 👍🏽 mix"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [2147483648.0], "kwargs": {"field_name": "a.b.c"}, "ok": 2147483648, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "a:b:c"}, "error": "ValueError: 'a:b:c' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "é"}, "error": "ValueError: 'é' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-2.5], "kwargs": {"field_name": "hello﻿bom"}, "error": "ValueError: 'hello﻿bom' must be a positive number (seconds), got -2.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "straße"}, "error": "ValueError: 'straße' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10.0], "kwargs": {"field_name": "key_name-1"}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "a"}, "error": "ValueError: 'a' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3], "kwargs": {"field_name": "a😀b😀c"}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3.0], "kwargs": {"field_name": "hello world"}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1.0], "kwargs": {"field_name": "line1\nline2"}, "ok": 1, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "NaN"}], "kwargs": {"field_name": "ΣΊΣΥΦΟΣ"}, "error": "ValueError: 'ΣΊΣΥΦΟΣ' must be a positive number (seconds), got nan", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000000], "kwargs": {"field_name": "abns:key.path"}, "ok": 1000000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "Hello World.leading"}, "error": "ValueError: 'Hello World.leading' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1.0], "kwargs": {"field_name": "src/a/b.ts"}, "error": "ValueError: 'src/a/b.ts' must be a positive number (seconds), got -1.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42], "kwargs": {"field_name": "ΣΊΣΥΦΟΣ"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000.0], "kwargs": {"field_name": "a:b:c"}, "ok": 1000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "a"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "kwargs": {"field_name": "ns:key.path"}, "error": "ValueError: 'ns:key.path' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000000], "kwargs": {"field_name": "a.b.cΣΊΣΥΦΟΣ"}, "ok": 1000000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "NaN"}], "kwargs": {"field_name": "ab"}, "error": "ValueError: 'ab' must be a positive number (seconds), got nan", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42.0], "kwargs": {"field_name": "﻿bom"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "kwargs": {"field_name": "a.b.c"}, "error": "ValueError: 'a.b.c' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [42], "kwargs": {"field_name": "a:b:c"}, "ok": 42, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [10.0], "kwargs": {"field_name": "ΣΊΣΥΦΟΣ"}, "ok": 10, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1.0], "kwargs": {"field_name": "trailing."}, "ok": 1, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740992.0], "kwargs": {"field_name": "trailing."}, "ok": 9007199254740992, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1], "kwargs": {}, "ok": 1, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740992.0], "kwargs": {"field_name": "straße"}, "ok": 9007199254740992, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3.0], "kwargs": {"field_name": "a.b.cns:key.path"}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1000000.0], "kwargs": {"field_name": "a:b:ctrailing."}, "ok": 1000000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3], "kwargs": {"field_name": "trailing."}, "ok": 3, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-7.5], "kwargs": {"field_name": "straße"}, "error": "ValueError: 'straße' must be a positive number (seconds), got -7.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.1], "kwargs": {"field_name": "straße"}, "error": "ValueError: 'straße' must be a positive number (seconds), got 0.1", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.30000000000000004], "kwargs": {"field_name": "straße"}, "error": "ValueError: 'straße' must be a positive number (seconds), got 0.30000000000000004", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1e+21], "kwargs": {"field_name": "straße"}, "ok": {"$int": "1000000000000000000000"}, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1e-07], "kwargs": {"field_name": "straße"}, "error": "ValueError: 'straße' must be a positive number (seconds), got 1e-07", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [5e-324], "kwargs": {"field_name": "straße"}, "error": "ValueError: 'straße' must be a positive number (seconds), got 5e-324", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1.7976931348623157e+308], "kwargs": {"field_name": "straße"}, "ok": {"$int": "179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368"}, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100], "kwargs": {"field_name": "héllo wörld"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "👍🏽 thumbs"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "日本語"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "é"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100], "kwargs": {"field_name": "ılık ırmak"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "👨‍👩‍👧 family"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "a b"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "ΣΊΣΥΦΟΣ"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100], "kwargs": {"field_name": "a😀b"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "﻿bom"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "a²b x½ y①"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "aⅠb Ⅻ"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100], "kwargs": {"field_name": "a𐐀b 𝐀bc"}, "ok": 100, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [100.0], "kwargs": {"field_name": "कि ٣٤"}, "ok": 100, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "İstanbul", "default_seconds": 100}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"field_name": "a😀b😀c😀"}, "error": "ValueError: 'a😀b😀c😀' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "{name} has {count} items", "default_seconds": 1}, "error": "ValueError: '{name} has {count} items' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"default_seconds": 2}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "a", "default_seconds": 255}, "error": "ValueError: 'a' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "a", "default_seconds": 2}, "error": "ValueError: 'a' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "a.b.c", "default_seconds": -2147483648}, "error": "ValueError: 'a.b.c' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"default_seconds": -1}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"default_seconds": 42}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"default_seconds": 0}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "key_name-1trailing.", "default_seconds": 100}, "error": "ValueError: 'key_name-1trailing.' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"field_name": "./x/**/*.json"}, "error": "ValueError: './x/**/*.json' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "emoji 👍🏽 mix", "default_seconds": -1}, "error": "ValueError: 'emoji 👍🏽 mix' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"field_name": "line1\nline2"}, "error": "ValueError: 'line1\nline2' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"field_name": "tab\tseparateda", "default_seconds": 7}, "error": "ValueError: 'tab\tseparateda' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"default_seconds": 0}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "﻿bom", "default_seconds": 2147483647}, "error": "ValueError: '﻿bom' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "tab\tseparatedstraße"}, "error": "ValueError: 'tab\tseparatedstraße' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": "İstanbul"}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "a..b", "default_seconds": -1}, "error": "ValueError: 'a..b' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["B\tSEPARATED"], "kwargs": {"field_name": "a..btab\tseparated"}, "error": "ValueError: 'a..btab\tseparated' must be a positive number (seconds), got 'B\\tSEPARATED'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"field_name": "HELLO", "default_seconds": 2147483647}, "error": "ValueError: 'HELLO' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"field_name": "  padded  ", "default_seconds": -2147483648}, "error": "ValueError: '  padded  ' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"default_seconds": 1}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"default_seconds": 1}, "error": "ValueError: 'timeout' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"default_seconds": 42}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"default_seconds": 2147483647}, "error": "ValueError: 'timeout' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"field_name": "a.b.c", "default_seconds": 255}, "error": "ValueError: 'a.b.c' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "a😀b😀c", "default_seconds": 7}, "error": "ValueError: 'a😀b😀c' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "ΣΊΣΥΦΟΣhello world", "default_seconds": 255}, "error": "ValueError: 'ΣΊΣΥΦΟΣhello world' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"default_seconds": 2147483647}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"default_seconds": 42}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"field_name": "abc"}, "error": "ValueError: 'abc' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "Hello World", "default_seconds": 100}, "error": "ValueError: 'Hello World' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": "﻿bomünïcödé"}, "error": "ValueError: '﻿bomünïcödé' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"default_seconds": 2}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "😀", "default_seconds": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "a:b:c"}, "error": "ValueError: 'a:b:c' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"default_seconds": 255}, "ok": 255, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "emoji 👍🏽 mixline1\nline2", "default_seconds": 255}, "error": "ValueError: 'emoji 👍🏽 mixline1\nline2' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "trailing.", "default_seconds": 2147483647}, "error": "ValueError: 'trailing.' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "ΣΊΣΥΦΟΣ", "default_seconds": 2147483647}, "error": "ValueError: 'ΣΊΣΥΦΟΣ' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "😀", "default_seconds": 42}, "error": "ValueError: '😀' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "日本語のテキスト", "default_seconds": 255}, "error": "ValueError: '日本語のテキスト' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "é﻿bom"}, "error": "ValueError: 'é﻿bom' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": ":", "default_seconds": -100}, "error": "ValueError: ':' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "Hello World", "default_seconds": 255}, "ok": 255, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": "日本語のテキスト", "default_seconds": 255}, "error": "ValueError: '日本語のテキスト' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"field_name": "ab", "default_seconds": -2147483648}, "error": "ValueError: 'ab' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "{name} has {count} items", "default_seconds": 9223372036854775807}, "error": "ValueError: '{name} has {count} items' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"field_name": "a:b:chello", "default_seconds": 2}, "error": "ValueError: 'a:b:chello' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"default_seconds": 1}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"default_seconds": 42}, "error": "ValueError: 'timeout' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "日本語のテキスト", "default_seconds": -100}, "error": "ValueError: '日本語のテキスト' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"field_name": "  padded  ", "default_seconds": 255}, "error": "ValueError: '  padded  ' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "  padded  straße", "default_seconds": -2147483648}, "error": "ValueError: '  padded  straße' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"field_name": "{name} has {count} items"}, "error": "ValueError: '{name} has {count} items' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"default_seconds": 2}, "error": "ValueError: 'timeout' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": ":", "default_seconds": -2147483648}, "error": "ValueError: ':' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "aİstanbul", "default_seconds": -2147483648}, "error": "ValueError: 'aİstanbul' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"default_seconds": 0}, "error": "ValueError: 'timeout' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"default_seconds": -2147483648}, "error": "ValueError: 'timeout' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "Hello World", "default_seconds": 1}, "ok": 1, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"field_name": "é", "default_seconds": -1}, "error": "ValueError: 'é' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "a.b.c", "default_seconds": 2147483647}, "error": "ValueError: 'a.b.c' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "ab"}, "ok": 3600, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"field_name": "  padded  ", "default_seconds": 2}, "error": "ValueError: '  padded  ' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"default_seconds": 9223372036854775807}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "./x/**/*.json", "default_seconds": 2147483647}, "error": "ValueError: './x/**/*.json' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"field_name": "a.b.c", "default_seconds": -1}, "error": "ValueError: 'a.b.c' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "  padded  ", "default_seconds": 2}, "error": "ValueError: '  padded  ' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"default_seconds": 2147483647}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "hello", "default_seconds": 1}, "error": "ValueError: 'hello' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "hello", "default_seconds": 9223372036854775807}, "error": "ValueError: 'hello' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "hello world", "default_seconds": 7}, "error": "ValueError: 'hello world' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "straßea..b", "default_seconds": 42}, "error": "ValueError: 'straßea..b' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"default_seconds": 100}, "error": "ValueError: 'timeout' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"field_name": "  padded  line1\nline2", "default_seconds": 2}, "error": "ValueError: '  padded  line1\nline2' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"field_name": "{name} has {count} items😀", "default_seconds": 255}, "error": "ValueError: '{name} has {count} items😀' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"default_seconds": 9223372036854775807}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "a", "default_seconds": -1}, "ok": -1, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "src/a/b.ts", "default_seconds": 42}, "ok": 42, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"field_name": "abc"}, "error": "ValueError: 'abc' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "a:b:c", "default_seconds": 1}, "error": "ValueError: 'a:b:c' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": "ünïcödé", "default_seconds": 100}, "error": "ValueError: 'ünïcödé' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["padd"], "kwargs": {"field_name": "  padded  ", "default_seconds": 2}, "error": "ValueError: '  padded  ' must be a positive number (seconds), got 'padd'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"field_name": "ΣΊΣΥΦΟΣ", "default_seconds": 2147483647}, "error": "ValueError: 'ΣΊΣΥΦΟΣ' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "tab\tseparated", "default_seconds": -2147483648}, "error": "ValueError: 'tab\tseparated' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": "trailing.", "default_seconds": 9223372036854775807}, "error": "ValueError: 'trailing.' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"field_name": "ab", "default_seconds": 9223372036854775807}, "error": "ValueError: 'ab' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": "abc", "default_seconds": 7}, "error": "ValueError: 'abc' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "./x/**/*.json"}, "error": "ValueError: './x/**/*.json' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"field_name": "a..b", "default_seconds": 255}, "error": "ValueError: 'a..b' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "İstanbul", "default_seconds": 9223372036854775807}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"field_name": "ns:key.path"}, "error": "ValueError: 'ns:key.path' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "éa:b:c", "default_seconds": -2147483648}, "error": "ValueError: 'éa:b:c' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "  padded  hello world"}, "ok": 3600, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"default_seconds": 7}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "key_name-1tab\tseparated"}, "ok": 3600, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "a", "default_seconds": 100}, "ok": 100, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["AILI"], "kwargs": {"field_name": "trailing.", "default_seconds": 1}, "error": "ValueError: 'trailing.' must be a positive number (seconds), got 'AILI'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "line1\nline2"}, "error": "ValueError: 'line1\nline2' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "trailing.", "default_seconds": 1}, "ok": 1, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "ns:key.path", "default_seconds": 2147483647}, "error": "ValueError: 'ns:key.path' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": "hello world"}, "error": "ValueError: 'hello world' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"default_seconds": -1}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["C"], "kwargs": {"field_name": "a😀b😀c"}, "error": "ValueError: 'a😀b😀c' must be a positive number (seconds), got 'C'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "é", "default_seconds": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "﻿bom", "default_seconds": -100}, "ok": -100, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"field_name": "x"}, "error": "ValueError: 'x' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"default_seconds": -100}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "😀"}, "error": "ValueError: '😀' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "ünïcödé"}, "error": "ValueError: 'ünïcödé' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "ΣΊΣΥΦΟΣ  padded  ", "default_seconds": 7}, "error": "ValueError: 'ΣΊΣΥΦΟΣ  padded  ' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": "./x/**/*.json", "default_seconds": 0}, "error": "ValueError: './x/**/*.json' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "straßeHello World", "default_seconds": 2}, "error": "ValueError: 'straßeHello World' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "a..b", "default_seconds": -1}, "error": "ValueError: 'a..b' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "a😀b😀c", "default_seconds": 2}, "error": "ValueError: 'a😀b😀c' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "", "default_seconds": 255}, "error": "ValueError: '' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "hello world", "default_seconds": -2147483648}, "error": "ValueError: 'hello world' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"default_seconds": -2147483648}, "error": "ValueError: 'timeout' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "a😀b😀c", "default_seconds": 2}, "error": "ValueError: 'a😀b😀c' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["﻿bom"], "kwargs": {"field_name": "﻿bom"}, "error": "ValueError: '﻿bom' must be a positive number (seconds), got '\\ufeffbom'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "ns:key.path", "default_seconds": -100}, "error": "ValueError: 'ns:key.path' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"field_name": ".leadinga", "default_seconds": -100}, "error": "ValueError: '.leadinga' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "a😀b😀c", "default_seconds": 9223372036854775807}, "error": "ValueError: 'a😀b😀c' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "line1\nline2", "default_seconds": 42}, "error": "ValueError: 'line1\nline2' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "trailing.a..b"}, "error": "ValueError: 'trailing.a..b' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "é", "default_seconds": -2147483648}, "error": "ValueError: 'é' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"default_seconds": -1}, "error": "ValueError: 'timeout' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"field_name": "a:b:c", "default_seconds": -2147483648}, "error": "ValueError: 'a:b:c' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "a.b.c", "default_seconds": 100}, "error": "ValueError: 'a.b.c' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "line1\nline2", "default_seconds": 1}, "error": "ValueError: 'line1\nline2' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "é﻿bom", "default_seconds": 2147483647}, "error": "ValueError: 'é﻿bom' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"default_seconds": -100}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "abc", "default_seconds": 100}, "ok": 100, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"default_seconds": 255}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "line1\nline2", "default_seconds": 9223372036854775807}, "error": "ValueError: 'line1\nline2' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "﻿bom.leading"}, "ok": 3600, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "İstanbul", "default_seconds": 1}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "İstanbul", "default_seconds": 2}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "😀", "default_seconds": 2}, "error": "ValueError: '😀' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {"field_name": "İstanbul", "default_seconds": -100}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "ünïcödé"}, "ok": 3600, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "emoji 👍🏽 mix", "default_seconds": -100}, "error": "ValueError: 'emoji 👍🏽 mix' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "trailing.", "default_seconds": 255}, "error": "ValueError: 'trailing.' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"default_seconds": -100}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "", "default_seconds": 1}, "ok": 1, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": "Hello World", "default_seconds": 2147483647}, "error": "ValueError: 'Hello World' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "HELLO", "default_seconds": 9223372036854775807}, "error": "ValueError: 'HELLO' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"default_seconds": 42}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": "line1\nline2./x/**/*.json", "default_seconds": 255}, "error": "ValueError: 'line1\nline2./x/**/*.json' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "straße", "default_seconds": -1}, "error": "ValueError: 'straße' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "Hello World", "default_seconds": 9223372036854775807}, "ok": {"$int": "9223372036854775807"}, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "src/a/b.ts", "default_seconds": 9223372036854775807}, "error": "ValueError: 'src/a/b.ts' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "a😀b😀c"}, "error": "ValueError: 'a😀b😀c' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": ":", "default_seconds": 2}, "ok": 2, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "a:", "default_seconds": 0}, "error": "ValueError: 'a:' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"default_seconds": 9223372036854775807}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "emoji 👍🏽 mix", "default_seconds": -2147483648}, "error": "ValueError: 'emoji 👍🏽 mix' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"field_name": "", "default_seconds": 0}, "error": "ValueError: '' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "a..bİstanbul"}, "error": "ValueError: 'a..bİstanbul' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "﻿bom", "default_seconds": 255}, "ok": 255, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "a..b", "default_seconds": 100}, "error": "ValueError: 'a..b' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "hello", "default_seconds": -100}, "error": "ValueError: 'hello' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": ".leadinga😀b😀c", "default_seconds": -1}, "error": "ValueError: '.leadinga😀b😀c' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "  padded  ", "default_seconds": 100}, "error": "ValueError: '  padded  ' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "日本語のテキスト日本語のテキスト", "default_seconds": 100}, "error": "ValueError: '日本語のテキスト日本語のテキスト' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "trailing.", "default_seconds": -2147483648}, "ok": -2147483648, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {"field_name": "hello"}, "error": "ValueError: 'hello' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"default_seconds": 9223372036854775807}, "error": "ValueError: 'timeout' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"default_seconds": 255}, "error": "ValueError: 'timeout' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "hello"}, "error": "ValueError: 'hello' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "﻿bomé", "default_seconds": -100}, "error": "ValueError: '﻿bomé' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"default_seconds": 2}, "error": "ValueError: 'timeout' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"field_name": "ünïcödé"}, "ok": 3600, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": "a:b:c", "default_seconds": 9223372036854775807}, "error": "ValueError: 'a:b:c' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {}, "ok": 3600, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["x"], "kwargs": {}, "error": "ValueError: 'timeout' must be a positive number (seconds), got 'x'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "HELLOa.b.c", "default_seconds": -2147483648}, "error": "ValueError: 'HELLOa.b.c' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"field_name": ":"}, "error": "ValueError: ':' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": {"b": "c"}}], "kwargs": {"default_seconds": 2147483647}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {'a': {'b': 'c'}}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"default_seconds": 100}, "ok": 100, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "kwargs": {"field_name": "a..b", "default_seconds": 0}, "error": "ValueError: 'a..b' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"field_name": "😀", "default_seconds": -2147483648}, "error": "ValueError: '😀' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "emoji 👍🏽 mix", "default_seconds": 255}, "error": "ValueError: 'emoji 👍🏽 mix' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [["a", 1]], "kwargs": {"field_name": "  padded  ΣΊΣΥΦΟΣ", "default_seconds": 42}, "error": "ValueError: '  padded  ΣΊΣΥΦΟΣ' must be a positive number (seconds), got ['a', 1]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "kwargs": {"field_name": "line1\nline2"}, "error": "ValueError: 'line1\nline2' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "kwargs": {"field_name": "İstanbul", "default_seconds": 100}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'zebra': 1, 'apple': 2, '10': 3, '2': 4, 'é': 5, 'Apple': 6}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "kwargs": {"field_name": "İstanbul", "default_seconds": 100}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'n': 9007199254740993, 'f': 1e+21, 't': 0.1, 'neg': -7}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[3, 1, 2]], "kwargs": {"field_name": "İstanbul", "default_seconds": 100}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got [3, 1, 2]", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "kwargs": {"field_name": "İstanbul", "default_seconds": 100}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"default_seconds": 100}, "error": "ValueError: 'timeout' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "héllo wörld", "default_seconds": 100}, "error": "ValueError: 'héllo wörld' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "👍🏽 thumbs", "default_seconds": 100}, "error": "ValueError: '👍🏽 thumbs' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "日本語", "default_seconds": 100}, "error": "ValueError: '日本語' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "", "default_seconds": 100}, "error": "ValueError: '' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "é", "default_seconds": 100}, "error": "ValueError: 'é' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "straße", "default_seconds": 100}, "error": "ValueError: 'straße' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "ılık ırmak", "default_seconds": 100}, "error": "ValueError: 'ılık ırmak' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "👨‍👩‍👧 family", "default_seconds": 100}, "error": "ValueError: '👨‍👩‍👧 family' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "a b", "default_seconds": 100}, "error": "ValueError: 'a b' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "ΣΊΣΥΦΟΣ", "default_seconds": 100}, "error": "ValueError: 'ΣΊΣΥΦΟΣ' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "a😀b", "default_seconds": 100}, "error": "ValueError: 'a😀b' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "﻿bom", "default_seconds": 100}, "error": "ValueError: '﻿bom' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "a²b x½ y①", "default_seconds": 100}, "error": "ValueError: 'a²b x½ y①' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "aⅠb Ⅻ", "default_seconds": 100}, "error": "ValueError: 'aⅠb Ⅻ' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "a𐐀b 𝐀bc", "default_seconds": 100}, "error": "ValueError: 'a𐐀b 𝐀bc' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "कि ٣٤", "default_seconds": 100}, "error": "ValueError: 'कि ٣٤' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "İstanbul"}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "İstanbul", "default_seconds": -7}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "İstanbul", "default_seconds": -1}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "İstanbul", "default_seconds": 0}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "İstanbul", "default_seconds": 2147483648}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "İstanbul", "default_seconds": -2147483649}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "İstanbul", "default_seconds": 9007199254740993}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "İstanbul", "default_seconds": 9223372036854775807}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"a": "b"}], "kwargs": {"field_name": "İstanbul", "default_seconds": -9223372036854775808}, "error": "ValueError: 'İstanbul' must be a positive number (seconds), got {'a': 'b'}", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1], "ok": 1, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [1], "ok": 1, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [30], "ok": 30, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [30], "ok": 30, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [3600], "ok": 3600, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [3600], "ok": 3600, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [9007199254740993], "ok": {"$int": "9007199254740993"}, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [9007199254740993], "ok": {"$int": "9007199254740993"}, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$int": "1000000000000000000000000000000"}], "ok": {"$int": "1000000000000000000000000000000"}, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"$int": "1000000000000000000000000000000"}], "ok": {"$int": "1000000000000000000000000000000"}, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$int": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"}], "error": "ValueError: 'timeout' must be a positive number (seconds), got 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"$int": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"}], "error": "ValueError: 'timeout' must be a positive number (seconds), got 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0], "error": "ValueError: 'timeout' must be a positive number (seconds), got 0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0], "error": "ValueError: 'timeout' must be a positive number (seconds), got 0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1], "error": "ValueError: 'timeout' must be a positive number (seconds), got -1", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [-1], "error": "ValueError: 'timeout' must be a positive number (seconds), got -1", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-0.5], "error": "ValueError: 'timeout' must be a positive number (seconds), got -0.5", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [-0.5], "error": "ValueError: 'timeout' must be a positive number (seconds), got -0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.5], "error": "ValueError: 'timeout' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0.5], "error": "ValueError: 'timeout' must be a positive number (seconds), got 0.5", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [0.999], "error": "ValueError: 'timeout' must be a positive number (seconds), got 0.999", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [0.999], "error": "ValueError: 'timeout' must be a positive number (seconds), got 0.999", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1.0], "ok": 1, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [1.0], "ok": 1, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1.9], "ok": 1, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [1.9], "ok": 1, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [60.25], "ok": 60, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [60.25], "ok": 60, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [1e+20], "ok": {"$int": "100000000000000000000"}, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [1e+20], "ok": {"$int": "100000000000000000000"}, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "NaN"}], "error": "ValueError: 'timeout' must be a positive number (seconds), got nan", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"$num": "NaN"}], "error": "ValueError: 'timeout' must be a positive number (seconds), got nan", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "Infinity"}], "error": "ValueError: 'timeout' must be a positive number (seconds), got inf", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"$num": "Infinity"}], "error": "ValueError: 'timeout' must be a positive number (seconds), got inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-Infinity"}], "error": "ValueError: 'timeout' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"$num": "-Infinity"}], "error": "ValueError: 'timeout' must be a positive number (seconds), got -inf", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{"$num": "-0"}], "error": "ValueError: 'timeout' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{"$num": "-0"}], "error": "ValueError: 'timeout' must be a positive number (seconds), got -0.0", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [true], "error": "ValueError: 'timeout' must be a positive number (seconds), got True", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [true], "error": "ValueError: 'timeout' must be a positive number (seconds), got True", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [false], "error": "ValueError: 'timeout' must be a positive number (seconds), got False", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [false], "error": "ValueError: 'timeout' must be a positive number (seconds), got False", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [null], "error": "ValueError: 'timeout' must be a positive number (seconds), got None", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "ok": 3600, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [""], "error": "ValueError: 'timeout' must be a positive number (seconds), got ''", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [""], "error": "ValueError: 'timeout' must be a positive number (seconds), got ''", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": ["   "], "error": "ValueError: 'timeout' must be a positive number (seconds), got '   '", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["   "], "error": "ValueError: 'timeout' must be a positive number (seconds), got '   '", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": ["1"], "ok": 1, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["1"], "ok": 1, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [" 45 "], "ok": 45, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [" 45 "], "ok": 45, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": ["12.9"], "ok": 12, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["12.9"], "ok": 12, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": ["0.9"], "error": "ValueError: 'timeout' must be a positive number (seconds), got '0.9'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["0.9"], "error": "ValueError: 'timeout' must be a positive number (seconds), got '0.9'", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": ["0"], "error": "ValueError: 'timeout' must be a positive number (seconds), got '0'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["0"], "error": "ValueError: 'timeout' must be a positive number (seconds), got '0'", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": ["-5"], "error": "ValueError: 'timeout' must be a positive number (seconds), got '-5'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["-5"], "error": "ValueError: 'timeout' must be a positive number (seconds), got '-5'", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": ["1_000"], "ok": 1000, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["1_000"], "ok": 1000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": ["1e3"], "ok": 1000, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["1e3"], "ok": 1000, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": ["inf"], "error": "ValueError: 'timeout' must be a positive number (seconds), got 'inf'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["inf"], "error": "ValueError: 'timeout' must be a positive number (seconds), got 'inf'", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": ["nan"], "error": "ValueError: 'timeout' must be a positive number (seconds), got 'nan'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["nan"], "error": "ValueError: 'timeout' must be a positive number (seconds), got 'nan'", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": ["abc"], "error": "ValueError: 'timeout' must be a positive number (seconds), got 'abc'", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["abc"], "error": "ValueError: 'timeout' must be a positive number (seconds), got 'abc'", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [[]], "error": "ValueError: 'timeout' must be a positive number (seconds), got []", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [[]], "error": "ValueError: 'timeout' must be a positive number (seconds), got []", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [{}], "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [{}], "error": "ValueError: 'timeout' must be a positive number (seconds), got {}", "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [15], "kwargs": {"field_name": "task_timeout"}, "ok": 15, "post": true}
+{"fn": "parse_positive_timeout_seconds", "args": [-1], "kwargs": {"field_name": "task_timeout"}, "error": "ValueError: 'task_timeout' must be a positive number (seconds), got -1", "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"default_seconds": 120}, "ok": 120, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"default_seconds": "600"}, "ok": 600, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": [null], "kwargs": {"default_seconds": 0}, "ok": 0, "post": true}
+{"fn": "resolve_stream_task_timeout", "args": ["42"], "kwargs": {"field_name": "budget", "default_seconds": 99}, "ok": 42, "post": true}

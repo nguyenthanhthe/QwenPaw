@@ -1,0 +1,27 @@
+{
+  "unit": "src/qwenpaw/channel_protocol/identifiers.py",
+  "files": 3,
+  "fingerprint": "952cd8794ea7c418",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true
+  },
+  "cases": 935,
+  "cases_hash": "ad498be38561ed7e",
+  "coverage": {
+    "lines": 40,
+    "reached": 36,
+    "files": [
+      {
+        "file": "src/qwenpaw/channel_protocol/identifiers.py",
+        "lines": 40,
+        "reached": 36,
+        "missed": "46-49"
+      }
+    ]
+  },
+  "generated": 936,
+  "dropped": 0,
+  "inapplicable": 0
+}
