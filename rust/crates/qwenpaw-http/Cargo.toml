@@ -1,0 +1,60 @@
+[package]
+name = "qwenpaw-http"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-Rust Axum HTTP/WebSocket/SSE control plane, 6-layer middleware stack, Pydantic-compatible extractors/errors, and SPA static serving for QwenPaw"
+
+[dependencies]
+async-trait = "0.1"
+axum = { version = "0.8", features = ["ws", "multipart"] }
+bytes = "1"
+chrono = { version = "0.4", features = ["serde"] }
+flate2 = "1"
+futures-core = "0.3"
+futures-util = "0.3"
+hex = "0.4"
+hmac = "0.12"
+http = "1"
+http-body-util = "0.1"
+indexmap = { version = "2", features = ["serde"] }
+mime_guess = "2"
+qwenpaw-agent = { path = "../qwenpaw-agent" }
+qwenpaw-browser = { path = "../qwenpaw-browser" }
+qwenpaw-channels = { path = "../qwenpaw-channels" }
+qwenpaw-config = { path = "../qwenpaw-config" }
+qwenpaw-hub = { path = "../qwenpaw-hub" }
+qwenpaw-memory = { path = "../qwenpaw-memory" }
+qwenpaw-providers = { path = "../qwenpaw-providers" }
+qwenpaw-sandbox = { path = "../qwenpaw-sandbox" }
+qwenpaw-scheduler = { path = "../qwenpaw-scheduler" }
+qwenpaw-security = { path = "../qwenpaw-security" }
+qwenpaw-skills-mcp = { path = "../qwenpaw-skills-mcp" }
+qwenpaw-storage = { path = "../qwenpaw-storage" }
+qwenpaw-tools = { path = "../qwenpaw-tools" }
+qwenpaw-types = { path = "../qwenpaw-types" }
+qwenpaw-utils = { path = "../qwenpaw-utils" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-stream = "0.1"
+tokio-util = "0.7"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "fs"] }
+url = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[dev-dependencies]
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

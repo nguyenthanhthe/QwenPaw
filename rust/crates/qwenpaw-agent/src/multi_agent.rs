@@ -140,18 +140,18 @@ pub fn read_profile_description(workspace_dir: &Path) -> String {
     }
 }
 
-fn initialize_workspace_skeleton(
-    workspace_dir: &Path,
-    language: &str,
-    md_template_id: Option<&str>,
-) -> Result<()> {
+/// Default agent description matching `src/qwenpaw/app/migration.py::_do_migrate_legacy_workspace`.
+pub const DEFAULT_AGENT_MIGRATED_DESCRIPTION: &str =
+    "Default QwenPaw agent (migrated from legacy config)";
+
+/// Built-in QA agent description matching `src/qwenpaw/agents/templates.py::QA_TEMPLATE_DESCRIPTION`.
+pub const QA_TEMPLATE_DESCRIPTION: &str = "Builtin Q&A helper for QwenPaw setup, local config under QWENPAW_WORKING_DIR, and documentation. Prefer reading files before answering; use absolute paths for code outside this workspace.";
+
+fn initialize_workspace_dirs_and_json(workspace_dir: &Path) -> Result<()> {
     fs::create_dir_all(workspace_dir)?;
     fs::create_dir_all(workspace_dir.join("sessions"))?;
     fs::create_dir_all(workspace_dir.join("memory"))?;
     fs::create_dir_all(workspace_dir.join("skills"))?;
-
-    copy_workspace_md_files(language, workspace_dir, md_template_id, true)?;
-    ensure_workspace_md_file(workspace_dir, language, "HEARTBEAT.md")?;
 
     let jobs_file = workspace_dir.join("jobs.json");
     if !jobs_file.exists() {
@@ -161,6 +161,17 @@ fn initialize_workspace_skeleton(
     if !chats_file.exists() {
         fs::write(&chats_file, "{\n  \"version\": 1,\n  \"chats\": []\n}\n")?;
     }
+    Ok(())
+}
+
+fn initialize_workspace_skeleton(
+    workspace_dir: &Path,
+    language: &str,
+    md_template_id: Option<&str>,
+) -> Result<()> {
+    initialize_workspace_dirs_and_json(workspace_dir)?;
+    copy_workspace_md_files(language, workspace_dir, md_template_id, true)?;
+    ensure_workspace_md_file(workspace_dir, language, "HEARTBEAT.md")?;
     Ok(())
 }
 
@@ -253,16 +264,26 @@ impl MultiAgentManager {
     }
 
     /// Ensure the `"default"` agent profile and workspace exist on disk.
+    ///
+    /// Mirrors `migration.py::_do_ensure_default_agent` / `_do_migrate_legacy_workspace`:
+    /// creates `workspaces/default/` with `sessions/`, `memory/`, `skills/`, `jobs.json`,
+    /// `chats.json`, and `agent.json`, without seeding `.md` skeleton files.
     pub fn ensure_default_agent(&self) -> Result<AgentProfileRef> {
         let default_ws = self.root_working_dir.join("workspaces/default");
         self.config_store.mutate_config(|cfg| {
             if let Some(existing) = cfg.agents.profiles.get("default") {
+                if !existing.workspace_dir.trim().is_empty() {
+                    initialize_workspace_dirs_and_json(Path::new(&existing.workspace_dir))?;
+                }
                 return Ok(existing.clone());
             }
-            let lang = normalize_agent_language(&cfg.agents.language);
-            initialize_workspace_skeleton(&default_ws, lang, None)?;
-            let profile_cfg =
+            initialize_workspace_dirs_and_json(&default_ws)?;
+            let mut profile_cfg =
                 build_fallback_agent_profile_config("default", &default_ws.to_string_lossy());
+            profile_cfg.description = DEFAULT_AGENT_MIGRATED_DESCRIPTION.to_string();
+            if !cfg.agents.language.trim().is_empty() {
+                profile_cfg.language = normalize_agent_language(&cfg.agents.language).to_string();
+            }
             self.config_store
                 .save_agent_config(&default_ws, &profile_cfg)?;
             let agent_ref = AgentProfileRef {
@@ -274,6 +295,9 @@ impl MultiAgentManager {
             cfg.agents
                 .profiles
                 .insert("default".to_string(), agent_ref.clone());
+            if cfg.agents.active_agent.trim().is_empty() {
+                cfg.agents.active_agent = "default".to_string();
+            }
             cfg.agents.agent_order = group_agent_order(cfg, &normalized_agent_order(cfg));
             Ok(agent_ref)
         })
@@ -300,6 +324,7 @@ impl MultiAgentManager {
                 BUILTIN_QA_AGENT_NAME,
                 qa_ws.to_string_lossy(),
             );
+            profile_cfg.description = QA_TEMPLATE_DESCRIPTION.to_string();
             profile_cfg.language = lang.to_string();
             profile_cfg.template_id = Some("qa".to_string());
             self.config_store.save_agent_config(&qa_ws, &profile_cfg)?;
@@ -1271,9 +1296,25 @@ mod tests {
         let def_ref = mgr.ensure_default_agent().unwrap();
         assert_eq!(def_ref.id, "default");
         assert!(def_ref.pinned);
+        let def_ws = PathBuf::from(&def_ref.workspace_dir);
+        assert!(def_ws.join("sessions").is_dir());
+        assert!(def_ws.join("memory").is_dir());
+        assert!(def_ws.join("skills").is_dir());
+        assert!(def_ws.join("jobs.json").is_file());
+        assert!(def_ws.join("chats.json").is_file());
+        assert!(!def_ws.join("AGENTS.md").exists());
+        assert!(!def_ws.join("PROFILE.md").exists());
+        assert!(!def_ws.join("SOUL.md").exists());
+        assert!(!def_ws.join("HEARTBEAT.md").exists());
+        let initial_list = mgr.list_agents_summary().unwrap();
+        assert_eq!(initial_list.agents.len(), 1);
+        assert_eq!(
+            initial_list.agents[0].description,
+            "Default QwenPaw agent (migrated from legacy config)"
+        );
 
         fs::write(
-            PathBuf::from(&def_ref.workspace_dir).join("PROFILE.md"),
+            def_ws.join("PROFILE.md"),
             "## Identity\n- Name: Paw\n- Role: Core Helper\n\n## User Profile\nIgnore me\n",
         )
         .unwrap();
@@ -1287,6 +1328,13 @@ mod tests {
             })
             .unwrap();
         assert_eq!(a1.id, "alpha_agent");
+        assert!(PathBuf::from(&a1.workspace_dir).join("AGENTS.md").is_file());
+        assert!(PathBuf::from(&a1.workspace_dir)
+            .join("PROFILE.md")
+            .is_file());
+        assert!(PathBuf::from(&a1.workspace_dir)
+            .join("HEARTBEAT.md")
+            .is_file());
 
         let copy = mgr
             .copy_agent("alpha_agent", Some("Alpha Copy".into()), true, false, false)
@@ -1298,6 +1346,9 @@ mod tests {
         let list = mgr.list_agents_summary().unwrap();
         assert_eq!(list.agents.len(), 3);
         assert_eq!(list.agents[0].id, "default");
+        assert!(list.agents[0]
+            .description
+            .starts_with(DEFAULT_AGENT_MIGRATED_DESCRIPTION));
         assert!(list.agents[0].description.contains("Name: Paw"));
         assert_eq!(
             list.agents[0].backend_capabilities.get("workspace_ui"),

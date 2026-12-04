@@ -14,7 +14,8 @@ use qwenpaw_agent::{
     AgentPromptBuilder, AgentToolBridge, ContextManager, CreateAgentInput, GateCatalog,
     HistoryArchive, ImportSelection, ImportTarget, IterationGate, MultiAgentManager,
     NewHistoryTurn, PromptContext, ProviderImportService, ScrollContextManager, StopAction,
-    StopGateContext, StopHandler, TokenBudgetGate, Workspace,
+    StopGateContext, StopHandler, TokenBudgetGate, Workspace, DEFAULT_AGENT_MIGRATED_DESCRIPTION,
+    QA_TEMPLATE_DESCRIPTION,
 };
 use qwenpaw_config::{AgentProfileConfig, CustomLoopModeConfig, GateInstanceConfig};
 use qwenpaw_providers::{
@@ -326,6 +327,95 @@ async fn multi_agent_manager_crud_and_tool_bridge_end_to_end() {
         .unwrap();
     assert!(!tool_res.is_error);
     assert!(tool_res.text_content().contains("worker_a"));
+
+    mgr.stop_all().await.unwrap();
+}
+
+#[tokio::test]
+async fn ensure_default_agent_skips_md_seeding_and_preserves_qa_and_custom_seeding() {
+    let tmp = tempdir().unwrap();
+    let mgr = MultiAgentManager::open_in_dirs(tmp.path(), tmp.path().join("secret"));
+
+    let def_ref = mgr.ensure_default_agent().unwrap();
+    let def_ws = std::path::PathBuf::from(&def_ref.workspace_dir);
+    assert!(def_ws.join("sessions").is_dir());
+    assert!(def_ws.join("memory").is_dir());
+    assert!(def_ws.join("skills").is_dir());
+    assert!(def_ws.join("jobs.json").is_file());
+    assert!(def_ws.join("chats.json").is_file());
+    assert!(def_ws.join("agent.json").is_file());
+    for md_name in [
+        "AGENTS.md",
+        "BOOTSTRAP.md",
+        "CONTACTS.md",
+        "HEARTBEAT.md",
+        "MAIL_TRIAGE.md",
+        "MEMORY.md",
+        "PROFILE.md",
+        "SOUL.md",
+    ] {
+        assert!(
+            !def_ws.join(md_name).exists(),
+            "default workspace must not seed {md_name}"
+        );
+    }
+
+    // Calling ensure_default_agent again stays idempotent without writing MD files
+    mgr.ensure_default_agent().unwrap();
+    assert!(!def_ws.join("AGENTS.md").exists());
+    assert!(!def_ws.join("PROFILE.md").exists());
+
+    // Built-in QA agent still seeds QA markdown skeleton + description
+    let qa_ref = mgr.ensure_builtin_qa_agent().unwrap();
+    let qa_ws = std::path::PathBuf::from(&qa_ref.workspace_dir);
+    assert!(qa_ws.join("AGENTS.md").is_file());
+    assert!(qa_ws.join("PROFILE.md").is_file());
+    assert!(qa_ws.join("SOUL.md").is_file());
+    assert!(qa_ws.join("HEARTBEAT.md").is_file());
+    assert!(!qa_ws.join("BOOTSTRAP.md").exists());
+
+    // Newly created custom agents still seed base markdown skeleton
+    let custom_ref = mgr
+        .create_agent(CreateAgentInput {
+            id: Some("custom_seeded".into()),
+            name: "Custom Seeded".into(),
+            description: "Custom agent".into(),
+            language: Some("en".into()),
+            ..CreateAgentInput::default()
+        })
+        .unwrap();
+    let custom_ws = std::path::PathBuf::from(&custom_ref.workspace_dir);
+    assert!(custom_ws.join("AGENTS.md").is_file());
+    assert!(custom_ws.join("PROFILE.md").is_file());
+    assert!(custom_ws.join("SOUL.md").is_file());
+    assert!(custom_ws.join("HEARTBEAT.md").is_file());
+    assert!(custom_ws.join("BOOTSTRAP.md").is_file());
+
+    // Starting the default workspace via get_agent() must also leave root MD files empty
+    let default_ws = mgr.get_agent("default").await.unwrap();
+    assert!(default_ws
+        .workspace_files
+        .list_md_files()
+        .unwrap()
+        .is_empty());
+
+    let listed = mgr.list_agents_summary().unwrap();
+    assert_eq!(listed.agents[0].id, "default");
+    assert_eq!(
+        listed.agents[0].description,
+        DEFAULT_AGENT_MIGRATED_DESCRIPTION
+    );
+    assert_eq!(
+        listed.agents[0].description,
+        "Default QwenPaw agent (migrated from legacy config)"
+    );
+    let qa_summary = listed
+        .agents
+        .iter()
+        .find(|a| a.id == BUILTIN_QA_AGENT_ID)
+        .unwrap();
+    assert!(qa_summary.description.starts_with(QA_TEMPLATE_DESCRIPTION));
+    assert!(qa_summary.description.contains(" | "));
 
     mgr.stop_all().await.unwrap();
 }

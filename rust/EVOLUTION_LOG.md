@@ -75,3 +75,35 @@ Implemented the complete agent orchestration, workspace runtime, context compact
 - **`qwenpaw-agent` Tests**: **68/68 passed** (**62** unit tests + **6** integration tests in `tests/agent_suite.rs`; cumulative workspace total **227/227** tests passing).
 - **Formatting, Lints & Cross-Compile**: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo check --all-targets --target x86_64-pc-windows-gnu` **0 errors, 0 warnings**.
 - **Security**: 0 EscapeScan violations, 0 `todo!()`/`unimplemented!()`, `#![forbid(unsafe_code)]` across all 14 `.rs` files.
+
+---
+
+## Phase B — `qwenpaw-http` Axum Server, Middleware, & 76/76 Golden Parity (`16/17` Crates Complete)
+
+**Date**: 2026-12-04  
+**Branch**: `rust-rewrite`  
+**Crate**: `rust/crates/qwenpaw-http/` (pure Rust, `edition = "2021"`, zero `[workspace]` inheritance, `#![forbid(unsafe_code)]` across all `.rs` files).
+
+### Deliverables
+
+Implemented the complete Axum 0.8 + Tower 0.5 HTTP/SSE/WebSocket server matching all 54 FastAPI routers, 6 middleware layers, error envelopes, and SPA console fallback, plus `qwenpaw-agent` default-workspace `.md` parity fix:
+
+- **Core Foundation (`state.rs`, `json.rs`, `error.rs`, `extract.rs`, `middleware.rs`, `static_spa.rs`, `router.rs`)**:
+  - `AppState` (`from_working_dir`, `from_dirs`, `start_background_agents`, `resolve_agent_workspace`) uniting `MultiAgentManager`, `AuthService`, `ConfigStore`, `ProviderManager`, `EnvStore`, `SecretStore`, `BackupManager`, `HubControlService`, `BrowserKernelManager`, `ChromeBridgeHub`, `PluginRegistry`, `SkillManager`, `MarketService`, `ChannelAccessControl`, `MailAccessControl`, `TerminalManager`, `ToolCallTracker`, `ApprovalService`, `TokenUsageManager`, `AgentStatsStore`, `ImportJobManager`, and `PlatformRuntimeConnection`.
+  - Exact 6-layer Tower/Axum middleware stack (`Cors` -> `RuntimeBoundary` -> `TrustedProxyScheme` -> `Auth` -> `AgentContext` -> innermost `ResponseCompression >= 1000B` setting `vary: Accept-Encoding` + gzip level 6 only on eligible `200` responses).
+  - Compact UTF-8 JSON (`CompactJson`), Pydantic v2 HTTP `422` validation envelopes (`JsonBody` / `ValidatedJson` without `"url"`), and exact `404`/`503` `ApiError` responses.
+- **5 Disjoint Route Groups (`src/routes/{core,agents,tools_ws,ops,control}/`)**:
+  - `core`: `/`, `/api/version`, `/api/doctor/runtime`, `/api/healthz`, `/api/runtime/*`, `/api/console/frontend*`, `/api/auth/*`, `/api/settings/*`, `/api/envs*`, `/api/config/*` (19 channels + schemas, heartbeat, ACP, LLM routing, timezone, security).
+  - `agents`: `/api/agents*`, `/api/agents/{agentId}/*` (agent-scoped mounts via `PathParamMap`), `/api/agent-stats*`, `/api/token-usage*`, `/api/chats*` (UUIDv4 minting, groups, thinking, steer, fork), `/api/console/*` (SSE `/chat`, upload, inbox, tasks), `/api/loops*` (7-gate ordered schemas), `/api/coding-mode`, `/api/advisor-mode*`, `/api/fork/agent`, `/api/messages/send`.
+  - `tools_ws`: `/api/models*` (36 providers, 212 templates, starter sync), `/api/providers/*`, `/api/skills*` + `/api/market/*`, `/api/tools*` (31 tools, 11-key DTOs) + `/api/tool-calls*` SSE, `/api/mcp*`, `/api/workspace/*` (files, git, project-dir, checkpoints, watch SSE), `/api/files/preview/*`.
+  - `ops`: `/api/cron/*`, `/api/plugins*` + `/api/frontend_plugin*` + `/api/pawapps*`, `/api/backups*` (SSE + tar.gz/zip import), `/api/portability/imports*`, `/api/profile/avatars*`, `/api/community*`.
+  - `control`: `/api/approval/*`, `/api/access-control*`, `/api/mail-access-control*`, `/api/terminals*` (HTTP + WS), `/api/remote-access/*` + `/callback/{nonce}`, `WS /api/ws/chrome` + `/api/browser/chrome/*`, root `/voice/*` (TwiML + Twilio WS) + `/channel-callbacks/*`.
+- **`qwenpaw-agent` Parity Fix (`multi_agent.rs`, `workspace.rs`, `tests/agent_suite.rs`)**: skipped `.md` skeleton seeding on `"default"` workspace initialization/start (matching upstream `_do_ensure_default_agent` for `32-agents-list` & `51-workspace-files`) while retaining `.md` seeding for `QwenPaw_QA_Agent_0.2` and custom agents.
+
+### Verification Gate Summary (`@verifier` Gate `#64`)
+
+- **Progress**: **16/17 crates complete** (remaining: `qwenpaw-cli`).
+- **`qwenpaw-http` Tests**: **46/46 passed** (**43** unit tests + **3** `tests/golden_parity.rs` integration tests covering **76/76** sequential HTTP golden parity cases and real TCP SSE, WebSocket `/api/ws/chrome` + `/voice/ws`, `AuthMiddleware`, and `ResponseCompressionLayer` `1000B` boundaries).
+- **`qwenpaw-agent` Tests**: **69/69 passed** (**62** unit tests + **7** integration tests in `tests/agent_suite.rs`; cumulative workspace total **274/274** tests passing).
+- **Formatting, Lints & Cross-Compile**: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo check --all-targets --target x86_64-pc-windows-gnu` **0 errors, 0 warnings** across both crates.
+- **Security**: 0 EscapeScan violations, 0 `todo!()`/`unimplemented!()`, `#![forbid(unsafe_code)]` everywhere.

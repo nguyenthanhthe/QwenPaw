@@ -73,9 +73,7 @@ use crate::loops::{
     MissionMode,
 };
 use crate::portability::{ImportJobManager, ProviderImportService};
-use crate::prompt::{
-    ensure_workspace_md_file, list_system_prompt_files, AgentPromptBuilder, PromptManager,
-};
+use crate::prompt::{list_system_prompt_files, AgentPromptBuilder, PromptManager};
 use crate::react::{AgentRuntime, SseEnvelope};
 use crate::types::{
     config_slot_to_provider, provider_slot_to_config, AdvisorModeState, AgentEvent, AgentMode,
@@ -1112,12 +1110,9 @@ impl Workspace {
         modes
     }
 
-    /// Start background workspace services (markdown templates, cron, heartbeat, channels, MCP sync).
+    /// Start background workspace services (cron, heartbeat, channels, MCP sync).
     pub async fn start(self: &Arc<Self>) -> Result<()> {
         let cfg = self.config_snapshot();
-        for name in ["AGENTS.md", "SOUL.md", "PROFILE.md", "HEARTBEAT.md"] {
-            let _ = ensure_workspace_md_file(&self.workspace_dir, &cfg.language, name);
-        }
 
         // Wire CronManager with `self` as `JobDispatcher`
         {
@@ -2006,8 +2001,12 @@ mod tests {
         ws.set_model(Arc::new(EchoMockChatModel));
         ws.start().await.unwrap();
         assert!(ws.is_started());
-        assert!(ws_dir.join("AGENTS.md").is_file());
-        assert!(ws_dir.join("HEARTBEAT.md").is_file());
+        assert!(ws_dir.join("sessions").is_dir());
+        assert!(ws_dir.join("memory").is_dir());
+        assert!(ws_dir.join("skills").is_dir());
+        assert!(!ws_dir.join("AGENTS.md").exists());
+        assert!(!ws_dir.join("PROFILE.md").exists());
+        assert!(!ws_dir.join("HEARTBEAT.md").exists());
 
         // Commands & prompt files
         let cmds = ws.get_available_commands().await;

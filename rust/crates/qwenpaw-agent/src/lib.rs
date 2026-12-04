@@ -68,7 +68,7 @@ pub use loops::{
 };
 pub use multi_agent::{
     group_agent_order, normalized_agent_order, read_profile_description, CreateAgentInput,
-    MultiAgentManager,
+    MultiAgentManager, DEFAULT_AGENT_MIGRATED_DESCRIPTION, QA_TEMPLATE_DESCRIPTION,
 };
 pub use portability::{
     canonical_provider_id, evaluate_compatibility, recover_import_transactions,
