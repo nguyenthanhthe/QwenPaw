@@ -433,6 +433,12 @@ mod tests {
         assert_eq!(tg_v["enabled"], true);
         assert_eq!(tg_v["base_url"], "https://api.telegram.org");
 
+        // Regression: slack.allow_from stays null even when agent_cfg.channels is persisted (Some)
+        let (st_ch, _, body_ch_after) = call_str(&app, "GET", "/api/config/channels", None).await;
+        assert_eq!(st_ch, StatusCode::OK);
+        let ch_after: Value = serde_json::from_str(&body_ch_after).unwrap();
+        assert_eq!(ch_after["slack"]["allow_from"], Value::Null);
+
         // 16-config-heartbeat & PUT
         let (st, _, body16) = call_str(&app, "GET", "/api/config/heartbeat", None).await;
         assert_eq!(st, StatusCode::OK);

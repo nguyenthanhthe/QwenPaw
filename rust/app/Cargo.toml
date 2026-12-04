@@ -13,5 +13,8 @@ path = "src/main.rs"
 axum = "0.8"
 reqwest = { version = "0.12.4", default-features = false }
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "time"] }
+qwenpaw-http = { path = "../crates/qwenpaw-http" }
+tower = "0.5"
+hyper = { version = "1", default-features = false }
 
 [workspace]

@@ -1,9 +1,9 @@
 # App replay
 
-Build: `/usr/bin/env QWENPAW_WORKING_DIR=./rust/app-seed .venv/bin/qwenpaw app --host 127.0.0.1 --port '{port}'`
+Build: `/home/antigravity/nguyenthanhthe/QwenPaw/rust/target/debug/qwenpaw`
 
 Passed: 76/76
 
-Fallback rate: not reported by this build
+Fallback rate: 0.0% (0/76 cases answered by the original)
 
 Every case matches.

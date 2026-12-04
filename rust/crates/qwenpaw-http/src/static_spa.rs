@@ -43,22 +43,32 @@ web console."
     }
 }
 
-/// Resolve the Console static build directory following upstream precedence:
+/// Resolve the Console static build directory following upstream precedence (`_app.py:951-980`):
 /// 1. `QWENPAW_CONSOLE_STATIC_DIR` env var (if non-empty)
-/// 2. `<exe_ancestors>/console` or `console/dist` (containing `index.html`)
-/// 3. `<cwd>/console/dist`, `<cwd>/console_dist`, or `<cwd>/src/qwenpaw/console`
-/// 4. Ancestor `<repo>/console/dist`
+/// 2. `<exe_ancestors>/{console/dist,console_dist,src/qwenpaw/console}` (containing `index.html`)
+/// 3. `<cwd>/{src/qwenpaw/console,console/dist,console_dist}` (containing `index.html`)
+/// 4. Ancestor `<repo>/console/dist` (containing `index.html`)
 /// 5. Fallback `<cwd>/console/dist`
 pub fn resolve_console_static_dir() -> PathBuf {
     let explicit = EnvVarLoader::get_str(CONSOLE_STATIC_DIR_ENV, "");
+    let exe = std::env::current_exe().ok();
+    let cwd = std::env::current_dir().ok();
+    resolve_console_static_dir_with(&explicit, exe.as_deref(), cwd.as_deref())
+}
+
+fn resolve_console_static_dir_with(
+    explicit: &str,
+    exe_path: Option<&Path>,
+    cwd: Option<&Path>,
+) -> PathBuf {
     let trimmed = explicit.trim();
     if !trimmed.is_empty() {
         return PathBuf::from(trimmed);
     }
 
-    if let Ok(exe_path) = std::env::current_exe() {
-        for ancestor in exe_path.ancestors().skip(1).take(6) {
-            for rel in ["console", "console/dist", "src/qwenpaw/console"] {
+    if let Some(exe) = exe_path {
+        for ancestor in exe.ancestors().skip(1).take(6) {
+            for rel in ["console/dist", "console_dist", "src/qwenpaw/console"] {
                 let candidate = ancestor.join(rel);
                 if candidate.is_dir() && candidate.join("index.html").is_file() {
                     return candidate;
@@ -67,20 +77,20 @@ pub fn resolve_console_static_dir() -> PathBuf {
         }
     }
 
-    if let Ok(cwd) = std::env::current_dir() {
+    if let Some(cwd_dir) = cwd {
         for rel in ["src/qwenpaw/console", "console/dist", "console_dist"] {
-            let candidate = cwd.join(rel);
+            let candidate = cwd_dir.join(rel);
             if candidate.is_dir() && candidate.join("index.html").is_file() {
                 return candidate;
             }
         }
-        for ancestor in cwd.ancestors().skip(1).take(4) {
+        for ancestor in cwd_dir.ancestors().skip(1).take(4) {
             let candidate = ancestor.join("console").join("dist");
             if candidate.is_dir() && candidate.join("index.html").is_file() {
                 return candidate;
             }
         }
-        return cwd.join("console").join("dist");
+        return cwd_dir.join("console").join("dist");
     }
 
     PathBuf::from("console").join("dist")
@@ -263,5 +273,23 @@ mod tests {
         );
         let body = resp.into_body().collect().await.unwrap().to_bytes();
         assert_eq!(&body[..], b"<html>ok</html>");
+    }
+
+    #[test]
+    fn resolve_console_ignores_unbuilt_vite_source_dir() {
+        let tmp = tempdir().unwrap();
+        let repo = tmp.path();
+        std::fs::create_dir_all(repo.join("console")).unwrap();
+        std::fs::write(repo.join("console/index.html"), "<html>vite-src</html>").unwrap();
+        std::fs::create_dir_all(repo.join("rust/target/debug")).unwrap();
+        let exe = repo.join("rust/target/debug/qwenpaw");
+
+        let resolved = resolve_console_static_dir_with("", Some(&exe), Some(repo));
+        assert_eq!(resolved, repo.join("console/dist"));
+
+        std::fs::create_dir_all(repo.join("console/dist")).unwrap();
+        std::fs::write(repo.join("console/dist/index.html"), "<html>built</html>").unwrap();
+        let resolved_built = resolve_console_static_dir_with("", Some(&exe), Some(repo));
+        assert_eq!(resolved_built, repo.join("console/dist"));
     }
 }

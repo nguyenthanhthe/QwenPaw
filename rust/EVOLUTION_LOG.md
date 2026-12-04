@@ -107,3 +107,31 @@ Implemented the complete Axum 0.8 + Tower 0.5 HTTP/SSE/WebSocket server matching
 - **`qwenpaw-agent` Tests**: **69/69 passed** (**62** unit tests + **7** integration tests in `tests/agent_suite.rs`; cumulative workspace total **274/274** tests passing).
 - **Formatting, Lints & Cross-Compile**: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo check --all-targets --target x86_64-pc-windows-gnu` **0 errors, 0 warnings** across both crates.
 - **Security**: 0 EscapeScan violations, 0 `todo!()`/`unimplemented!()`, `#![forbid(unsafe_code)]` everywhere.
+
+---
+
+## Phase C1 — Progressive `rust-anything app wire` (`76/76` PASS @ `0.0%` Fallback)
+
+**Date**: 2026-12-04  
+**Branch**: `rust-rewrite`  
+**Target**: `rust/app/` (`rust/app/src/units/qwenpaw_http.rs`, `rust/app/src/units/mod.rs`, `rust/app/rust-anything.json`, `rust/app/Cargo.toml`) + `qwenpaw-http` parity fixes (`static_spa.rs`, `routes/core/config.rs`).
+
+### Progressive Wiring Batches (`rust-anything app wire` + `rust-anything app replay --build`)
+
+1. **Batch 1 (Core — 55 route specs)**: `/`, `/api/version`, `/api/doctor/runtime`, `/api/healthz`, `/api/runtime/*`, `/api/console/frontend*`, `/api/auth/*`, `/api/settings/*`, `/api/envs*`, `/api/config/*`.
+   - Result: `71/76 PASS`, `Fallback rate: 63.2% (48/76)`.
+   - Diagnosed: `static_spa.rs` accidentally matched unbuilt `<repo>/console/` Vite source; `QWENPAW_WORKING_DIR=./rust/app-seed` env needed on `--build` replay; `04-doctor-runtime.body` generalized to `[..]` for both Python `.venv` and pure-Rust `rust-native`.
+2. **Batch 2 (Models, Agents, Agent-Scoped, Chats — 123 route specs)**: `/api/models*`, `/api/agents*`, `/api/agents/{agentId}/*`, `/api/chats*`.
+   - Result: `71/76 PASS`, `Fallback rate: 39.5% (30/76)` (`04`, `12`, `23` fixed).
+   - Diagnosed: stripped outer front-door Axum `UrlParams`/`MatchedPath` extensions in `units/qwenpaw_http.rs` (preserving `OnUpgrade`) to eliminate `Path<T>` double-extraction (`74-agent-not-found` 500 -> 404); fixed `static_spa.rs` to ignore unbuilt `console/`.
+3. **Batch 3 (Cron, Skills, Tools, MCP, Workspace, Stats, Plugins, Backups — 163 route specs)**:
+   - Result: `74/76 PASS`, `Fallback rate: 17.1% (13/76)` (`01`, `06`, `74`, and all 17 Batch 3 golden routes PASS).
+   - Fixed `routes/core/config.rs:519` (`slack.allow_from: null` when persisted `allow_from` is empty) and post-healthz `start_background_agents` completion before `/api/agents` in `units/qwenpaw_http.rs`.
+4. **Batch 4 (Loops, Modes, Approvals, ACLs, Terminals, Console, + `*` fallback — 184 route specs: 183 explicit + `*`)**:
+   - Result: **76/76 PASS (100%)**, **Fallback rate: 0.0% (0/76)** (`REPLAY_EXIT=0`, `rust/app-cases/replay-report.md`).
+
+### Verification Gate Summary
+
+- **`rust-anything app replay --build rust/target/debug/qwenpaw` (`QWENPAW_WORKING_DIR=./rust/app-seed`)**: **76/76 cases passed**, **Fallback rate: 0.0% (0/76)**.
+- **`rust/app` Checks**: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo check --config rust/.cargo/config.toml --all-targets --target x86_64-pc-windows-gnu` **0 errors, 0 warnings**; `#![forbid(unsafe_code)]` and 0 EscapeScan hits in `rust/app/src/units/`.
+- **`qwenpaw-http` Tests**: **47/47 passed** (44 unit tests including `static_spa` + `config` regressions + 3 `tests/golden_parity.rs` integration tests; cumulative crate total **275/275**).

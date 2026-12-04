@@ -516,7 +516,9 @@ async fn list_channels(
             .and_then(OrderedJson::as_object);
         let saved_entry = channel_entry_from_config(&effective_channels, key);
         let mut obj = ordered_channel_object(defaults, saved_entry.as_ref(), key == "console");
-        if agent_cfg.channels.is_none() && key == "slack" {
+        if key == "slack"
+            && matches!(obj.get("allow_from"), Some(OrderedJson::Array(arr)) if arr.is_empty())
+        {
             obj.insert("allow_from".to_string(), OrderedJson::Null);
         }
         out.insert(key.clone(), OrderedJson::Object(obj));
