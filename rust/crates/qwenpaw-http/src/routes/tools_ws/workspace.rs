@@ -25,12 +25,14 @@ use chrono::{DateTime, Utc};
 use qwenpaw_agent::prompt::copy_workspace_md_files;
 use qwenpaw_config::{AgentsRunningConfig, EmbeddingModelConfig};
 use qwenpaw_sandbox::SpawnSpec;
-use qwenpaw_security::FilePathToolGuardian;
+use qwenpaw_security::{ensure_file_guard_paths, FilePathToolGuardian, ToolGuardian};
 use qwenpaw_storage::{ChatRepository, CheckpointRepo};
 use qwenpaw_tools::WorkspaceFileService;
 use qwenpaw_types::constants::{
-    BUILTIN_QA_AGENT_ID, CODING_PROJECT_SUBDIR, SUPPORTED_AGENT_LANGUAGES,
+    expand_tilde, normalize_resolved_path, BUILTIN_QA_AGENT_ID, CODING_PROJECT_SUBDIR,
+    SUPPORTED_AGENT_LANGUAGES,
 };
+use qwenpaw_types::current_home_dir;
 use qwenpaw_utils::write_json_atomic;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -253,7 +255,9 @@ fn resolve_workspace_rel_path(
         if !allow_root {
             return Err(ApiError::bad_request("Path cannot be empty"));
         }
-        return Ok(root.canonicalize().unwrap_or_else(|_| root.to_path_buf()));
+        return Ok(normalize_resolved_path(
+            root.canonicalize().unwrap_or_else(|_| root.to_path_buf()),
+        ));
     }
     let mut rel = PathBuf::new();
     for seg in api_path.split('/') {
@@ -271,10 +275,11 @@ fn resolve_workspace_rel_path(
         }
         rel.push(seg);
     }
-    let can_root = root.canonicalize().unwrap_or_else(|_| root.to_path_buf());
+    let can_root =
+        normalize_resolved_path(root.canonicalize().unwrap_or_else(|_| root.to_path_buf()));
     let joined = can_root.join(&rel);
     if joined.exists() {
-        let can_target = joined.canonicalize().map_err(io_err)?;
+        let can_target = normalize_resolved_path(joined.canonicalize().map_err(io_err)?);
         if !can_target.starts_with(&can_root) {
             return Err(ApiError::bad_request("Path resolves outside the workspace"));
         }
@@ -283,7 +288,7 @@ fn resolve_workspace_rel_path(
     let mut cur = joined.parent();
     while let Some(anc) = cur {
         if anc.exists() {
-            let can_anc = anc.canonicalize().map_err(io_err)?;
+            let can_anc = normalize_resolved_path(anc.canonicalize().map_err(io_err)?);
             if !can_anc.starts_with(&can_root) {
                 return Err(ApiError::bad_request("Path resolves outside the workspace"));
             }
@@ -364,11 +369,17 @@ fn resolve_files_root(ws: &qwenpaw_agent::Workspace, root: &str) -> ApiResult<Pa
         if cand.is_empty() {
             return Err(ApiError::bad_request("root path is empty"));
         }
-        let cand_can = PathBuf::from(cand).canonicalize().ok();
+        let cand_can = PathBuf::from(cand)
+            .canonicalize()
+            .ok()
+            .map(normalize_resolved_path);
         let cfg = ws.config_snapshot();
         for item in &cfg.project_dirs {
             if let Some(s) = item.get("path").and_then(Value::as_str) {
-                let p_can = PathBuf::from(s).canonicalize().ok();
+                let p_can = PathBuf::from(s)
+                    .canonicalize()
+                    .ok()
+                    .map(normalize_resolved_path);
                 if p_can.is_some() && p_can == cand_can {
                     return Ok(PathBuf::from(s));
                 }
@@ -856,7 +867,18 @@ async fn resolve_workspace_html_file_uri(
     if !target.is_file() {
         return Err(ApiError::not_found_detail("File not found"));
     }
-    let uri = format!("file://{}", target.to_string_lossy().replace('\\', "/"));
+    let target = normalize_resolved_path(target);
+    let uri = url::Url::from_file_path(&target)
+        .map(|u| u.to_string())
+        .unwrap_or_else(|()| {
+            format!(
+                "file:///{}",
+                target
+                    .to_string_lossy()
+                    .replace('\\', "/")
+                    .trim_start_matches('/')
+            )
+        });
     Ok(CompactJson(json!({ "uri": uri })))
 }
 
@@ -888,7 +910,13 @@ async fn upload_workspace_files(
     let ws = resolve_agent_workspace(&state, &headers, ctx.path_agent_id.as_deref())
         .await
         .map_err(IntoResponse::into_response)?;
-    let files_root = resolve_files_root(&ws, &query.root).map_err(IntoResponse::into_response)?;
+    let files_root_raw =
+        resolve_files_root(&ws, &query.root).map_err(IntoResponse::into_response)?;
+    let files_root = normalize_resolved_path(
+        files_root_raw
+            .canonicalize()
+            .unwrap_or_else(|_| files_root_raw.clone()),
+    );
     let dir = resolve_workspace_rel_path(&files_root, &query.path, true, false)
         .map_err(IntoResponse::into_response)?;
     if !dir.is_dir() {
@@ -1759,34 +1787,61 @@ async fn get_available_commands(
 // File Preview (/api/files/preview/{*filepath})
 // ---------------------------------------------------------------------------
 
-async fn preview_file(
-    State(state): State<Arc<AppState>>,
-    axum::extract::Path(filepath): axum::extract::Path<String>,
-) -> Response {
-    let normalized = url::form_urlencoded::parse(format!("p={filepath}").as_bytes())
-        .find(|(k, _)| k == "p")
-        .map(|(_, v)| v.into_owned())
-        .unwrap_or(filepath);
+fn percent_decode_path(raw: &str) -> String {
+    let bytes = raw.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' && i + 2 < bytes.len() {
+            if let (Some(h), Some(l)) = (
+                (bytes[i + 1] as char).to_digit(16),
+                (bytes[i + 2] as char).to_digit(16),
+            ) {
+                out.push(((h << 4) | l) as u8);
+                i += 3;
+                continue;
+            }
+        }
+        out.push(bytes[i]);
+        i += 1;
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
 
-    #[cfg(windows)]
-    let normalized = if normalized.len() >= 4
-        && normalized.starts_with('/')
-        && normalized.as_bytes()[2] == b':'
+#[cfg(any(windows, test))]
+fn normalize_preview_windows_drive_prefix(normalized: String) -> String {
+    if normalized.len() >= 4
+        && (normalized.starts_with('/') || normalized.starts_with('\\'))
         && normalized.as_bytes()[1].is_ascii_alphabetic()
+        && normalized.as_bytes()[2] == b':'
+        && matches!(normalized.as_bytes()[3], b'/' | b'\\')
     {
         normalized[1..].to_string()
     } else {
         normalized
-    };
+    }
+}
 
-    let raw_path = PathBuf::from(&normalized);
-    let abs_path = if raw_path.is_absolute() {
+async fn preview_file(
+    State(state): State<Arc<AppState>>,
+    axum::extract::Path(filepath): axum::extract::Path<String>,
+) -> Response {
+    let normalized = percent_decode_path(&filepath);
+
+    #[cfg(windows)]
+    let normalized = normalize_preview_windows_drive_prefix(normalized);
+
+    let home_raw = current_home_dir();
+    let raw_path = expand_tilde(&normalized, home_raw.as_deref());
+    let abs_path = if raw_path.is_absolute()
+        || (cfg!(windows) && (normalized.starts_with('/') || normalized.starts_with('\\')))
+    {
         raw_path
     } else {
         PathBuf::from(format!("/{normalized}"))
     };
 
-    let Ok(resolved) = abs_path.canonicalize() else {
+    let Ok(resolved) = abs_path.canonicalize().map(normalize_resolved_path) else {
         return ApiError::not_found_detail("Not found").into_response();
     };
 
@@ -1796,24 +1851,52 @@ async fn preview_file(
         .map(|c| c.security.file_guard)
         .unwrap_or_default();
     let mut sensitive = fg.sensitive_files;
-    let sec_str = state
-        .secret_dir
-        .canonicalize()
-        .unwrap_or_else(|_| state.secret_dir.clone())
-        .to_string_lossy()
-        .into_owned();
+    let sec_canon = normalize_resolved_path(
+        state
+            .secret_dir
+            .canonicalize()
+            .unwrap_or_else(|_| state.secret_dir.clone()),
+    );
+    let sec_str = format!(
+        "{}/",
+        sec_canon.to_string_lossy().trim_end_matches(['/', '\\'])
+    );
     if !sensitive.iter().any(|s| s == &sec_str) {
         sensitive.push(sec_str);
     }
-    let guardian = FilePathToolGuardian::with_sensitive_paths(sensitive);
-    if guardian.is_sensitive(&resolved.to_string_lossy()) {
+    if let Some(ref home) = home_raw {
+        for secret_name in [".copaw.secret", ".qwenpaw.secret"] {
+            let compat_dir = normalize_resolved_path(
+                home.join(secret_name)
+                    .canonicalize()
+                    .unwrap_or_else(|_| home.join(secret_name)),
+            );
+            let compat_str = format!(
+                "{}/",
+                compat_dir.to_string_lossy().trim_end_matches(['/', '\\'])
+            );
+            if !sensitive.iter().any(|s| s == &compat_str) {
+                sensitive.push(compat_str);
+            }
+        }
+    }
+    let mut guardian = FilePathToolGuardian::with_exact_sensitive_paths(Vec::<String>::new())
+        .with_workspace_root(&state.working_dir);
+    guardian.set_sensitive_files(ensure_file_guard_paths(sensitive));
+    let guard_params = BTreeMap::from([(
+        "file_path".to_string(),
+        Value::String(resolved.to_string_lossy().into_owned()),
+    )]);
+    if !guardian.guard("read_file", &guard_params).is_empty() {
         return ApiError::forbidden("SENSITIVE_FILE_BLOCKED").into_response();
     }
     if !fg.allow_preview_outside_workspace {
-        let allowed_root = state
-            .working_dir
-            .canonicalize()
-            .unwrap_or_else(|_| state.working_dir.clone());
+        let allowed_root = normalize_resolved_path(
+            state
+                .working_dir
+                .canonicalize()
+                .unwrap_or_else(|_| state.working_dir.clone()),
+        );
         if !resolved.starts_with(&allowed_root) {
             return ApiError::forbidden("OUTSIDE_WORKSPACE").into_response();
         }
@@ -1892,7 +1975,11 @@ async fn resolve_git_branch(
     if rc != 0 {
         return Ok((String::new(), true));
     }
-    let is_own = PathBuf::from(toplevel.trim()).canonicalize().ok() == cwd.canonicalize().ok();
+    let is_own = PathBuf::from(toplevel.trim())
+        .canonicalize()
+        .ok()
+        .map(normalize_resolved_path)
+        == cwd.canonicalize().ok().map(normalize_resolved_path);
     if !is_own {
         return Ok((String::new(), true));
     }
@@ -1990,15 +2077,31 @@ async fn git_status(
         ],
     )
     .await?;
+    let changes = parse_git_porcelain_changes(&status_out);
+    Ok(CompactJson(json!({
+        "branch": branch,
+        "changes": changes,
+        "ahead": ahead,
+        "behind": behind,
+    })))
+}
+
+fn parse_git_porcelain_changes(status_out: &str) -> Vec<Value> {
     let mut changes = Vec::new();
     for line in status_out.lines() {
         if line.len() < 4 {
             continue;
         }
+        let Some(raw_path) = line.get(3..) else {
+            continue;
+        };
         let xy = line.as_bytes();
+        if !xy[0].is_ascii() || !xy[1].is_ascii() {
+            continue;
+        }
         let staged_ch = xy[0] as char;
         let unstaged_ch = xy[1] as char;
-        let mut path = line[3..].trim();
+        let mut path = raw_path.trim();
         if let Some((_, rhs)) = path.split_once(" -> ") {
             path = rhs;
         }
@@ -2012,12 +2115,7 @@ async fn git_status(
             changes.push(json!({"path": path, "status": unstaged_ch.to_string(), "staged": false}));
         }
     }
-    Ok(CompactJson(json!({
-        "branch": branch,
-        "changes": changes,
-        "ahead": ahead,
-        "behind": behind,
-    })))
+    changes
 }
 
 async fn list_branches(
@@ -2086,6 +2184,39 @@ struct GitDiffQuery {
     untracked: bool,
 }
 
+#[cfg(any(windows, test))]
+fn synthesize_untracked_diff(target: &Path, rel_path: &str) -> String {
+    let Ok(bytes) = fs::read(target) else {
+        return String::new();
+    };
+    if bytes.is_empty() {
+        return format!(
+            "diff --git a/{rel_path} b/{rel_path}\nnew file mode 100644\nindex 0000000..e69de29\n"
+        );
+    }
+    if bytes.contains(&0) {
+        return format!(
+            "diff --git a/{rel_path} b/{rel_path}\nnew file mode 100644\nBinary files /dev/null and b/{rel_path} differ\n"
+        );
+    }
+    let text = String::from_utf8_lossy(&bytes);
+    let has_trailing_nl = text.ends_with('\n');
+    let lines: Vec<&str> = text.split_terminator('\n').collect();
+    let mut out = format!(
+        "diff --git a/{rel_path} b/{rel_path}\nnew file mode 100644\n--- /dev/null\n+++ b/{rel_path}\n@@ -0,0 +1,{} @@\n",
+        lines.len()
+    );
+    for line in lines {
+        out.push('+');
+        out.push_str(line.strip_suffix('\r').unwrap_or(line));
+        out.push('\n');
+    }
+    if !has_trailing_nl {
+        out.push_str("\\ No newline at end of file\n");
+    }
+    out
+}
+
 async fn get_diff(
     State(state): State<Arc<AppState>>,
     headers: HeaderMap,
@@ -2095,14 +2226,42 @@ async fn get_diff(
     let ws = resolve_agent_workspace(&state, &headers, ctx.path_agent_id.as_deref()).await?;
     let cwd = resolve_agent_primary_project_dir(&ws);
     if let Some(ref p) = query.path {
-        let _ = resolve_workspace_rel_path(&cwd, p, false, false)?;
+        let target = resolve_workspace_rel_path(&cwd, p, false, false)?;
         if query.untracked {
-            let (rc, out) =
-                run_git(&ws, &cwd, &["diff", "--no-index", "--", "/dev/null", p]).await?;
-            if rc != 0 && rc != 1 {
-                return Ok(CompactJson(json!({ "diff": "" })));
+            match run_git(&ws, &cwd, &["diff", "--no-index", "--", "/dev/null", p]).await {
+                Ok((rc, out)) if rc == 0 || rc == 1 => {
+                    return Ok(CompactJson(json!({ "diff": out })));
+                }
+                Ok(_) => {
+                    #[cfg(windows)]
+                    if target.is_file() {
+                        return Ok(CompactJson(json!({
+                            "diff": synthesize_untracked_diff(&target, p)
+                        })));
+                    }
+                    #[cfg(not(windows))]
+                    let _ = target;
+                    return Ok(CompactJson(json!({ "diff": "" })));
+                }
+                Err(err) => {
+                    #[cfg(windows)]
+                    if target.is_file() {
+                        return Ok(CompactJson(json!({
+                            "diff": synthesize_untracked_diff(&target, p)
+                        })));
+                    }
+                    #[cfg(not(windows))]
+                    {
+                        let _ = target;
+                        return Err(err);
+                    }
+                    #[cfg(windows)]
+                    {
+                        let _ = err;
+                        return Ok(CompactJson(json!({ "diff": "" })));
+                    }
+                }
             }
-            return Ok(CompactJson(json!({ "diff": out })));
         }
     }
     let mut args = vec!["diff"];
@@ -2403,10 +2562,11 @@ fn save_project_dir_to_agent(
 
 fn project_dirs_snapshot(ws: &qwenpaw_agent::Workspace) -> Value {
     let cfg = ws.config_snapshot();
-    let ws_can = ws
-        .workspace_dir
-        .canonicalize()
-        .unwrap_or_else(|_| ws.workspace_dir.clone());
+    let ws_can = normalize_resolved_path(
+        ws.workspace_dir
+            .canonicalize()
+            .unwrap_or_else(|_| ws.workspace_dir.clone()),
+    );
     let mut entries: Vec<Value> = Vec::new();
     let mut source = "workspace";
     if !cfg.project_dirs.is_empty() {
@@ -2415,7 +2575,10 @@ fn project_dirs_snapshot(ws: &qwenpaw_agent::Workspace) -> Value {
             if let Some(p_str) = item.get("path").and_then(Value::as_str) {
                 let p = PathBuf::from(p_str);
                 let exists = p.is_dir();
-                let is_ws = p.canonicalize().is_ok_and(|c| c == ws_can);
+                let is_ws = p
+                    .canonicalize()
+                    .map(normalize_resolved_path)
+                    .is_ok_and(|c| c == ws_can);
                 entries.push(json!({
                     "path": p_str,
                     "label": item.get("label").cloned().unwrap_or(Value::Null),
@@ -2429,7 +2592,10 @@ fn project_dirs_snapshot(ws: &qwenpaw_agent::Workspace) -> Value {
         source = "agent";
         let p = PathBuf::from(pd);
         let exists = p.is_dir();
-        let is_ws = p.canonicalize().is_ok_and(|c| c == ws_can);
+        let is_ws = p
+            .canonicalize()
+            .map(normalize_resolved_path)
+            .is_ok_and(|c| c == ws_can);
         entries.push(json!({
             "path": pd,
             "label": Value::Null,
@@ -2492,7 +2658,7 @@ async fn set_project_dirs(
     let mut normalized = Vec::new();
     for entry in body.project_dirs {
         let p = PathBuf::from(entry.path.trim());
-        let can = p.canonicalize().map_err(|_| {
+        let can = p.canonicalize().map(normalize_resolved_path).map_err(|_| {
             ApiError::with_message(StatusCode::UNPROCESSABLE_ENTITY, entry.path.clone())
         })?;
         if !can.is_dir() {
@@ -2542,7 +2708,12 @@ async fn get_project(
 ) -> ApiResult<CompactJson<Value>> {
     let ws = resolve_agent_workspace(&state, &headers, ctx.path_agent_id.as_deref()).await?;
     let coding_dir = resolve_agent_primary_project_dir(&ws);
-    let is_ws = coding_dir.canonicalize().ok() == ws.workspace_dir.canonicalize().ok();
+    let is_ws = coding_dir.canonicalize().ok().map(normalize_resolved_path)
+        == ws
+            .workspace_dir
+            .canonicalize()
+            .ok()
+            .map(normalize_resolved_path);
     let name = coding_dir
         .file_name()
         .and_then(|n| n.to_str())
@@ -2582,7 +2753,11 @@ async fn set_project(
                     "Path is not a directory: {raw}"
                 )));
             }
-            Some(p.canonicalize().unwrap_or(p).to_string_lossy().into_owned())
+            Some(
+                normalize_resolved_path(p.canonicalize().unwrap_or(p))
+                    .to_string_lossy()
+                    .into_owned(),
+            )
         }
     };
     save_project_dir_to_agent(&ws, resolved.as_deref())?;
@@ -2811,10 +2986,9 @@ const SENSITIVE_FILE_NAMES: &[&str] = &[
 ];
 
 fn resolve_home_dir() -> Option<PathBuf> {
-    std::env::var_os("HOME")
-        .or_else(|| std::env::var_os("USERPROFILE"))
-        .map(PathBuf::from)
+    current_home_dir()
         .and_then(|p| p.canonicalize().ok())
+        .map(normalize_resolved_path)
 }
 
 fn copy_filtered_project_tree(
@@ -2874,6 +3048,7 @@ async fn import_local(
     let ws = resolve_agent_workspace(&state, &headers, ctx.path_agent_id.as_deref()).await?;
     let source = PathBuf::from(body.path.trim())
         .canonicalize()
+        .map(normalize_resolved_path)
         .map_err(|_| ApiError::bad_request(format!("Path does not exist: {}", body.path)))?;
     if !source.is_dir() {
         return Err(ApiError::bad_request(format!(
@@ -2998,18 +3173,50 @@ fn default_tilde() -> String {
     "~".to_string()
 }
 
+#[cfg(windows)]
+fn list_windows_drives_response() -> Value {
+    let mut dirs = Vec::new();
+    for letter in b'A'..=b'Z' {
+        let drive = format!("{}:", letter as char);
+        let root = format!("{drive}\\");
+        if Path::new(&root).exists() {
+            dirs.push(json!({ "name": drive, "path": root }));
+        }
+    }
+    json!({
+        "current": "/",
+        "parent": Value::Null,
+        "dirs": dirs,
+        "selectable": false,
+    })
+}
+
 async fn browse_dirs(Query(query): Query<BrowseDirsQuery>) -> ApiResult<CompactJson<Value>> {
+    #[cfg(windows)]
+    if query.path == "/" || query.path == "\\" {
+        return Ok(CompactJson(list_windows_drives_response()));
+    }
+
     let raw = if query.path == "~" {
-        resolve_home_dir().unwrap_or_else(|| PathBuf::from("/"))
-    } else if let Some(rest) = query.path.strip_prefix("~/") {
-        resolve_home_dir()
-            .unwrap_or_else(|| PathBuf::from("/"))
-            .join(rest)
+        resolve_home_dir().ok_or_else(|| ApiError::bad_request("Home directory is unavailable"))?
+    } else if let Some(rest) = query
+        .path
+        .strip_prefix("~/")
+        .or_else(|| query.path.strip_prefix("~\\"))
+    {
+        let home = resolve_home_dir()
+            .ok_or_else(|| ApiError::bad_request("Home directory is unavailable"))?;
+        if rest.is_empty() {
+            home
+        } else {
+            home.join(rest)
+        }
     } else {
         PathBuf::from(&query.path)
     };
     let target = raw
         .canonicalize()
+        .map(normalize_resolved_path)
         .map_err(|_| ApiError::bad_request(format!("Path does not exist: {}", query.path)))?;
     if !target.is_dir() {
         return Err(ApiError::bad_request(format!(
@@ -3035,6 +3242,8 @@ async fn browse_dirs(Query(query): Query<BrowseDirsQuery>) -> ApiResult<CompactJ
         }
     }
     let parent = target.parent().map(|p| p.to_string_lossy().into_owned());
+    #[cfg(windows)]
+    let parent = parent.or_else(|| Some("/".to_string()));
     Ok(CompactJson(json!({
         "current": target.to_string_lossy(),
         "parent": parent,
@@ -3052,7 +3261,10 @@ async fn create_browsed_directory(
     JsonBody(body): JsonBody<CreateDirectoryRequest>,
 ) -> ApiResult<Response> {
     let name = body.name.trim();
-    if name.is_empty() || name == "." || name == ".." {
+    if name.is_empty() {
+        return Err(ApiError::bad_request("Directory name cannot be empty"));
+    }
+    if name == "." || name == ".." {
         return Err(ApiError::bad_request(
             "Directory name must be a direct child name",
         ));
@@ -3064,8 +3276,41 @@ async fn create_browsed_directory(
             "Directory name contains invalid characters",
         ));
     }
-    let parent = PathBuf::from(body.parent.trim())
+    if name.ends_with([' ', '.']) {
+        return Err(ApiError::bad_request(
+            "Directory name cannot end with a space or dot",
+        ));
+    }
+    let stem = name.split('.').next().unwrap_or("").to_ascii_lowercase();
+    if WINDOWS_RESERVED_NAMES.contains(&stem.as_str()) {
+        return Err(ApiError::bad_request("Directory name is reserved"));
+    }
+    let parent_raw = body.parent.trim();
+    #[cfg(windows)]
+    if parent_raw == "/" || parent_raw == "\\" {
+        return Err(ApiError::bad_request(
+            "Cannot create a directory under the virtual drive root",
+        ));
+    }
+    let parent_input = if parent_raw == "~" {
+        resolve_home_dir().ok_or_else(|| ApiError::bad_request("Home directory is unavailable"))?
+    } else if let Some(rest) = parent_raw
+        .strip_prefix("~/")
+        .or_else(|| parent_raw.strip_prefix("~\\"))
+    {
+        let home = resolve_home_dir()
+            .ok_or_else(|| ApiError::bad_request("Home directory is unavailable"))?;
+        if rest.is_empty() {
+            home
+        } else {
+            home.join(rest)
+        }
+    } else {
+        PathBuf::from(parent_raw)
+    };
+    let parent = parent_input
         .canonicalize()
+        .map(normalize_resolved_path)
         .map_err(|_| ApiError::bad_request(format!("Path does not exist: {}", body.parent)))?;
     if !parent.is_dir() {
         return Err(ApiError::bad_request(format!(
@@ -3100,7 +3345,10 @@ async fn list_projects(
     if !base.exists() {
         return Ok(CompactJson(Vec::new()));
     }
-    let current = resolve_agent_primary_project_dir(&ws).canonicalize().ok();
+    let current = resolve_agent_primary_project_dir(&ws)
+        .canonicalize()
+        .ok()
+        .map(normalize_resolved_path);
     let mut results = Vec::new();
     let mut entries: Vec<_> = fs::read_dir(&base).map_err(io_err)?.flatten().collect();
     entries.sort_by_key(|e| e.file_name());
@@ -3108,7 +3356,8 @@ async fn list_projects(
         let p = entry.path();
         if p.is_dir() {
             let is_git = p.join(".git").exists();
-            let is_active = p.canonicalize().ok() == current && current.is_some();
+            let is_active =
+                p.canonicalize().ok().map(normalize_resolved_path) == current && current.is_some();
             results.push(json!({
                 "path": p.to_string_lossy(),
                 "name": entry.file_name().to_string_lossy(),
@@ -3702,10 +3951,8 @@ mod tests {
             serde_json::from_slice(&r56.into_body().collect().await.unwrap().to_bytes()).unwrap();
         assert_eq!(cp["auto_enabled"], false);
         assert_eq!(cp["has_checkpoints"], false);
-        assert!(cp["workspace_dir"]
-            .as_str()
-            .unwrap()
-            .ends_with("workspaces/default"));
+        assert!(Path::new(cp["workspace_dir"].as_str().unwrap())
+            .ends_with(Path::new("workspaces").join("default")));
 
         let r_snap = app
             .clone()
@@ -3765,7 +4012,10 @@ mod tests {
                 Request::builder()
                     .uri(format!(
                         "/api/files/preview/{}",
-                        ws_txt_path.to_string_lossy().trim_start_matches('/')
+                        ws_txt_path
+                            .to_string_lossy()
+                            .replace('\\', "/")
+                            .trim_start_matches('/')
                     ))
                     .body(Body::empty())
                     .unwrap(),
@@ -3782,7 +4032,10 @@ mod tests {
                 Request::builder()
                     .uri(format!(
                         "/api/files/preview/{}",
-                        secret_file.to_string_lossy().trim_start_matches('/')
+                        secret_file
+                            .to_string_lossy()
+                            .replace('\\', "/")
+                            .trim_start_matches('/')
                     ))
                     .body(Body::empty())
                     .unwrap(),
@@ -3790,5 +4043,262 @@ mod tests {
             .await
             .unwrap();
         assert_eq!(r_prev_sec.status(), StatusCode::FORBIDDEN);
+    }
+
+    #[tokio::test]
+    async fn preview_file_safeguards_and_windows_portability_helpers() {
+        assert_eq!(
+            percent_decode_path("dir%20name/a+b%2Bc.txt"),
+            "dir name/a+b+c.txt"
+        );
+        assert_eq!(
+            normalize_preview_windows_drive_prefix(r"/C:/Users/alice/a.txt".to_string()),
+            r"C:/Users/alice/a.txt"
+        );
+        assert_eq!(
+            normalize_preview_windows_drive_prefix(r"\D:\work\b.txt".to_string()),
+            r"D:\work\b.txt"
+        );
+
+        let tmp = tempdir().unwrap();
+        let state = AppState::from_dirs(
+            tmp.path().join("work"),
+            tmp.path().join("secret"),
+            tmp.path().join("backup"),
+            Some(tmp.path().join("missing_dist")),
+        )
+        .await
+        .unwrap();
+
+        let outside_dir = tmp.path().join("outside");
+        fs::create_dir_all(&outside_dir).unwrap();
+        let outside_ok = outside_dir.join("benign+report.txt");
+        fs::write(&outside_ok, "ok outside").unwrap();
+
+        let configured_sensitive = outside_dir.join("vault_token.txt");
+        fs::write(&configured_sensitive, "sensitive-token").unwrap();
+
+        let ws_rel_sensitive = state
+            .working_dir
+            .join("workspaces")
+            .join("default")
+            .join("creds.env");
+        fs::write(&ws_rel_sensitive, "SECRET=1").unwrap();
+
+        let html_file = state
+            .working_dir
+            .join("workspaces")
+            .join("default")
+            .join("index.html");
+        fs::write(&html_file, "<h1>hi</h1>").unwrap();
+
+        let ws_plus_file = state
+            .working_dir
+            .join("workspaces")
+            .join("default")
+            .join("a+b.txt");
+        fs::write(&ws_plus_file, "plus preserved").unwrap();
+
+        let untracked_file = outside_dir.join("new.txt");
+        fs::write(&untracked_file, "line1\r\nline2").unwrap();
+        let synth = synthesize_untracked_diff(&untracked_file, "new.txt");
+        assert!(synth.contains(
+            "+++ b/new.txt\n@@ -0,0 +1,2 @@\n+line1\n+line2\n\\ No newline at end of file\n"
+        ));
+
+        // Configure sensitive files (including a path relative to working_dir and an absolute outside file)
+        state
+            .config_store
+            .mutate_config(|cfg| {
+                cfg.security.file_guard.allow_preview_outside_workspace = true;
+                cfg.security.file_guard.sensitive_files = vec![
+                    configured_sensitive.to_string_lossy().into_owned(),
+                    "workspaces/default/creds.env".to_string(),
+                ];
+                Ok(())
+            })
+            .unwrap();
+        let app = build_app(Arc::clone(&state));
+
+        // Safeguard (b): Benign file outside workspace MUST be permitted when allow_preview_outside_workspace == true
+        let r_out_ok = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri(format!(
+                        "/api/files/preview/{}",
+                        outside_ok
+                            .to_string_lossy()
+                            .replace('\\', "/")
+                            .trim_start_matches('/')
+                    ))
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(r_out_ok.status(), StatusCode::OK);
+
+        // `+` in filename preserved (not decoded as space)
+        let r_plus = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri(format!(
+                        "/api/files/preview/{}",
+                        ws_plus_file
+                            .to_string_lossy()
+                            .replace('\\', "/")
+                            .trim_start_matches('/')
+                    ))
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(r_plus.status(), StatusCode::OK);
+
+        // Safeguard (a): Configured sensitive files MUST be blocked even when allow_preview_outside_workspace == true
+        for sens in [&configured_sensitive, &ws_rel_sensitive] {
+            let r_sens = app
+                .clone()
+                .oneshot(
+                    Request::builder()
+                        .uri(format!(
+                            "/api/files/preview/{}",
+                            sens.to_string_lossy()
+                                .replace('\\', "/")
+                                .trim_start_matches('/')
+                        ))
+                        .body(Body::empty())
+                        .unwrap(),
+                )
+                .await
+                .unwrap();
+            assert_eq!(r_sens.status(), StatusCode::FORBIDDEN);
+            let body = String::from_utf8(
+                r_sens
+                    .into_body()
+                    .collect()
+                    .await
+                    .unwrap()
+                    .to_bytes()
+                    .to_vec(),
+            )
+            .unwrap();
+            assert!(body.contains("SENSITIVE_FILE_BLOCKED"), "body: {body}");
+        }
+
+        // Outside workspace MUST be blocked when allow_preview_outside_workspace == false
+        state
+            .config_store
+            .mutate_config(|cfg| {
+                cfg.security.file_guard.allow_preview_outside_workspace = false;
+                Ok(())
+            })
+            .unwrap();
+        let r_out_denied = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri(format!(
+                        "/api/files/preview/{}",
+                        outside_ok
+                            .to_string_lossy()
+                            .replace('\\', "/")
+                            .trim_start_matches('/')
+                    ))
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(r_out_denied.status(), StatusCode::FORBIDDEN);
+        let denied_body = String::from_utf8(
+            r_out_denied
+                .into_body()
+                .collect()
+                .await
+                .unwrap()
+                .to_bytes()
+                .to_vec(),
+        )
+        .unwrap();
+        assert!(
+            denied_body.contains("OUTSIDE_WORKSPACE"),
+            "body: {denied_body}"
+        );
+
+        // HTML file URI returns canonical file:/// URI
+        let r_html = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/api/workspace/html-file-uri?path=index.html&root=workspace")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(r_html.status(), StatusCode::OK);
+        let html_v: Value =
+            serde_json::from_slice(&r_html.into_body().collect().await.unwrap().to_bytes())
+                .unwrap();
+        let uri_str = html_v["uri"].as_str().unwrap();
+        assert!(uri_str.starts_with("file:///"), "uri: {uri_str}");
+        assert!(!uri_str.starts_with("file:////?/"), "uri: {uri_str}");
+
+        // browse-dirs/create rejects Windows reserved names & trailing dots
+        for bad_name in ["CON", "nul.txt", "bad."] {
+            let r_bad_dir = app
+                .clone()
+                .oneshot(
+                    Request::builder()
+                        .method("POST")
+                        .uri("/api/workspace/project-directory/browse-dirs/create")
+                        .header("content-type", "application/json")
+                        .body(Body::from(
+                            json!({
+                                "parent": outside_dir.to_string_lossy(),
+                                "name": bad_name,
+                            })
+                            .to_string(),
+                        ))
+                        .unwrap(),
+                )
+                .await
+                .unwrap();
+            assert_eq!(
+                r_bad_dir.status(),
+                StatusCode::BAD_REQUEST,
+                "name={bad_name}"
+            );
+        }
+    }
+
+    #[test]
+    fn parse_git_porcelain_changes_handles_non_ascii_and_short_lines() {
+        let sample = "\
+🔥a
+a🔥b
+中文ab
+ M src/中文.rs
+R  old.rs -> new/dir/
+?? untracked.txt
+";
+        let changes = parse_git_porcelain_changes(sample);
+        assert_eq!(changes.len(), 3);
+        assert_eq!(
+            changes[0],
+            json!({"path": "src/中文.rs", "status": "M", "staged": false})
+        );
+        assert_eq!(
+            changes[1],
+            json!({"path": "new/dir", "status": "R", "staged": true})
+        );
+        assert_eq!(
+            changes[2],
+            json!({"path": "untracked.txt", "status": "?", "staged": false})
+        );
     }
 }

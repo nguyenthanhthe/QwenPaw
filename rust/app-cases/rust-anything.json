@@ -17,7 +17,8 @@
   ],
   "normalizers": {
     "tmpdir": "/tmp/rust-anything-app-server-[A-Za-z0-9_-]+",
-    "uptime": "\"uptime_seconds\":[0-9.]+"
+    "uptime": "\"uptime_seconds\":[0-9.]+",
+    "agent_stats_dates": "\"(?:date|start_date|end_date)\":\"\\d{4}-\\d{2}-\\d{2}\""
   },
   "timeout_secs": 30,
   "http": {

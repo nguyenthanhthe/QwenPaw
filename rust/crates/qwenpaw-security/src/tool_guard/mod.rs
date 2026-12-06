@@ -19,10 +19,11 @@ use serde_json::Value;
 use crate::shell_norm::normalize_posix_line_continuations;
 
 pub use guardians::{
-    detect_shell_evasion, ensure_file_guard_paths, load_default_rules, load_rules_from_directory,
-    load_rules_from_str, load_rules_from_yaml, FileGuardian, FilePathToolGuardian, GuardRule,
-    GuardRuleSpec, RuleBasedToolGuardian, RuleGuardian, SharedSafetyToolGuardian,
-    ShellEvasionGuardian, ToolGuardian, DEFAULT_SHELL_RULES_YAML, SHELL_EVASION_CHECK_NAMES,
+    detect_shell_evasion, ensure_file_guard_paths, ensure_file_guard_paths_with,
+    load_default_rules, load_rules_from_directory, load_rules_from_str, load_rules_from_yaml,
+    FileGuardian, FilePathToolGuardian, GuardRule, GuardRuleSpec, RuleBasedToolGuardian,
+    RuleGuardian, SharedSafetyToolGuardian, ShellEvasionGuardian, ToolGuardian,
+    DEFAULT_SHELL_RULES_YAML, SHELL_EVASION_CHECK_NAMES,
 };
 pub use models::{
     format_channel_approval_body, format_findings_summary, ApprovalDecision, ApprovalScope,

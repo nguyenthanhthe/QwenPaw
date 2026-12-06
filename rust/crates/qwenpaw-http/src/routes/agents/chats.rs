@@ -23,6 +23,7 @@ use qwenpaw_agent::{
 use qwenpaw_config::ModelSlotConfig;
 use qwenpaw_providers::ThinkingControl;
 use qwenpaw_storage::SteerEntry;
+use qwenpaw_types::constants::normalize_resolved_path;
 use qwenpaw_types::{
     BatchArchiveResult, ChatGroup, ChatGroupCreate, ChatGroupOrderUpdate, ChatGroupUpdate,
     ChatHistory, ChatMessagePage, ChatSpec, ChatUpdate, ChatUserMessagePage, QwenPawError,
@@ -199,10 +200,10 @@ fn build_single_project_dir_response(
     view: ProjectDirsView,
     ws_dir: &std::path::Path,
 ) -> ProjectDirectoryResponse {
-    let ws_str = fs::canonicalize(ws_dir)
-        .unwrap_or_else(|_| ws_dir.to_path_buf())
-        .to_string_lossy()
-        .into_owned();
+    let ws_str =
+        normalize_resolved_path(fs::canonicalize(ws_dir).unwrap_or_else(|_| ws_dir.to_path_buf()))
+            .to_string_lossy()
+            .into_owned();
     if let Some(first) = view.project_dirs.into_iter().next() {
         let project_dir = if view.source == "workspace_fallback" {
             None
@@ -665,7 +666,7 @@ pub async fn put_chat_project_dir(
             "Project directory is unavailable: {trimmed}"
         )));
     }
-    let canon = fs::canonicalize(&path).unwrap_or(path);
+    let canon = normalize_resolved_path(fs::canonicalize(&path).unwrap_or(path));
     let ws = resolve_agent_workspace(&state, &headers, ctx.path_agent_id.as_deref()).await?;
     let cfg = ws.config_snapshot();
     let view = ws

@@ -22,9 +22,9 @@ use qwenpaw_skills_mcp::{
 use qwenpaw_storage::{ChatRepository, JsonChatRepository, TranscriptStore, TurnStatus};
 use qwenpaw_types::Result;
 use qwenpaw_types::{
-    ChatSpec, ContentBlock, CronJobRequest, CronJobSpec, DispatchMode, DispatchSpec,
-    DispatchTarget, DispatchType, JobRuntimeSpec, Message, MessageType, QwenPawError, Role,
-    RunStatus, ScheduleSpec, TaskType,
+    normalize_resolved_path, ChatSpec, ContentBlock, CronJobRequest, CronJobSpec, DispatchMode,
+    DispatchSpec, DispatchTarget, DispatchType, JobRuntimeSpec, Message, MessageType, QwenPawError,
+    Role, RunStatus, ScheduleSpec, TaskType,
 };
 use qwenpaw_utils::write_json_atomic;
 use regex::Regex;
@@ -1815,7 +1815,7 @@ impl CodexProvider {
                     } else {
                         self.codex_home.join(p)
                     };
-                    if let Ok(canon) = fs::canonicalize(&joined) {
+                    if let Ok(canon) = fs::canonicalize(&joined).map(normalize_resolved_path) {
                         src = canon.to_string_lossy().into_owned();
                     }
                 }
@@ -1837,7 +1837,7 @@ impl CodexProvider {
             if !source.is_empty() {
                 let p = PathBuf::from(&source);
                 if p.is_dir() {
-                    if let Ok(canon) = fs::canonicalize(&p) {
+                    if let Ok(canon) = fs::canonicalize(&p).map(normalize_resolved_path) {
                         resolved_roots.insert(name.clone(), canon);
                     }
                 }
@@ -1911,13 +1911,13 @@ impl CodexProvider {
         let plugin_roots: Vec<PathBuf> = plugins
             .iter()
             .filter_map(|p| p.metadata.get("install_path").and_then(Value::as_str))
-            .filter_map(|s| fs::canonicalize(s).ok())
+            .filter_map(|s| fs::canonicalize(s).ok().map(normalize_resolved_path))
             .collect();
 
         let ws_skills = self
             .workspace_skills_dir
             .as_ref()
-            .and_then(|d| fs::canonicalize(d).ok());
+            .and_then(|d| fs::canonicalize(d).ok().map(normalize_resolved_path));
 
         let mut skills = Vec::new();
         let mut seen = HashSet::new();
@@ -1929,7 +1929,7 @@ impl CodexProvider {
                 if is_symlink(parent) {
                     continue;
                 }
-                let Ok(dir) = fs::canonicalize(parent) else {
+                let Ok(dir) = fs::canonicalize(parent).map(normalize_resolved_path) else {
                     continue;
                 };
                 if !seen.insert(dir.clone()) {
@@ -2187,7 +2187,7 @@ impl CodexProvider {
         for name in CODEX_CURATED_MEMORY_FILES {
             let p = memories_root.join(name);
             if !is_symlink(&p) && p.is_file() {
-                if let Ok(canon) = fs::canonicalize(&p) {
+                if let Ok(canon) = fs::canonicalize(&p).map(normalize_resolved_path) {
                     global_files.push(SourceMemoryFile {
                         source_path: canon,
                         relative_path: PathBuf::from(name),
@@ -2692,7 +2692,8 @@ fn read_codex_rollout_metadata(path: &Path) -> Option<CodexRolloutRecord> {
     if thread_id.is_empty() {
         return None;
     }
-    let canon = fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+    let canon =
+        normalize_resolved_path(fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf()));
     Some(CodexRolloutRecord {
         thread_id,
         path: canon.clone(),
@@ -3372,7 +3373,7 @@ fn read_codex_cached_plugin(
         .parent()
         .and_then(|p| p.parent())
         .filter(|p| !is_symlink(p) && p.is_dir())
-        .and_then(|p| fs::canonicalize(p).ok());
+        .and_then(|p| fs::canonicalize(p).ok().map(normalize_resolved_path));
     let version = manifest
         .get("version")
         .and_then(Value::as_str)
@@ -3406,7 +3407,7 @@ fn resolve_qwen_plugin_source(root: &Path, plugin_name: &str) -> String {
         let direct = root.join(plugin_name);
         if direct.join("plugin.json").is_file() {
             return fs::canonicalize(direct)
-                .map(|p| p.to_string_lossy().into_owned())
+                .map(|p| normalize_resolved_path(p).to_string_lossy().into_owned())
                 .unwrap_or_default();
         }
         return String::new();
@@ -3457,7 +3458,7 @@ fn resolve_qwen_plugin_source(root: &Path, plugin_name: &str) -> String {
                 p = parent.join(p);
             }
         }
-        if let Ok(canon) = fs::canonicalize(&p) {
+        if let Ok(canon) = fs::canonicalize(&p).map(normalize_resolved_path) {
             if canon.join("plugin.json").is_file() {
                 return canon.to_string_lossy().into_owned();
             }
@@ -3731,7 +3732,7 @@ impl QoderProvider {
                 }
             }
             for dir in candidates {
-                let Ok(canon) = fs::canonicalize(&dir) else {
+                let Ok(canon) = fs::canonicalize(&dir).map(normalize_resolved_path) else {
                     continue;
                 };
                 if !seen.insert(canon.clone()) {
@@ -3875,7 +3876,7 @@ impl QoderProvider {
                     name,
                     source: if root.is_dir() {
                         fs::canonicalize(&root)
-                            .map(|p| p.to_string_lossy().into_owned())
+                            .map(|p| normalize_resolved_path(p).to_string_lossy().into_owned())
                             .unwrap_or_default()
                     } else {
                         String::new()
@@ -4751,7 +4752,7 @@ fn read_json_bounded(path: &Path) -> Option<Value> {
 
 fn collect_markdown_memory_files(root: &Path) -> Vec<SourceMemoryFile> {
     let mut files = Vec::new();
-    let Ok(canon_root) = fs::canonicalize(root) else {
+    let Ok(canon_root) = fs::canonicalize(root).map(normalize_resolved_path) else {
         return files;
     };
     for p in collect_files_recursive(&canon_root, Some("md"), MAX_MEMORY_FILES) {
@@ -5140,7 +5141,7 @@ fn hash_skill_tree(hasher: &mut Sha256, root: &Path) -> Result<()> {
             root.display()
         )));
     }
-    let canon_root = fs::canonicalize(root)?;
+    let canon_root = normalize_resolved_path(fs::canonicalize(root)?);
     let mut entries_count = 0usize;
     let mut files_count = 0usize;
     let mut total_bytes = 0usize;
@@ -5166,7 +5167,7 @@ fn hash_skill_tree(hasher: &mut Sha256, root: &Path) -> Result<()> {
                     child.display()
                 )));
             }
-            let canon_child = fs::canonicalize(&child)?;
+            let canon_child = normalize_resolved_path(fs::canonicalize(&child)?);
             if !canon_child.starts_with(&canon_root) {
                 return Err(QwenPawError::Validation(format!(
                     "Skill entry escapes root: {}",
@@ -6347,9 +6348,11 @@ fn local_existing_dir(raw: &str) -> Option<String> {
     if !p.is_absolute() || !p.is_dir() {
         return None;
     }
-    fs::canonicalize(p)
-        .ok()
-        .map(|canon| canon.to_string_lossy().into_owned())
+    fs::canonicalize(p).ok().map(|canon| {
+        normalize_resolved_path(canon)
+            .to_string_lossy()
+            .into_owned()
+    })
 }
 
 fn safe_memory_key(project: &SourceMemoryProject) -> String {
@@ -6883,7 +6886,7 @@ pub fn build_imported_cron_job(
         "portability_review_required": true,
     });
     if cwd_available {
-        if let Ok(canon) = fs::canonicalize(task.cwd.trim()) {
+        if let Ok(canon) = fs::canonicalize(task.cwd.trim()).map(normalize_resolved_path) {
             request_context["project_dir"] = json!(canon.to_string_lossy().as_ref());
         }
     }

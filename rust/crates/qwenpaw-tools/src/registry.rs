@@ -219,9 +219,8 @@ impl ToolContext {
     /// Resolve a user-supplied file path relative to `project_dir` (if set) or `workspace_dir`.
     pub fn resolve_path(&self, raw: &str) -> PathBuf {
         let trimmed = raw.trim();
-        let home = std::env::var("HOME").ok();
-        let userprofile = std::env::var("USERPROFILE").ok();
-        let expanded = expand_tilde_with(trimmed, home.as_deref(), userprofile.as_deref());
+        let home = qwenpaw_types::constants::current_home_dir();
+        let expanded = qwenpaw_types::constants::expand_tilde(trimmed, home.as_deref());
         if expanded.is_absolute() {
             expanded
         } else {
@@ -233,6 +232,7 @@ impl ToolContext {
     }
 }
 
+#[cfg(test)]
 fn expand_tilde_with(raw: &str, home: Option<&str>, userprofile: Option<&str>) -> PathBuf {
     let resolved_home = home
         .filter(|v| !v.is_empty())

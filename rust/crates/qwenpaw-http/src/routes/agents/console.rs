@@ -20,7 +20,7 @@ use futures_util::StreamExt;
 use qwenpaw_agent::{extract_assistant_text_from_events, ProjectDirInput, Workspace};
 use qwenpaw_security::approval_display_fields;
 use qwenpaw_storage::{ConsolePushMessage, InboxEvent, InboxQuery, NotificationEvent};
-use qwenpaw_types::constants::DEFAULT_STREAM_TASK_TIMEOUT_SECONDS;
+use qwenpaw_types::constants::{normalize_resolved_path, DEFAULT_STREAM_TASK_TIMEOUT_SECONDS};
 use qwenpaw_types::schemas::{AgentRequest, Message};
 use qwenpaw_types::{QwenPawError, SessionSource, DEFAULT_CHANNEL};
 use serde::{Deserialize, Serialize};
@@ -659,7 +659,7 @@ pub async fn post_console_upload(
     let stored_name = format!("{}_{}", Uuid::new_v4().simple(), safe_name);
     let dest = media_dir.join(stored_name);
     fs::write(&dest, &data).map_err(QwenPawError::from)?;
-    let resolved = fs::canonicalize(&dest).unwrap_or(dest);
+    let resolved = normalize_resolved_path(fs::canonicalize(&dest).unwrap_or(dest));
 
     Ok(CompactJson(json!({
         "url": resolved.to_string_lossy(),

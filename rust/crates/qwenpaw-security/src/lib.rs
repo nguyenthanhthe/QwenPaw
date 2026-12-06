@@ -17,6 +17,8 @@ mod shell_norm;
 pub mod skill_scanner;
 pub mod tool_guard;
 
+pub use shell_norm::{current_home_dir_with, expand_user_with};
+
 pub use auth::{
     check_runtime_internal_token, extract_token, hash_password, is_loopback_ip, is_trusted_proxy,
     normalize_ip, resolve_client_ip, runtime_token_matches, verify_password, AuthFileData,
@@ -44,11 +46,12 @@ pub use skill_scanner::{
     SecurityRule, Severity, SkillAnalyzer, SkillFile, SkillScanner, ThreatCategory, WhitelistEntry,
 };
 pub use tool_guard::{
-    classify_destructive_command, ensure_file_guard_paths, format_channel_approval_body,
-    format_findings_summary, is_command_catastrophic, is_command_destructive,
-    is_path_outside_boundary, load_default_rules, load_rules_from_directory, load_rules_from_str,
-    load_rules_from_yaml, ApprovalDecision, ApprovalScope, DestructiveKind, FileGuardian,
-    FilePathToolGuardian, GuardFinding, GuardRule, GuardSeverity, GuardThreatCategory,
-    RuleBasedToolGuardian, RuleGuardian, SharedSafetyToolGuardian, ShellEvasionGuardian,
-    ToolExecutionLevel, ToolGuardEngine, ToolGuardResult, ToolGuardian, TOOL_GUARD_DENIED_MARK,
+    classify_destructive_command, ensure_file_guard_paths, ensure_file_guard_paths_with,
+    format_channel_approval_body, format_findings_summary, is_command_catastrophic,
+    is_command_destructive, is_path_outside_boundary, load_default_rules,
+    load_rules_from_directory, load_rules_from_str, load_rules_from_yaml, ApprovalDecision,
+    ApprovalScope, DestructiveKind, FileGuardian, FilePathToolGuardian, GuardFinding, GuardRule,
+    GuardSeverity, GuardThreatCategory, RuleBasedToolGuardian, RuleGuardian,
+    SharedSafetyToolGuardian, ShellEvasionGuardian, ToolExecutionLevel, ToolGuardEngine,
+    ToolGuardResult, ToolGuardian, TOOL_GUARD_DENIED_MARK,
 };

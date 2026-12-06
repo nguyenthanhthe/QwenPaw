@@ -917,3 +917,31 @@ async fn kernel_cdp_page_lifecycle_and_chrome_bridge_routing() {
     cdp_server.abort();
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
+
+#[test]
+fn chrome_bridge_extract_request_token_handles_non_ascii_utf8_headers() {
+    assert_eq!(
+        ChromeBridgeHub::extract_request_token(Some("中中中中"), Some("fallback-tok")),
+        "fallback-tok"
+    );
+    assert_eq!(
+        ChromeBridgeHub::extract_request_token(Some("ééééé"), Some("fallback-tok")),
+        "fallback-tok"
+    );
+    assert_eq!(
+        ChromeBridgeHub::extract_request_token(Some("Bearéé tok"), Some("fallback-tok")),
+        "fallback-tok"
+    );
+    assert_eq!(
+        ChromeBridgeHub::extract_request_token(Some("中中中中"), None),
+        ""
+    );
+    assert_eq!(
+        ChromeBridgeHub::extract_request_token(Some("  bEaReR  中文token  "), Some("fallback-tok")),
+        "中文token"
+    );
+    assert_eq!(
+        ChromeBridgeHub::extract_request_token(Some("Bearer   "), Some("fallback-tok")),
+        "fallback-tok"
+    );
+}

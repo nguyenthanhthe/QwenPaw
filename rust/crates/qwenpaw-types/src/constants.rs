@@ -257,12 +257,15 @@ impl EnvVarLoader {
 // Path normalization & directory resolution
 // ---------------------------------------------------------------------------
 
-/// Strip Windows verbatim prefixes (`\\?\UNC\`, `\\?\X:\`) on Windows.
-pub fn normalize_resolved_path(path: PathBuf) -> PathBuf {
-    #[cfg(windows)]
-    {
+/// Strip Windows verbatim prefixes (`\\?\UNC\`, `\\?\X:\`) when `windows` is `true`.
+pub fn normalize_resolved_path_with(path: PathBuf, windows: bool) -> PathBuf {
+    if windows {
         let raw = path.to_string_lossy();
-        if raw.len() >= 8 && raw[..8].eq_ignore_ascii_case(r"\\?\unc\") {
+        if raw
+            .as_bytes()
+            .get(..8)
+            .is_some_and(|b| b.eq_ignore_ascii_case(br"\\?\unc\"))
+        {
             return PathBuf::from(format!(r"\\{}", &raw[8..]));
         }
         if let Some(rest) = raw.strip_prefix(r"\\?\") {
@@ -279,19 +282,71 @@ pub fn normalize_resolved_path(path: PathBuf) -> PathBuf {
     path
 }
 
-fn current_home_dir() -> Option<PathBuf> {
-    if let Some(home) = env::var_os("HOME") {
-        if !home.is_empty() {
-            return Some(PathBuf::from(home));
-        }
-    }
-    #[cfg(windows)]
-    if let Some(profile) = env::var_os("USERPROFILE") {
-        if !profile.is_empty() {
+/// Strip Windows verbatim prefixes (`\\?\UNC\`, `\\?\X:\`) on Windows.
+pub fn normalize_resolved_path(path: PathBuf) -> PathBuf {
+    normalize_resolved_path_with(path, cfg!(windows))
+}
+
+/// Resolve the current user's home directory using an explicit env lookup.
+///
+/// When `windows` is `true`, follows Python `ntpath.expanduser` priority with
+/// a `HOME` fallback for synthetic harnesses:
+/// 1. `USERPROFILE` (non-empty)
+/// 2. `HOMEDRIVE` + `HOMEPATH` (when `HOMEPATH` is non-empty)
+/// 3. `HOME` (non-empty)
+///
+/// On Unix (`windows = false`), checks `HOME` (non-empty).
+pub fn resolve_home_dir_with<F>(lookup: F, windows: bool) -> Option<PathBuf>
+where
+    F: Fn(&str) -> Option<std::ffi::OsString>,
+{
+    let non_empty = |key: &str| -> Option<std::ffi::OsString> {
+        lookup(key).and_then(|val| {
+            let text = val.to_string_lossy();
+            let trimmed = text.trim();
+            if trimmed.is_empty() {
+                None
+            } else if trimmed.len() == text.len() {
+                Some(val)
+            } else {
+                Some(std::ffi::OsString::from(trimmed))
+            }
+        })
+    };
+
+    if windows {
+        if let Some(profile) = non_empty("USERPROFILE") {
             return Some(PathBuf::from(profile));
         }
+        if let Some(home_path) = non_empty("HOMEPATH") {
+            let combined = match non_empty("HOMEDRIVE") {
+                Some(drive) => {
+                    let drive_s = drive.to_string_lossy();
+                    let path_s = home_path.to_string_lossy();
+                    if drive_s.ends_with(['\\', '/']) && path_s.starts_with(['\\', '/']) {
+                        std::ffi::OsString::from(format!(
+                            "{}{}",
+                            drive_s.trim_end_matches(['\\', '/']),
+                            path_s
+                        ))
+                    } else {
+                        let mut buf = drive;
+                        buf.push(&home_path);
+                        buf
+                    }
+                }
+                None => home_path,
+            };
+            return Some(PathBuf::from(combined));
+        }
     }
-    None
+
+    non_empty("HOME").map(PathBuf::from)
+}
+
+/// Resolve the current user's home directory from the process environment.
+pub fn current_home_dir() -> Option<PathBuf> {
+    resolve_home_dir_with(|k| env::var_os(k), cfg!(windows))
 }
 
 /// Expand leading `~` or `~/...` against `home`.

@@ -227,15 +227,53 @@ fn wildcard_match(pattern: &str, text: &str) -> bool {
     true
 }
 
+fn normalize_path_variants(p: &Path) -> Vec<String> {
+    let raw = p.to_string_lossy().into_owned();
+    let stripped = raw.strip_prefix(r"\\?\").unwrap_or(&raw).to_string();
+    let mut bases = Vec::new();
+    if !raw.is_empty() {
+        bases.push(raw);
+    }
+    if !stripped.is_empty() {
+        if stripped.len() >= 2
+            && stripped.as_bytes()[0].is_ascii_alphabetic()
+            && stripped.as_bytes()[1] == b':'
+        {
+            let verbatim = format!(r"\\?\{stripped}");
+            if !bases.contains(&verbatim) {
+                bases.insert(0, verbatim);
+            }
+        }
+        if !bases.contains(&stripped) {
+            bases.push(stripped);
+        }
+    }
+    let mut out = Vec::new();
+    for base in bases {
+        let json_escaped = base.replace('\\', r"\\");
+        let slashed = base.replace('\\', "/");
+        for cand in [json_escaped, base, slashed] {
+            if !cand.is_empty() && !out.contains(&cand) {
+                out.push(cand);
+            }
+        }
+    }
+    out
+}
+
 fn normalize_actual_body(raw: &str, work_dir: &Path, secret_dir: &Path) -> String {
     let mut s = raw.to_string();
-    let sd_str = secret_dir.to_string_lossy().replace('\\', "/");
-    let wd_str = work_dir.to_string_lossy().replace('\\', "/");
-    if !sd_str.is_empty() {
-        s = s.replace(&sd_str, "/tmp/cwd/rust/app-seed.secret");
+    for sd in normalize_path_variants(secret_dir) {
+        let trailing_win = format!(r"{sd}\\");
+        s = s.replace(&trailing_win, "/tmp/cwd/rust/app-seed.secret/");
+        s = s.replace(&sd, "/tmp/cwd/rust/app-seed.secret");
     }
-    if !wd_str.is_empty() {
-        s = s.replace(&wd_str, "/tmp/cwd/rust/app-seed");
+    for wd in normalize_path_variants(work_dir) {
+        let ws_win = format!(r"{wd}\\workspaces\\");
+        s = s.replace(&ws_win, "/tmp/cwd/rust/app-seed/workspaces/");
+        let trailing_win = format!(r"{wd}\\");
+        s = s.replace(&trailing_win, "/tmp/cwd/rust/app-seed/");
+        s = s.replace(&wd, "/tmp/cwd/rust/app-seed");
     }
     s
 }
@@ -326,6 +364,74 @@ fn verify_case_body(
             ));
         }
         return Ok(());
+    }
+
+    // 23-config-security-file-guard: paths[1..=2] depend on host HOME / USERPROFILE & OS sep.
+    if case.name == "23-config-security-file-guard" {
+        let obj: indexmap::IndexMap<String, Value> = serde_json::from_str(actual_raw)
+            .map_err(|e| format!("invalid JSON in 23-config-security-file-guard: {e}"))?;
+        let keys: Vec<&str> = obj.keys().map(String::as_str).collect();
+        if keys != ["enabled", "paths", "allow_preview_outside_workspace"] {
+            return Err(format!(
+                "23-config-security-file-guard unexpected keys: {keys:?}"
+            ));
+        }
+        if obj.get("enabled") != Some(&Value::Bool(true))
+            || obj.get("allow_preview_outside_workspace") != Some(&Value::Bool(true))
+        {
+            return Err(format!(
+                "23-config-security-file-guard unexpected flags: {actual_raw}"
+            ));
+        }
+        let paths = obj
+            .get("paths")
+            .and_then(Value::as_array)
+            .ok_or("23-config-security-file-guard missing paths array")?;
+        if paths.len() != 3 {
+            return Err(format!(
+                "23-config-security-file-guard expected 3 paths, got {}: {paths:?}",
+                paths.len()
+            ));
+        }
+        let sd_raw = secret_dir.to_string_lossy();
+        let sd_norm = format!(
+            "{}/",
+            sd_raw
+                .strip_prefix(r"\\?\")
+                .unwrap_or(&sd_raw)
+                .replace('\\', "/")
+                .trim_end_matches('/')
+        );
+        let p0 = paths[0]
+            .as_str()
+            .map(|p| p.replace('\\', "/"))
+            .unwrap_or_default();
+        let p1 = paths[1]
+            .as_str()
+            .map(|p| p.replace('\\', "/"))
+            .unwrap_or_default();
+        let p2 = paths[2]
+            .as_str()
+            .map(|p| p.replace('\\', "/"))
+            .unwrap_or_default();
+        if p0 != sd_norm || !p1.ends_with("/.copaw.secret/") || !p2.ends_with("/.qwenpaw.secret/") {
+            return Err(format!(
+                "23-config-security-file-guard unexpected paths (expected secret={sd_norm}): {paths:?}"
+            ));
+        }
+        return Ok(());
+    }
+
+    // 25-config-security-sandbox-deny: platform_supported is true on Windows vs false on Linux.
+    #[cfg(windows)]
+    if case.name == "25-config-security-sandbox-deny" {
+        let expected_win = r#"{"active":false,"protected_paths":[],"failed_paths":[],"platform_supported":true,"message":null}"#;
+        if actual_raw == expected_win {
+            return Ok(());
+        }
+        return Err(format!(
+            "25-config-security-sandbox-deny Windows mismatch:\n  actual:   {actual_raw}\n  expected: {expected_win}"
+        ));
     }
 
     let normalized = normalize_actual_body(actual_raw, work_dir, secret_dir);
@@ -842,4 +948,39 @@ async fn real_tcp_auth_middleware_login_and_token_enforcement() {
         .await
         .unwrap();
     assert_eq!(r_theme.status(), reqwest::StatusCode::OK);
+}
+
+#[test]
+fn windows_path_normalization_and_case23_structural_check() {
+    let win_work = Path::new(r"C:\Users\runner\work");
+    let win_secret = Path::new(r"\\?\C:\Users\runner\secret");
+
+    let raw32 = r#"{"agents":[{"id":"default","workspace_dir":"C:\\Users\\runner\\work\\workspaces\\default"}]}"#;
+    let norm32 = normalize_actual_body(raw32, win_work, win_secret);
+    assert_eq!(
+        norm32,
+        r#"{"agents":[{"id":"default","workspace_dir":"/tmp/cwd/rust/app-seed/workspaces/default"}]}"#
+    );
+
+    let raw56 = serde_json::json!({
+        "auto_enabled": false,
+        "has_checkpoints": false,
+        "workspace_dir": r"\\?\C:\Users\runner\work\workspaces\default",
+    })
+    .to_string();
+    let norm56 = normalize_actual_body(&raw56, win_work, win_secret);
+    assert_eq!(
+        norm56,
+        r#"{"auto_enabled":false,"has_checkpoints":false,"workspace_dir":"/tmp/cwd/rust/app-seed/workspaces/default"}"#
+    );
+
+    let case23 = GoldenCase {
+        name: "23-config-security-file-guard".to_string(),
+        ..GoldenCase::default()
+    };
+    let actual23 = r#"{"enabled":true,"paths":["C:\\Users\\runner\\secret\\","C:\\Users\\runner\\.copaw.secret\\","C:\\Users\\runner\\.qwenpaw.secret\\"],"allow_preview_outside_workspace":true}"#;
+    assert!(verify_case_body(&case23, actual23, win_work, win_secret).is_ok());
+
+    let bad_order = r#"{"paths":["C:\\Users\\runner\\secret\\","C:\\Users\\runner\\.copaw.secret\\","C:\\Users\\runner\\.qwenpaw.secret\\"],"enabled":true,"allow_preview_outside_workspace":true}"#;
+    assert!(verify_case_body(&case23, bad_order, win_work, win_secret).is_err());
 }

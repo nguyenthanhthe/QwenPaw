@@ -27,7 +27,8 @@ use qwenpaw_skills_mcp::{
     McpAccessEffect, McpAccessPolicy, McpClientCreateRequest, McpManager, McpTransport,
 };
 use qwenpaw_types::{
-    AgentRequest, Event, Message, QwenPawError, Result, RunStatus, TokenUsageRecord,
+    normalize_resolved_path, AgentRequest, Event, Message, QwenPawError, Result, RunStatus,
+    TokenUsageRecord,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -658,7 +659,9 @@ pub struct AcpPermissionAdapter {
 impl AcpPermissionAdapter {
     pub fn new(cwd: impl AsRef<Path>, trusted: bool) -> Self {
         let raw = cwd.as_ref();
-        let resolved = std::fs::canonicalize(raw).unwrap_or_else(|_| raw.to_path_buf());
+        let resolved = normalize_resolved_path(
+            std::fs::canonicalize(raw).unwrap_or_else(|_| raw.to_path_buf()),
+        );
         Self {
             cwd: resolved.to_string_lossy().into_owned(),
             trusted,
@@ -980,7 +983,7 @@ impl AcpPermissionAdapter {
         }
         let p = Path::new(raw);
         if p.is_absolute() {
-            if let Ok(canon) = std::fs::canonicalize(p) {
+            if let Ok(canon) = std::fs::canonicalize(p).map(normalize_resolved_path) {
                 if let Ok(rel) = canon.strip_prefix(&self.cwd) {
                     return rel.to_string_lossy().into_owned();
                 }
@@ -1310,7 +1313,7 @@ impl AcpServer {
             })
             .and_then(Value::as_bool)
             .unwrap_or(false);
-        let user_id = format!("acp_{}", &session_id[..session_id.len().min(8)]);
+        let user_id = format!("acp_{}", session_id.chars().take(8).collect::<String>());
 
         let cfg = AcpSessionConfig {
             session_id: session_id.clone(),
@@ -1395,7 +1398,7 @@ impl AcpServer {
                 .map_err(acp_to_rpc_error)?;
         }
 
-        let user_id = format!("acp_{}", &session_id[..session_id.len().min(8)]);
+        let user_id = format!("acp_{}", session_id.chars().take(8).collect::<String>());
         let cfg = AcpSessionConfig {
             session_id: session_id.clone(),
             cwd: PathBuf::from(&cwd_str),
@@ -4279,5 +4282,52 @@ mod tests {
         });
         let blocked_resp = client.handle_request_permission(kimi_tc, options).await;
         assert_eq!(blocked_resp.outcome, RequestPermissionOutcome::Cancelled);
+    }
+
+    #[tokio::test]
+    async fn acp_server_load_session_handles_non_ascii_session_id_across_byte_8() {
+        let exec = Arc::new(MockExecutor::new());
+        let server = Arc::new(AcpServer::new(exec, "default"));
+
+        let (client_io, server_io) = tokio::io::duplex(64 * 1024);
+        let (srv_read, srv_write) = tokio::io::split(server_io);
+        let (cli_read, mut cli_write) = tokio::io::split(client_io);
+
+        let srv_handle =
+            tokio::spawn(async move { server.serve(BufReader::new(srv_read), srv_write).await });
+        let mut reader = BufReader::new(cli_read);
+
+        let load_req = json!({
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "session/load",
+            "params": {
+                "sessionId": "会话测试1234",
+                "cwd": "."
+            }
+        })
+        .to_string()
+            + "\n";
+        cli_write.write_all(load_req.as_bytes()).await.unwrap();
+
+        let mut saw_load_resp = false;
+        let mut saw_commands = false;
+        for _ in 0..2 {
+            let msg = read_json_line(&mut reader).await;
+            if msg.get("id") == Some(&json!(1)) {
+                assert!(msg.get("error").is_none(), "unexpected error: {msg}");
+                assert_eq!(msg["result"]["_meta"][ACP_AGENT_META_KEY], "default");
+                saw_load_resp = true;
+            } else if msg.get("method") == Some(&json!("session/update")) {
+                assert_eq!(msg["params"]["sessionId"], "会话测试1234");
+                saw_commands = true;
+            }
+        }
+        assert!(saw_load_resp);
+        assert!(saw_commands);
+
+        drop(cli_write);
+        drop(reader);
+        srv_handle.await.unwrap().unwrap();
     }
 }

@@ -282,6 +282,81 @@ fn sqlite_uri_posix_and_windows_paths() {
     assert!(sqlite_uri_from_str(r"relative\db.sqlite", true, SqliteOpenMode::Ro).is_err());
 }
 
+#[test]
+fn sqlite_uri_handles_non_ascii_utf8_verbatim_and_unc_paths() {
+    assert_eq!(
+        sqlite_uri_from_str(r"\\?\C:\中文\db.sqlite", true, SqliteOpenMode::Rw).unwrap(),
+        "file:///C:/%E4%B8%AD%E6%96%87/db.sqlite?mode=rw"
+    );
+    assert_eq!(
+        sqlite_uri_from_str(r"\\?\C:\é", true, SqliteOpenMode::Ro).unwrap(),
+        "file:///C:/%C3%A9?mode=ro"
+    );
+    assert_eq!(
+        sqlite_uri_from_str(r"\\?\UNC\服务器\共享\db.sqlite", true, SqliteOpenMode::Ro).unwrap(),
+        "file:////%E6%9C%8D%E5%8A%A1%E5%99%A8/%E5%85%B1%E4%BA%AB/db.sqlite?mode=ro"
+    );
+    assert_eq!(
+        sqlite_uri_from_str(r"\\?\unc\服务器\共享\db.sqlite", true, SqliteOpenMode::Rwc).unwrap(),
+        "file:////%E6%9C%8D%E5%8A%A1%E5%99%A8/%E5%85%B1%E4%BA%AB/db.sqlite?mode=rwc"
+    );
+    assert!(sqlite_uri_from_str(r"\\?\ab中", true, SqliteOpenMode::Ro).is_err());
+
+    // Forward-slash and mixed-slash Windows verbatim drive & UNC paths (PureWindowsPath parity)
+    assert_eq!(
+        sqlite_uri_from_str("//?/C:/中文/db.sqlite", true, SqliteOpenMode::Ro).unwrap(),
+        "file:///C:/%E4%B8%AD%E6%96%87/db.sqlite?mode=ro"
+    );
+    assert_eq!(
+        sqlite_uri_from_str("//?/unc/服务器/共享/db.sqlite", true, SqliteOpenMode::Ro).unwrap(),
+        "file:////%E6%9C%8D%E5%8A%A1%E5%99%A8/%E5%85%B1%E4%BA%AB/db.sqlite?mode=ro"
+    );
+    assert_eq!(
+        sqlite_uri_from_str(r"\\?\UNC/服务器/共享/db.sqlite", true, SqliteOpenMode::Ro).unwrap(),
+        "file:////%E6%9C%8D%E5%8A%A1%E5%99%A8/%E5%85%B1%E4%BA%AB/db.sqlite?mode=ro"
+    );
+    assert_eq!(
+        sqlite_uri_from_str(r"//?/UNC\服务器\共享\db.sqlite", true, SqliteOpenMode::Ro).unwrap(),
+        "file:////%E6%9C%8D%E5%8A%A1%E5%99%A8/%E5%85%B1%E4%BA%AB/db.sqlite?mode=ro"
+    );
+    assert!(sqlite_uri_from_str("//?/ab中", true, SqliteOpenMode::Ro).is_err());
+    assert!(sqlite_uri_from_str("//?/pipe/foo", true, SqliteOpenMode::Ro).is_err());
+    assert!(sqlite_uri_from_str("//?/C:", true, SqliteOpenMode::Ro).is_err());
+    assert!(sqlite_uri_from_str("//?/UNC/服务器", true, SqliteOpenMode::Ro).is_err());
+
+    #[cfg(windows)]
+    {
+        assert_eq!(
+            sqlite_uri(Path::new("//?/C:/中文/db.sqlite"), SqliteOpenMode::Ro).unwrap(),
+            "file:///C:/%E4%B8%AD%E6%96%87/db.sqlite?mode=ro"
+        );
+        assert_eq!(
+            sqlite_uri(
+                Path::new("//?/unc/服务器/共享/db.sqlite"),
+                SqliteOpenMode::Ro
+            )
+            .unwrap(),
+            "file:////%E6%9C%8D%E5%8A%A1%E5%99%A8/%E5%85%B1%E4%BA%AB/db.sqlite?mode=ro"
+        );
+        assert_eq!(
+            sqlite_uri(
+                Path::new(r"\\?\UNC/服务器/共享/db.sqlite"),
+                SqliteOpenMode::Ro
+            )
+            .unwrap(),
+            "file:////%E6%9C%8D%E5%8A%A1%E5%99%A8/%E5%85%B1%E4%BA%AB/db.sqlite?mode=ro"
+        );
+        assert_eq!(
+            sqlite_uri(
+                Path::new(r"//?/UNC\服务器\共享\db.sqlite"),
+                SqliteOpenMode::Ro
+            )
+            .unwrap(),
+            "file:////%E6%9C%8D%E5%8A%A1%E5%99%A8/%E5%85%B1%E4%BA%AB/db.sqlite?mode=ro"
+        );
+    }
+}
+
 // ---------------------------------------------------------------------------
 // 7. HTML to Markdown
 // ---------------------------------------------------------------------------

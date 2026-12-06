@@ -31,10 +31,11 @@ use qwenpaw_security::skill_scanner::{
     WhitelistEntry,
 };
 use qwenpaw_security::tool_guard::{
-    classify_destructive_command, format_channel_approval_body, format_findings_summary,
-    is_command_catastrophic, is_command_destructive, is_path_outside_boundary, load_default_rules,
-    load_rules_from_directory, ApprovalDecision, ApprovalScope, DestructiveKind, FileGuardian,
-    GuardSeverity, RuleGuardian, ShellEvasionGuardian, ToolExecutionLevel, ToolGuardEngine,
+    classify_destructive_command, ensure_file_guard_paths_with, format_channel_approval_body,
+    format_findings_summary, is_command_catastrophic, is_command_destructive,
+    is_path_outside_boundary, load_default_rules, load_rules_from_directory, ApprovalDecision,
+    ApprovalScope, DestructiveKind, FileGuardian, FilePathToolGuardian, GuardSeverity,
+    RuleGuardian, ShellEvasionGuardian, ToolExecutionLevel, ToolGuardEngine, ToolGuardian,
 };
 use serde_json::{json, Value};
 
@@ -857,4 +858,158 @@ fn audit_logger_pagination_and_approval_service_lifecycle() {
 
     // Ensure PathBuf unused import doesn't warn
     let _ = PathBuf::from(".");
+}
+
+#[test]
+fn file_path_guardian_handles_non_ascii_utf8_verbatim_and_unc_paths() {
+    let mut guardian = FilePathToolGuardian::with_exact_sensitive_paths(Vec::<String>::new())
+        .with_workspace_root(r"C:\app\ws");
+    guardian.set_sensitive_files([
+        r"C:\中文\secret.key",
+        r"C:\é",
+        r"\\?\UNC\服务器\共享\file.txt",
+    ]);
+
+    for (path, expect_block) in [
+        (r"\\?\C:\中文\secret.key", true),
+        (r"\\?\C:\é", true),
+        (r"\\?\ab中", false),
+        (r"\\?\UNC\服务器\共享\file.txt", true),
+        ("//?/unc/服务器/共享/file.txt", true),
+        (r"D:\public\readme.txt", false),
+    ] {
+        let mut params = BTreeMap::new();
+        params.insert("file_path".to_string(), json!(path));
+        let findings = guardian.guard("read_file", &params);
+        assert_eq!(
+            !findings.is_empty(),
+            expect_block,
+            "unexpected FilePathToolGuardian result for path={path:?}"
+        );
+    }
+}
+
+#[test]
+fn ensure_file_guard_paths_windows_userprofile_beats_msys_home() {
+    use std::collections::HashMap;
+    use std::ffi::OsString;
+
+    let tmp = tempfile::tempdir().unwrap();
+    let msys_home = tmp.path().join("msys_home");
+    let win_profile = tmp.path().join("win_userprofile");
+    fs::create_dir_all(&msys_home).unwrap();
+    fs::create_dir_all(&win_profile).unwrap();
+
+    let msys_str = msys_home.to_string_lossy().into_owned();
+    let win_str = win_profile.to_string_lossy().into_owned();
+    let map: HashMap<&str, OsString> = HashMap::from([
+        ("HOME", OsString::from(msys_str.as_str())),
+        ("USERPROFILE", OsString::from(win_str.as_str())),
+    ]);
+    let lookup = |k: &str| map.get(k).cloned();
+
+    let win_paths = ensure_file_guard_paths_with(Vec::<String>::new(), lookup, true);
+    assert!(
+        win_paths.iter().all(|p| p.starts_with(&win_str)),
+        "expected all Windows paths under USERPROFILE={win_str}, got {win_paths:?}"
+    );
+    assert!(
+        !win_paths.iter().any(|p| p.starts_with(&msys_str)),
+        "MSYS HOME should not shadow USERPROFILE on Windows: {win_paths:?}"
+    );
+
+    let unix_paths = ensure_file_guard_paths_with(Vec::<String>::new(), lookup, false);
+    assert!(
+        unix_paths.iter().all(|p| p.starts_with(&msys_str)),
+        "expected all Unix paths under HOME={msys_str}, got {unix_paths:?}"
+    );
+}
+
+#[test]
+fn reexported_home_helpers_and_unc_boundary_parity() {
+    use std::collections::HashMap;
+    use std::ffi::OsString;
+
+    // LOW-2: public re-exports from crate root
+    let posix_map: HashMap<&str, OsString> =
+        HashMap::from([("HOME", OsString::from("/Users/Alice"))]);
+    let posix_lookup = |k: &str| posix_map.get(k).cloned();
+    assert_eq!(
+        qwenpaw_security::current_home_dir_with(posix_lookup, false),
+        Some(PathBuf::from("/Users/Alice"))
+    );
+    assert_eq!(
+        qwenpaw_security::expand_user_with(r"~\.qwenpaw.secret\master.key", posix_lookup, false),
+        "/Users/Alice/.qwenpaw.secret/master.key"
+    );
+    assert_eq!(
+        qwenpaw_security::expand_user_with("~/.qwenpaw.secret/master.key", posix_lookup, false),
+        "/Users/Alice/.qwenpaw.secret/master.key"
+    );
+
+    let win_map: HashMap<&str, OsString> =
+        HashMap::from([("USERPROFILE", OsString::from(r"C:\Users\Alice"))]);
+    let win_lookup = |k: &str| win_map.get(k).cloned();
+    assert_eq!(
+        qwenpaw_security::current_home_dir_with(win_lookup, true),
+        Some(PathBuf::from(r"C:\Users\Alice"))
+    );
+    assert_eq!(
+        qwenpaw_security::expand_user_with(r"~\.qwenpaw.secret\master.key", win_lookup, true),
+        r"C:\Users\Alice\.qwenpaw.secret\master.key"
+    );
+
+    // Defect B: is_path_outside_boundary with //?/unc/... vs \\?\UNC\... across resolved/unresolved
+    for (cwd_res, path_res) in [(false, false), (true, true), (true, false), (false, true)] {
+        assert!(!is_path_outside_boundary(
+            "//?/unc/服务器/共享/sub/f.txt",
+            r"\\?\UNC\服务器\共享",
+            cwd_res,
+            path_res
+        ));
+        assert!(!is_path_outside_boundary(
+            r"\\?\UNC/服务器/共享/sub/f.txt",
+            r"\\?\UNC\服务器\共享",
+            cwd_res,
+            path_res
+        ));
+        assert!(!is_path_outside_boundary(
+            r"//?/UNC\服务器\共享\sub\f.txt",
+            r"\\?\UNC\服务器\共享",
+            cwd_res,
+            path_res
+        ));
+        assert!(!is_path_outside_boundary(
+            r"\\?\UNC\服务器\共享\sub\f.txt",
+            "//?/unc/服务器/共享",
+            cwd_res,
+            path_res
+        ));
+        assert!(is_path_outside_boundary(
+            "//?/unc/服务器/共享_evil/sub/f.txt",
+            r"\\?\UNC\服务器\共享",
+            cwd_res,
+            path_res
+        ));
+        assert!(is_path_outside_boundary(
+            "//?/unc/其他/共享/sub/f.txt",
+            r"\\?\UNC\服务器\共享",
+            cwd_res,
+            path_res
+        ));
+    }
+
+    // FilePathToolGuardian handles mixed-slash verbatim UNC variants too
+    let mut guardian = FilePathToolGuardian::with_exact_sensitive_paths(Vec::<String>::new())
+        .with_workspace_root(r"C:\app\ws");
+    guardian.set_sensitive_files([r"\\?\UNC\服务器\共享\file.txt"]);
+    for p in [
+        "//?/unc/服务器/共享/file.txt",
+        r"\\?\UNC/服务器/共享/file.txt",
+        r"//?/UNC\服务器\共享\file.txt",
+    ] {
+        let mut params = BTreeMap::new();
+        params.insert("file_path".to_string(), json!(p));
+        assert_eq!(guardian.guard("read_file", &params).len(), 1);
+    }
 }

@@ -379,3 +379,62 @@ async fn meta_tools_agent_bridge_and_workspace_files() {
     let page = ws.tree("", None, Some(10)).unwrap();
     assert!(page.entries.iter().any(|e| e.name == "AGENTS.md"));
 }
+
+#[test]
+fn workspace_validate_project_dirs_handles_existing_missing_and_verbatim_paths() {
+    let dir = tempdir().unwrap();
+    let ws_root = dir.path().join("ws");
+    let other_dir = dir.path().join("other");
+    fs::create_dir_all(&ws_root).unwrap();
+    fs::create_dir_all(&other_dir).unwrap();
+
+    let ws = WorkspaceFileService::new(&ws_root);
+    let ws_with_dot = ws_root.join(".");
+    let ws_with_parent = other_dir.join("..").join("ws");
+    let missing_sibling = dir.path().join("does_not_exist");
+
+    let entries = vec![
+        (ws_root.display().to_string(), Some("main".to_string())),
+        (ws_with_dot.display().to_string(), None),
+        (ws_with_parent.display().to_string(), None),
+        (other_dir.display().to_string(), Some("other".to_string())),
+        (missing_sibling.display().to_string(), None),
+        ("   ".to_string(), None),
+    ];
+    let views = ws.validate_project_dirs(&entries);
+    assert_eq!(views.len(), 6);
+
+    assert!(views[0].exists && views[0].is_workspace);
+    assert_eq!(views[0].label.as_deref(), Some("main"));
+    assert!(views[1].exists && views[1].is_workspace);
+    assert!(views[2].exists && views[2].is_workspace);
+    assert!(views[3].exists && !views[3].is_workspace);
+    assert!(!views[4].exists && !views[4].is_workspace);
+    assert!(!views[5].exists && !views[5].is_workspace);
+
+    // Non-existent workspace root still compares equal to matching non-existent lexical path.
+    let missing_ws_root = dir.path().join("future_ws");
+    let missing_ws = WorkspaceFileService::new(&missing_ws_root);
+    let missing_equiv = dir.path().join("other").join("..").join("future_ws");
+    let missing_views = missing_ws.validate_project_dirs(&[
+        (missing_ws_root.display().to_string(), None),
+        (missing_equiv.display().to_string(), None),
+        (other_dir.display().to_string(), None),
+    ]);
+    assert!(!missing_views[0].exists && missing_views[0].is_workspace);
+    assert!(!missing_views[1].exists && missing_views[1].is_workspace);
+    assert!(missing_views[2].exists && !missing_views[2].is_workspace);
+
+    #[cfg(windows)]
+    {
+        let canonical = ws_root.canonicalize().unwrap();
+        let raw = canonical.to_string_lossy();
+        let verbatim = if raw.starts_with(r"\\?\") {
+            raw.to_string()
+        } else {
+            format!(r"\\?\{raw}")
+        };
+        let win_views = ws.validate_project_dirs(&[(verbatim, None)]);
+        assert!(win_views[0].exists && win_views[0].is_workspace);
+    }
+}

@@ -24,10 +24,11 @@ use qwenpaw_storage::{
     SteerStore, TokenUsageManager, TranscriptStore, TurnStatus,
 };
 use qwenpaw_types::{
-    truncate_chat_name, BatchArchiveResult, BatchFailure, BatchFailureReason, ChatContextState,
-    ChatGroup, ChatGroupKind, ChatGroupUpdate, ChatHistory, ChatHistoryMetadata, ChatMessagePage,
-    ChatSpec, ChatUpdate, ChatUserMessage, ChatUserMessagePage, Message, QwenPawError, Result,
-    Role, SessionSource, TranscriptCursor, DEFAULT_CHANNEL,
+    normalize_resolved_path, truncate_chat_name, BatchArchiveResult, BatchFailure,
+    BatchFailureReason, ChatContextState, ChatGroup, ChatGroupKind, ChatGroupUpdate, ChatHistory,
+    ChatHistoryMetadata, ChatMessagePage, ChatSpec, ChatUpdate, ChatUserMessage,
+    ChatUserMessagePage, Message, QwenPawError, Result, Role, SessionSource, TranscriptCursor,
+    DEFAULT_CHANNEL,
 };
 use regex::Regex;
 use rusqlite::{params, Connection, OpenFlags};
@@ -2013,7 +2014,7 @@ impl ChatService {
                     path.display()
                 )));
             }
-            let canon = fs::canonicalize(&path).unwrap_or(path);
+            let canon = normalize_resolved_path(fs::canonicalize(&path).unwrap_or(path));
             let key = normalize_dir_compare_key(&canon);
             if !seen.insert(key) {
                 continue;
@@ -2904,7 +2905,9 @@ fn build_project_dirs_view(
     agent_config: Option<&AgentProfileConfig>,
 ) -> ProjectDirsView {
     let agent_project_dir = agent_config.and_then(|c| c.project_dir.clone());
-    let ws_canon = fs::canonicalize(workspace_dir).unwrap_or_else(|_| workspace_dir.to_path_buf());
+    let ws_canon = normalize_resolved_path(
+        fs::canonicalize(workspace_dir).unwrap_or_else(|_| workspace_dir.to_path_buf()),
+    );
     let ws_key = normalize_dir_compare_key(&ws_canon);
 
     let session_entries = read_session_project_dir_entries(&chat.meta);
@@ -2928,7 +2931,7 @@ fn build_project_dirs_view(
             let p = PathBuf::from(&entry.path);
             let exists = p.is_dir();
             let norm = if exists {
-                fs::canonicalize(&p).unwrap_or(p)
+                normalize_resolved_path(fs::canonicalize(&p).unwrap_or(p))
             } else {
                 p
             };

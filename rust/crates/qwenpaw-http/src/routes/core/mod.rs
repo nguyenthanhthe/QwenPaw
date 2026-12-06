@@ -97,9 +97,17 @@ mod tests {
         let mut h = Sha256::new();
         h.update(nonce.as_bytes());
         h.update(b"\0");
-        h.update(state.working_dir.to_string_lossy().as_bytes());
+        let norm = |p: &Path| -> Vec<u8> {
+            let raw = p.to_string_lossy();
+            if cfg!(windows) {
+                raw.to_ascii_lowercase().replace('/', "\\").into_bytes()
+            } else {
+                raw.into_owned().into_bytes()
+            }
+        };
+        h.update(norm(&state.working_dir));
         h.update(b"\0");
-        h.update(state.secret_dir.to_string_lossy().as_bytes());
+        h.update(norm(&state.secret_dir));
         let probe = format!("{nonce}.{}", hex::encode(h.finalize()));
         let probe_req = Request::builder()
             .uri("/api/version")

@@ -29,8 +29,10 @@ impl SqliteOpenMode {
 }
 
 fn strip_windows_extended_prefix(value: &str) -> String {
-    if value.len() >= UNC_VERBATIM_PREFIX.len()
-        && value[..UNC_VERBATIM_PREFIX.len()].eq_ignore_ascii_case(UNC_VERBATIM_PREFIX)
+    if value
+        .as_bytes()
+        .get(..UNC_VERBATIM_PREFIX.len())
+        .is_some_and(|prefix| prefix.eq_ignore_ascii_case(UNC_VERBATIM_PREFIX.as_bytes()))
     {
         return format!(r"\\{}", &value[UNC_VERBATIM_PREFIX.len()..]);
     }
@@ -83,7 +85,8 @@ pub fn sqlite_uri_from_str(
     mode: SqliteOpenMode,
 ) -> Result<String> {
     let filename = if windows_semantics {
-        let stripped = strip_windows_extended_prefix(raw_path);
+        let normalized = raw_path.replace('/', "\\");
+        let stripped = strip_windows_extended_prefix(&normalized);
         if !is_windows_absolute(&stripped) {
             return Err(QwenPawError::Validation(format!(
                 "sqlite_uri() needs an absolute path, got {raw_path:?}."

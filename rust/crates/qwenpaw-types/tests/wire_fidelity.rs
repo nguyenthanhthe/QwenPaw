@@ -17,7 +17,8 @@ use qwenpaw_types::chats::{
     DEFAULT_CHAT_GROUP_ID, SUBAGENT_CHAT_GROUP_ID,
 };
 use qwenpaw_types::constants::{
-    resolve_backup_dir_with, resolve_secret_dir_with, resolve_working_dir_with,
+    normalize_resolved_path, normalize_resolved_path_with, resolve_backup_dir_with,
+    resolve_home_dir_with, resolve_secret_dir_with, resolve_working_dir_with,
     upload_max_size_mb_with, EnvVarLoader, RuntimePaths, BACKUP_DIR_ENV, BUILTIN_QA_AGENT_ID,
     LEGACY_QA_AGENT_ID, PROJECT_NAME, SECRET_DIR_ENV, TRUNCATION_NOTICE_MARKER, WORKING_DIR_ENV,
 };
@@ -904,6 +905,141 @@ fn env_var_loader_and_working_dir_resolution() {
         assert_eq!(paths.token_usage_file, wd_default.join("token_usage.json"));
         assert_eq!(paths.memory_dir, wd_default.join("memory"));
     }
+}
+
+#[test]
+fn home_dir_resolution_precedence_unix_and_windows() {
+    use std::collections::HashMap;
+    use std::ffi::OsString;
+
+    let make_lookup = |pairs: &[(&str, &str)]| {
+        let map: HashMap<String, OsString> = pairs
+            .iter()
+            .map(|(k, v)| ((*k).to_string(), OsString::from(*v)))
+            .collect();
+        move |key: &str| map.get(key).cloned()
+    };
+
+    // Unix (`windows = false`): only HOME is consulted; USERPROFILE/HOMEDRIVE+HOMEPATH ignored.
+    let unix_env = make_lookup(&[
+        ("HOME", "/home/alice"),
+        ("USERPROFILE", r"C:\Users\alice"),
+        ("HOMEDRIVE", "C:"),
+        ("HOMEPATH", r"\Users\alice"),
+    ]);
+    assert_eq!(
+        resolve_home_dir_with(&unix_env, false),
+        Some(PathBuf::from("/home/alice"))
+    );
+
+    let unix_only_win_vars = make_lookup(&[
+        ("HOME", "   "),
+        ("USERPROFILE", r"C:\Users\alice"),
+        ("HOMEDRIVE", "C:"),
+        ("HOMEPATH", r"\Users\alice"),
+    ]);
+    assert_eq!(resolve_home_dir_with(&unix_only_win_vars, false), None);
+
+    // Windows (`windows = true`): USERPROFILE wins over MSYS HOME and HOMEDRIVE+HOMEPATH.
+    let win_profile_wins = make_lookup(&[
+        ("HOME", "/home/alice"),
+        ("USERPROFILE", r"C:\Users\alice"),
+        ("HOMEDRIVE", "D:"),
+        ("HOMEPATH", r"\Users\other"),
+    ]);
+    assert_eq!(
+        resolve_home_dir_with(&win_profile_wins, true),
+        Some(PathBuf::from(r"C:\Users\alice"))
+    );
+
+    // Empty/whitespace USERPROFILE falls back to HOMEDRIVE + HOMEPATH.
+    let win_drive_and_path = make_lookup(&[
+        ("USERPROFILE", "  "),
+        ("HOMEDRIVE", "C:"),
+        ("HOMEPATH", r"\Users\bob"),
+        ("HOME", "/home/bob"),
+    ]);
+    assert_eq!(
+        resolve_home_dir_with(&win_drive_and_path, true),
+        Some(PathBuf::from(r"C:\Users\bob"))
+    );
+
+    // Trailing slash on HOMEDRIVE + leading slash on HOMEPATH collapses duplicate separator.
+    let win_drive_trailing_slash = make_lookup(&[
+        ("HOMEDRIVE", r"C:\"),
+        ("HOMEPATH", r"\Users\bob"),
+        ("HOME", "/home/bob"),
+    ]);
+    assert_eq!(
+        resolve_home_dir_with(&win_drive_trailing_slash, true),
+        Some(PathBuf::from(r"C:\Users\bob"))
+    );
+
+    // HOMEPATH alone without HOMEDRIVE works; HOMEDRIVE alone without HOMEPATH falls back to HOME.
+    let win_homepath_only = make_lookup(&[("HOMEPATH", r"\Users\carol")]);
+    assert_eq!(
+        resolve_home_dir_with(&win_homepath_only, true),
+        Some(PathBuf::from(r"\Users\carol"))
+    );
+
+    let win_homedrive_only_falls_back_to_home =
+        make_lookup(&[("HOMEDRIVE", "C:"), ("HOME", "/home/carol")]);
+    assert_eq!(
+        resolve_home_dir_with(&win_homedrive_only_falls_back_to_home, true),
+        Some(PathBuf::from("/home/carol"))
+    );
+
+    // When USERPROFILE and HOMEPATH are absent, synthetic HOME fallback works.
+    let win_home_fallback = make_lookup(&[("HOME", "/tmp/fake-home")]);
+    assert_eq!(
+        resolve_home_dir_with(&win_home_fallback, true),
+        Some(PathBuf::from("/tmp/fake-home"))
+    );
+
+    // Surrounding whitespace on USERPROFILE is trimmed cleanly.
+    let win_trimmed = make_lookup(&[("USERPROFILE", "  C:\\Users\\alice  ")]);
+    assert_eq!(
+        resolve_home_dir_with(&win_trimmed, true),
+        Some(PathBuf::from(r"C:\Users\alice"))
+    );
+
+    let empty = make_lookup(&[]);
+    assert_eq!(resolve_home_dir_with(&empty, true), None);
+}
+
+#[test]
+fn normalize_resolved_path_handles_non_ascii_utf8_verbatim_and_unc_paths() {
+    assert_eq!(
+        normalize_resolved_path_with(PathBuf::from(r"\\?\C:\中文\secret.key"), true),
+        PathBuf::from(r"C:\中文\secret.key")
+    );
+    assert_eq!(
+        normalize_resolved_path_with(PathBuf::from(r"\\?\C:\é"), true),
+        PathBuf::from(r"C:\é")
+    );
+    assert_eq!(
+        normalize_resolved_path_with(PathBuf::from(r"\\?\ab中"), true),
+        PathBuf::from(r"\\?\ab中")
+    );
+    assert_eq!(
+        normalize_resolved_path_with(PathBuf::from(r"\\?\UNC\服务器\共享\file.txt"), true),
+        PathBuf::from(r"\\服务器\共享\file.txt")
+    );
+    assert_eq!(
+        normalize_resolved_path_with(PathBuf::from(r"\\?\unc\服务器\共享\file.txt"), true),
+        PathBuf::from(r"\\服务器\共享\file.txt")
+    );
+    assert_eq!(
+        normalize_resolved_path_with(PathBuf::from(r"\\?\pipe\foo"), true),
+        PathBuf::from(r"\\?\pipe\foo")
+    );
+    // On non-Windows hosts (`windows = false`), verbatim prefix is left untouched.
+    assert_eq!(
+        normalize_resolved_path_with(PathBuf::from(r"\\?\C:\中文\secret.key"), false),
+        PathBuf::from(r"\\?\C:\中文\secret.key")
+    );
+    // Smoke check host-default wrapper never panics on adversarial UTF-8 input.
+    let _ = normalize_resolved_path(PathBuf::from(r"\\?\C:\中文\secret.key"));
 }
 
 // ---------------------------------------------------------------------------

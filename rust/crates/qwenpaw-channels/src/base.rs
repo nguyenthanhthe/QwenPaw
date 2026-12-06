@@ -493,7 +493,7 @@ pub trait Channel: Send + Sync {
     ) -> Result<()> {
         let body = format!(
             "🛡️ **Approval Required** (`{}`)\n• Tool: `{tool_name}`\n• Severity: `{severity}`\n\n{summary}",
-            &request_id[..request_id.len().min(8)]
+            request_id.chars().take(8).collect::<String>()
         );
         let blocks = vec![ContentBlock::text(body)];
         let meta = json!({
@@ -1175,5 +1175,80 @@ mod tests {
         let chunks = split_message_chunks("line1\nline2\nline3\nline4", 12);
         assert!(chunks.len() >= 2);
         assert!(chunks.iter().all(|c| c.chars().count() <= 12));
+    }
+
+    #[tokio::test]
+    async fn send_approval_notification_handles_non_ascii_request_id_across_byte_8() {
+        use std::sync::Mutex;
+
+        struct CaptureChannel {
+            sent: Mutex<Vec<(ChannelTarget, Vec<ContentBlock>, Value)>>,
+        }
+
+        #[async_trait]
+        impl Channel for CaptureChannel {
+            fn key(&self) -> &str {
+                "mock"
+            }
+
+            fn descriptor(&self) -> ChannelDescriptor {
+                ChannelDescriptor {
+                    key: "mock".to_string(),
+                    label: "Mock".to_string(),
+                    description: String::new(),
+                    is_builtin: false,
+                    tier: 0,
+                    supports_webhook: false,
+                    supports_websocket: false,
+                    supports_qrcode: false,
+                    supports_streaming: false,
+                    identity_fields: Vec::new(),
+                }
+            }
+
+            async fn start(&self) -> Result<()> {
+                Ok(())
+            }
+
+            async fn stop(&self) -> Result<()> {
+                Ok(())
+            }
+
+            async fn health(&self) -> ChannelHealth {
+                ChannelHealth::stopped("mock")
+            }
+
+            async fn send(
+                &self,
+                to: &ChannelTarget,
+                content: &[ContentBlock],
+                meta: &Value,
+            ) -> Result<()> {
+                self.sent
+                    .lock()
+                    .unwrap()
+                    .push((to.clone(), content.to_vec(), meta.clone()));
+                Ok(())
+            }
+        }
+
+        let ch = CaptureChannel {
+            sent: Mutex::new(Vec::new()),
+        };
+        let target = ChannelTarget::new("mock", "u1", "sess-1");
+        ch.send_approval_notification(&target, "req__🔥_1234", "exec", "high", "summary")
+            .await
+            .expect("send_approval_notification must not panic on UTF-8 boundary");
+
+        let sent = ch.sent.lock().unwrap();
+        assert_eq!(sent.len(), 1);
+        let body = sent[0].1[0].as_text().expect("text block");
+        assert_eq!(
+            body,
+            "🛡️ **Approval Required** (`req__🔥_1`)\n• Tool: `exec`\n• Severity: `high`\n\nsummary"
+        );
+        assert_eq!(sent[0].2["approval_request_id"], "req__🔥_1234");
+        assert_eq!(sent[0].2["tool_name"], "exec");
+        assert_eq!(sent[0].2["severity"], "high");
     }
 }

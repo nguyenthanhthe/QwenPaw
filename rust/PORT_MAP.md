@@ -6,24 +6,30 @@
 
 | Unit | Crate | In Rust | Kept in the original | Cases | Last diff | Original | Last change |
 | --- | --- | --- | --- | ---: | ---: | --- | --- |
-| `src/qwenpaw/agents/tools/_html_to_markdown.py` | `rust/html-md-rs` | `html_to_markdown` | - | 300 | 300/300 | unchanged | none |
-| `src/qwenpaw/agents/utils/media_token_estimate.py` | `rust/media-tokens-rs` | `estimate_inline_media_tokens`, `estimate_data_url_tokens`, `iter_data_url_spans` | - | 788 | 788/788 | unchanged | none |
-| `src/qwenpaw/agents/utils/tool_call_coerce.py` | `rust/tool-call-coerce-rs` | `_coerce_tool_input` | `_coerce_string_fields` | 401 | 401/401 | unchanged | none |
-| `src/qwenpaw/channel_protocol/identifiers.py` | `rust/channel-identifiers-rs` | `validate_channel_key`, `validate_digest`, `validate_python_abi`, `validate_platform_tag` | `current_python_abi` | 935 | 935/935 | unchanged | none |
-| `src/qwenpaw/config/channel_normalizers.py` | `rust/channel-norm-rs` | `strip_trailing_slash`, `normalize_channel_fields` | `field_normalizer` | 341 | 341/341 | unchanged | none |
-| `src/qwenpaw/envs/registry.py` | `rust/env-registry-rs` | `env_key_identity`, `is_internal_env_key`, `is_bootstrap_protected_env_key` | `validate_unique_env_keys`, `validate_env_key`, `validate_env_value`, `is_managed_control_key`, `EnvVarSpec` | 669 | 669/669 | unchanged | none |
-| `src/qwenpaw/providers/context_windows.py` | `rust/context-windows-rs` | `known_context_size`, `resolve_context_window` | - | 541 | 541/541 | unchanged | none |
-| `src/qwenpaw/providers/model_billing.py` | `rust/model-billing-rs` | `normalize_pricing`, `classify_pricing` | `effective_billing` | 284 | 284/284 | unchanged | none |
-| `src/qwenpaw/providers/tool_tag_parser.py` | `rust/tool-tag-parser-rs` | `text_contains_think_tag`, `extract_thinking_from_text`, `text_contains_tool_call_tag` | `parse_tool_calls_from_text`, `TextWithThinking`, `ParsedToolCall`, `TextWithToolCalls` | 753 | 753/753 | unchanged | none |
-| `src/qwenpaw/security/tool_guard/safety_checks.py` | `rust/safety-checks-rs` | `classify_destructive_command`, `is_command_catastrophic`, `is_command_destructive`, `is_path_outside_boundary` | - | 1331 | 1331/1331 | unchanged | none |
-| `src/qwenpaw/utils/http.py` | `rust/http-utils-rs` | `probe_host_for_bind_host`, `is_loopback_host`, `is_loopback_url`, `trust_env_for_url` | - | 988 | 988/988 | unchanged | none |
-| `src/qwenpaw/utils/json_utils.py` | `rust/json-utils-rs` | `safe_json_loads` | - | 445 | 445/445 | unchanged | none |
-| `src/qwenpaw/utils/markdown_cjk.py` | `rust/markdown-cjk-rs` | `normalize_cjk_emphasis` | - | 394 | 394/394 | unchanged | none |
-| `src/qwenpaw/utils/media_paths.py` | `rust/media-paths-rs` | `file_url_to_path`, `local_media_path`, `media_basename` | - | 858 | 858/858 | unchanged | none |
-| `src/qwenpaw/utils/oauth_callback.py` | `rust/oauth-html-rs` | `oauth_success_html`, `oauth_error_html` | `managed_oauth_callback_url` | 435 | 435/435 | unchanged | none |
-| `src/qwenpaw/utils/shell_normalization.py` | `rust/shell-norm-rs` | `normalize_posix_line_continuations` | `shell_execution_path` | 250 | 250/250 | unchanged | none |
-| `src/qwenpaw/utils/sqlite_uri.py` | `rust/sqlite-uri-rs` | `sqlite_uri` | - | 255 | 255/255 | unchanged | none |
-| `src/qwenpaw/utils/timeout.py` | `rust/timeout-rs` | `parse_positive_timeout_seconds`, `resolve_stream_task_timeout` | - | 531 | 531/531 | unchanged | none |
+| `src/qwenpaw/agents/tools/_html_to_markdown.py` | `rust/html-md-rs` | `html_to_markdown` | - | 300 | not run | unchanged | none |
+| `src/qwenpaw/agents/utils/media_token_estimate.py` | `rust/media-tokens-rs` | `estimate_inline_media_tokens`, `estimate_data_url_tokens`, `iter_data_url_spans` | - | 788 | not run | unchanged | none |
+| `src/qwenpaw/agents/utils/tool_call_coerce.py` | `rust/tool-call-coerce-rs` | `_coerce_tool_input` | `_coerce_string_fields` | 401 | not run | unchanged | none |
+| `src/qwenpaw/channel_protocol/identifiers.py` | `rust/channel-identifiers-rs` | `validate_channel_key`, `validate_digest`, `validate_python_abi`, `validate_platform_tag` | `current_python_abi` | 935 | not run | unchanged | none |
+| `src/qwenpaw/config/channel_normalizers.py` | `rust/channel-norm-rs` | `strip_trailing_slash`, `normalize_channel_fields` | `field_normalizer` | 341 | not run | unchanged | none |
+| `src/qwenpaw/envs/registry.py` | `rust/env-registry-rs` | `env_key_identity`, `is_internal_env_key`, `is_bootstrap_protected_env_key` | `validate_unique_env_keys`, `validate_env_key`, `validate_env_value`, `is_managed_control_key`, `EnvVarSpec` | 669 | not run | unchanged | none |
+| `src/qwenpaw/providers/context_windows.py` | `rust/context-windows-rs` | `known_context_size`, `resolve_context_window` | - | 541 | not run | unchanged | none |
+| `src/qwenpaw/providers/model_billing.py` | `rust/model-billing-rs` | `normalize_pricing`, `classify_pricing` | `effective_billing` | 284 | not run | unchanged | none |
+| `src/qwenpaw/providers/tool_tag_parser.py` | `rust/tool-tag-parser-rs` | `text_contains_think_tag`, `extract_thinking_from_text`, `text_contains_tool_call_tag` | `parse_tool_calls_from_text`, `TextWithThinking`, `ParsedToolCall`, `TextWithToolCalls` | 753 | not run | unchanged | none |
+| `src/qwenpaw/security/tool_guard/safety_checks.py` | `rust/safety-checks-rs` | `classify_destructive_command`, `is_command_catastrophic`, `is_command_destructive`, `is_path_outside_boundary` | - | 1331 | not run | unchanged | none |
+| `src/qwenpaw/utils/http.py` | `rust/http-utils-rs` | `probe_host_for_bind_host`, `is_loopback_host`, `is_loopback_url`, `trust_env_for_url` | - | 988 | not run | unchanged | none |
+| `src/qwenpaw/utils/json_utils.py` | `rust/json-utils-rs` | `safe_json_loads` | - | 445 | not run | unchanged | none |
+| `src/qwenpaw/utils/markdown_cjk.py` | `rust/markdown-cjk-rs` | `normalize_cjk_emphasis` | - | 394 | not run | unchanged | none |
+| `src/qwenpaw/utils/media_paths.py` | `rust/media-paths-rs` | `file_url_to_path`, `local_media_path`, `media_basename` | - | 858 | not run | unchanged | none |
+| `src/qwenpaw/utils/oauth_callback.py` | `rust/oauth-html-rs` | `oauth_success_html`, `oauth_error_html` | `managed_oauth_callback_url` | 435 | not run | unchanged | none |
+| `src/qwenpaw/utils/shell_normalization.py` | `rust/shell-norm-rs` | `normalize_posix_line_continuations` | `shell_execution_path` | 250 | not run | unchanged | none |
+| `src/qwenpaw/utils/sqlite_uri.py` | `rust/sqlite-uri-rs` | `sqlite_uri` | - | 255 | not run | unchanged | none |
+| `src/qwenpaw/utils/timeout.py` | `rust/timeout-rs` | `parse_positive_timeout_seconds`, `resolve_stream_task_timeout` | - | 531 | not run | unchanged | none |
+
+## Whole app
+
+| Glue | Runs |
+| --- | --- |
+| `rust/app/src/units/qwenpaw_http.rs` | Rust only |
 
 ## Not ported yet
 
@@ -334,4 +340,4 @@ In the order `analyze` suggests.
 - `plugins/bundle/qwenpaw-pet/qwenpaw_pet_desktop/`: blocked, `fastapi` has no Rust equivalent; `uvicorn` has no Rust equivalent
 - `plugins/bundle/qwenpaw-pet/`: blocked, `fastapi` has no Rust equivalent
 
-Regenerate with `rust-anything map /home/antigravity/QwenPaw --write`. Commit this file: when the original changes upstream, the next map marks every port whose recording it outdated.
+Regenerate with `rust-anything map /home/antigravity/nguyenthanhthe/QwenPaw --write`. Commit this file: when the original changes upstream, the next map marks every port whose recording it outdated.

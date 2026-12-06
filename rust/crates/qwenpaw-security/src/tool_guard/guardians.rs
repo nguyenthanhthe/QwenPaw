@@ -12,16 +12,18 @@ use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 use fancy_regex::Regex as FancyRegex;
-use qwenpaw_types::constants::{resolve_secret_dir, resolve_working_dir};
+use qwenpaw_types::constants::{
+    resolve_secret_dir, resolve_secret_dir_with, resolve_working_dir, resolve_working_dir_with,
+};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use uuid::Uuid;
 
 use crate::shell_norm::{
-    current_home_dir, expand_user, expand_vars, is_windows_style_path, join_with_base,
-    normalize_guard_like_path, normalize_posix_line_continuations, resolve_cross_platform_realpath,
-    shlex_split_platform,
+    current_home_dir, current_home_dir_with, expand_user, expand_vars, is_windows_style_path,
+    join_with_base, normalize_guard_like_path, normalize_posix_line_continuations,
+    resolve_cross_platform_realpath, shlex_split_platform,
 };
 use crate::tool_guard::models::{
     DestructiveKind, GuardFinding, GuardSeverity, GuardThreatCategory,
@@ -813,15 +815,64 @@ fn tool_file_params(tool_name: &str) -> Option<&'static [&'static str]> {
     }
 }
 
-fn with_trailing_sep(path: &Path) -> String {
+fn with_trailing_sep_for(path: &Path, windows: bool) -> String {
     let raw = path.to_string_lossy().into_owned();
     if raw.ends_with('/') || raw.ends_with('\\') {
         raw
-    } else if cfg!(windows) {
+    } else if windows {
         format!("{raw}\\")
     } else {
         format!("{raw}/")
     }
+}
+
+fn ensure_file_guard_paths_from_dirs<I, S>(
+    paths: I,
+    secret_dir: &Path,
+    home: &Path,
+    windows: bool,
+) -> Vec<String>
+where
+    I: IntoIterator<Item = S>,
+    S: Into<String>,
+{
+    let mut out = Vec::new();
+    let mut seen = HashSet::new();
+    for p in paths {
+        let s: String = p.into();
+        if !s.is_empty() && seen.insert(s.clone()) {
+            out.push(s);
+        }
+    }
+    let compat = [
+        with_trailing_sep_for(secret_dir, windows),
+        with_trailing_sep_for(&home.join(SECRET_DIR_LEGACY_NAME), windows),
+        with_trailing_sep_for(&home.join(SECRET_DIR_CURRENT_NAME), windows),
+    ];
+    for c in compat {
+        if seen.insert(c.clone()) {
+            out.push(c);
+        }
+    }
+    out
+}
+
+/// Pure variant of [`ensure_file_guard_paths`] using an explicit env lookup and platform toggle.
+pub fn ensure_file_guard_paths_with<I, S, F>(paths: I, lookup: F, windows: bool) -> Vec<String>
+where
+    I: IntoIterator<Item = S>,
+    S: Into<String>,
+    F: Fn(&str) -> Option<std::ffi::OsString> + Copy,
+{
+    let home_opt = current_home_dir_with(lookup, windows);
+    let str_lookup = |k: &str| lookup(k).map(|v| v.to_string_lossy().into_owned());
+    let legacy_exists = home_opt
+        .as_deref()
+        .is_some_and(|h| h.join(".copaw").exists());
+    let wd = resolve_working_dir_with(str_lookup, home_opt.as_deref(), legacy_exists, None);
+    let sd = resolve_secret_dir_with(&wd, str_lookup, home_opt.as_deref(), None);
+    let home = home_opt.unwrap_or_else(|| PathBuf::from("."));
+    ensure_file_guard_paths_from_dirs(paths, &sd, &home, windows)
 }
 
 /// Return `paths` merged with compatibility secret directories (`SECRET_DIR`,
@@ -834,26 +885,7 @@ where
     let wd = resolve_working_dir();
     let sd = resolve_secret_dir(&wd);
     let home = current_home_dir();
-
-    let mut out = Vec::new();
-    let mut seen = HashSet::new();
-    for p in paths {
-        let s: String = p.into();
-        if !s.is_empty() && seen.insert(s.clone()) {
-            out.push(s);
-        }
-    }
-    let compat = [
-        with_trailing_sep(&sd),
-        with_trailing_sep(&home.join(SECRET_DIR_LEGACY_NAME)),
-        with_trailing_sep(&home.join(SECRET_DIR_CURRENT_NAME)),
-    ];
-    for c in compat {
-        if seen.insert(c.clone()) {
-            out.push(c);
-        }
-    }
-    out
+    ensure_file_guard_paths_from_dirs(paths, &sd, &home, cfg!(windows))
 }
 
 pub(crate) fn normalize_guard_path(raw_path: &str, workspace_root: &Path) -> String {

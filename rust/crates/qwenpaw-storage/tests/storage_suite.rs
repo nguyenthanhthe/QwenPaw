@@ -3,8 +3,11 @@
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::PathBuf;
-use std::time::Duration;
+use std::sync::mpsc;
+use std::thread;
+use std::time::{Duration, Instant};
 
+use qwenpaw_storage::backup::{restore_entry_bytes, restore_sqlite_bytes_online};
 use qwenpaw_storage::{
     advance_projection_watermark, initialize_database, snapshot_sqlite_db, validate_database,
     AgentStatsStore, BackupManager, BackupScope, BackupSource, ChatRepository, CheckpointRepo,
@@ -13,7 +16,8 @@ use qwenpaw_storage::{
     TurnStatus, APPLICATION_ID, BACKUP_SIGNING_SCHEME, SCHEMA_VERSION,
 };
 use qwenpaw_types::{
-    ChatGroup, ChatGroupKind, ChatSpec, ContentBlock, Message, Role, RuntimeSnapshot, TextContent,
+    ChatGroup, ChatGroupKind, ChatSpec, ContentBlock, Message, QwenPawError, Role, RuntimeSnapshot,
+    TextContent,
 };
 use rusqlite::Connection;
 use serde_json::{json, Value};
@@ -531,4 +535,337 @@ fn backup_tar_gz_sqlite_online_backup_hmac_and_tamper_check() {
 
     assert!(mgr.delete_backup(&meta.id).unwrap());
     assert!(mgr.list_backups().unwrap().is_empty());
+}
+
+#[test]
+fn restore_backup_overwrites_live_open_wal_sqlite_db() {
+    let dir = tempdir().unwrap();
+    let live_ws = dir.path().join("live_workspace");
+    let backup_dir = dir.path().join("backups");
+    fs::create_dir_all(&live_ws).unwrap();
+    fs::write(live_ws.join("config.json"), r#"{"step":1}"#).unwrap();
+
+    let live_db = live_ws.join("events.db");
+    let live_store = ConversationEventStore::open(&live_db).unwrap();
+    live_store
+        .append(NewEvent::new("msg", "k1", json!({"text": "first"})))
+        .unwrap();
+
+    let mgr = BackupManager::new(&backup_dir);
+    let key = b"live-restore-signing-key-32bytes";
+    let (_meta, archive_path) = mgr
+        .create_backup(
+            "Snapshot1",
+            "Before k2",
+            BackupScope::default(),
+            1,
+            "2.3.1b3",
+            &[BackupSource {
+                archive_prefix: PathBuf::from("workspace"),
+                source_path: live_ws.clone(),
+            }],
+            Some(key),
+        )
+        .unwrap();
+
+    // Mutate the live WAL-mode database and config while keeping `live_store` open.
+    live_store
+        .append(NewEvent::new("msg", "k2", json!({"text": "second"})))
+        .unwrap();
+    fs::write(live_ws.join("config.json"), r#"{"step":2}"#).unwrap();
+    assert_eq!(
+        live_store.query_events(0, None, None, None).unwrap().len(),
+        2
+    );
+
+    // Restore directly into the parent of `workspace/` while `live_store` remains open.
+    let summary = mgr
+        .restore_backup(
+            &archive_path,
+            dir.path().join("live_target").as_path(),
+            Some(key),
+            false,
+        )
+        .unwrap();
+    assert!(summary.verified_signature);
+
+    // Now test restoring directly over the active `live_ws` directory (archive prefix ".").
+    let (_meta2, archive_inplace) = mgr
+        .create_backup(
+            "SnapshotInPlace",
+            "Live overwrite",
+            BackupScope::default(),
+            1,
+            "2.3.1b3",
+            &[BackupSource {
+                archive_prefix: PathBuf::from("events.db"),
+                source_path: dir.path().join("live_target/workspace/events.db"),
+            }],
+            Some(key),
+        )
+        .unwrap();
+
+    mgr.restore_backup(&archive_inplace, &live_ws, Some(key), false)
+        .unwrap();
+
+    // Both the still-open `live_store` handle and a fresh open handle see only the restored k1 event.
+    let events_on_open_handle = live_store.query_events(0, None, None, None).unwrap();
+    assert_eq!(events_on_open_handle.len(), 1);
+    assert_eq!(events_on_open_handle[0].idempotency_key, "k1");
+
+    drop(live_store);
+    let reopened = ConversationEventStore::open(&live_db).unwrap();
+    let events_reopened = reopened.query_events(0, None, None, None).unwrap();
+    assert_eq!(events_reopened.len(), 1);
+    assert_eq!(events_reopened[0].idempotency_key, "k1");
+}
+
+#[test]
+fn sqlite_online_restore_and_snapshot_timeout_under_exclusive_lock() {
+    let dir = tempdir().unwrap();
+    let target_db = dir.path().join("locked_target.db");
+    let source_db = dir.path().join("source.db");
+    let scratch_dir = dir.path().join("scratch");
+    fs::create_dir_all(&scratch_dir).unwrap();
+
+    // Seed target DB (WAL mode) and source DB (with restored payload).
+    {
+        let conn = Connection::open(&target_db).unwrap();
+        conn.execute_batch(
+            "PRAGMA journal_mode=WAL;
+             CREATE TABLE kv (v TEXT NOT NULL);
+             INSERT INTO kv VALUES ('original');",
+        )
+        .unwrap();
+    }
+    {
+        let conn = Connection::open(&source_db).unwrap();
+        conn.execute_batch(
+            "CREATE TABLE kv (v TEXT NOT NULL);
+             INSERT INTO kv VALUES ('restored-under-lock');",
+        )
+        .unwrap();
+    }
+    let restored_bytes = fs::read(&source_db).unwrap();
+
+    // Hold BEGIN EXCLUSIVE on target_db in a background thread until signaled.
+    let (locked_tx, locked_rx) = mpsc::channel();
+    let (release_tx, release_rx) = mpsc::channel();
+    let target_clone = target_db.clone();
+    let locker = thread::spawn(move || {
+        let conn = Connection::open(&target_clone).unwrap();
+        conn.execute_batch("BEGIN EXCLUSIVE; INSERT INTO kv VALUES ('locked-tx');")
+            .unwrap();
+        locked_tx.send(()).unwrap();
+        let _ = release_rx.recv_timeout(Duration::from_secs(15));
+        let _ = conn.execute_batch("ROLLBACK;");
+    });
+    locked_rx.recv().unwrap();
+
+    // 1. restore_sqlite_bytes_online must abort cleanly within bounded timeout instead of hanging.
+    let started = Instant::now();
+    let online_err = restore_sqlite_bytes_online(&restored_bytes, &target_db, &scratch_dir)
+        .expect_err("expected bounded timeout error under exclusive SQLite write lock");
+    let elapsed = started.elapsed();
+    assert!(
+        matches!(online_err, QwenPawError::BackupConflict(_)),
+        "expected BackupConflict, got {online_err:?}"
+    );
+    assert!(
+        elapsed >= Duration::from_millis(1800) && elapsed < Duration::from_millis(3200),
+        "restore_sqlite_bytes_online took unexpected duration: {elapsed:?}"
+    );
+    assert!(
+        fs::read_dir(&scratch_dir)
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .count()
+            == 0,
+        "scratch_dir should have no leftover temp files after timeout"
+    );
+
+    // 2. restore_entry_bytes reaches fallback cleanly without hanging.
+    let entry_started = Instant::now();
+    let entry_res = restore_entry_bytes(&target_db, &scratch_dir, &restored_bytes);
+    let entry_elapsed = entry_started.elapsed();
+    assert!(
+        entry_elapsed >= Duration::from_millis(1800) && entry_elapsed < Duration::from_millis(3200),
+        "restore_entry_bytes took unexpected duration: {entry_elapsed:?}"
+    );
+    #[cfg(unix)]
+    {
+        entry_res.expect("Unix atomic rename fallback should replace target inode cleanly");
+        assert!(
+            !dir.path().join("locked_target.db-wal").exists()
+                && !dir.path().join("locked_target.db-shm").exists(),
+            "Unix fallback atomic replace must remove stale pre-replace WAL/SHM sidecars"
+        );
+        let check = Connection::open(&target_db).unwrap();
+        let val: String = check
+            .query_row("SELECT v FROM kv LIMIT 1", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(val, "restored-under-lock");
+    }
+    #[cfg(windows)]
+    {
+        assert!(
+            matches!(entry_res, Err(QwenPawError::BackupConflict(_))),
+            "Windows sharing violation should return BackupConflict, got {entry_res:?}"
+        );
+    }
+
+    release_tx.send(()).unwrap();
+    locker.join().unwrap();
+
+    // 3. snapshot_sqlite_db also aborts cleanly under exclusive DELETE-mode lock and leaves no partial output.
+    let delete_db = dir.path().join("delete_locked.db");
+    {
+        let conn = Connection::open(&delete_db).unwrap();
+        conn.execute_batch(
+            "PRAGMA journal_mode=DELETE;
+             CREATE TABLE kv (v TEXT NOT NULL);
+             INSERT INTO kv VALUES ('v1');",
+        )
+        .unwrap();
+    }
+    let (snap_locked_tx, snap_locked_rx) = mpsc::channel();
+    let (snap_release_tx, snap_release_rx) = mpsc::channel();
+    let delete_clone = delete_db.clone();
+    let snap_locker = thread::spawn(move || {
+        let conn = Connection::open(&delete_clone).unwrap();
+        conn.execute_batch("BEGIN EXCLUSIVE; INSERT INTO kv VALUES ('held');")
+            .unwrap();
+        snap_locked_tx.send(()).unwrap();
+        let _ = snap_release_rx.recv_timeout(Duration::from_secs(15));
+        let _ = conn.execute_batch("ROLLBACK;");
+    });
+    snap_locked_rx.recv().unwrap();
+
+    let failed_snap = dir.path().join("failed_snap.db");
+    let snap_started = Instant::now();
+    let snap_err = snapshot_sqlite_db(&delete_db, &failed_snap)
+        .expect_err("expected bounded timeout on exclusively locked snapshot source");
+    let snap_elapsed = snap_started.elapsed();
+    assert!(
+        matches!(snap_err, QwenPawError::BackupConflict(_)),
+        "expected BackupConflict, got {snap_err:?}"
+    );
+    assert!(
+        snap_elapsed >= Duration::from_millis(1800) && snap_elapsed < Duration::from_millis(3200),
+        "snapshot_sqlite_db took unexpected duration: {snap_elapsed:?}"
+    );
+    assert!(
+        !failed_snap.exists()
+            && !dir.path().join("failed_snap.db-wal").exists()
+            && !dir.path().join("failed_snap.db-shm").exists(),
+        "failed snapshot output file and sidecars should be cleaned up"
+    );
+
+    snap_release_tx.send(()).unwrap();
+    snap_locker.join().unwrap();
+}
+
+#[test]
+fn restore_wal_mode_sqlite_bytes_leaves_zero_orphan_sidecars() {
+    let dir = tempdir().unwrap();
+    let wal_src = dir.path().join("wal_source.db");
+    {
+        let conn = Connection::open(&wal_src).unwrap();
+        conn.execute_batch(
+            "PRAGMA journal_mode=WAL;
+             CREATE TABLE items (val TEXT NOT NULL);
+             INSERT INTO items VALUES ('restored-wal-bytes');
+             PRAGMA wal_checkpoint(TRUNCATE);",
+        )
+        .unwrap();
+    }
+    let wal_bytes = fs::read(&wal_src).unwrap();
+    assert_eq!(
+        &wal_bytes[18..20],
+        &[2, 2],
+        "expected WAL header format version bytes [2, 2]"
+    );
+
+    // Prepare destination DB and use dest_dir itself as scratch_dir (matching BackupManager::restore_backup).
+    let dest_dir = dir.path().join("dest");
+    fs::create_dir_all(&dest_dir).unwrap();
+    let target = dest_dir.join("chat.db");
+    {
+        let conn = Connection::open(&target).unwrap();
+        conn.execute_batch(
+            "PRAGMA journal_mode=WAL;
+             CREATE TABLE items (val TEXT NOT NULL);
+             INSERT INTO items VALUES ('stale');",
+        )
+        .unwrap();
+    }
+
+    restore_entry_bytes(&target, &dest_dir, &wal_bytes).unwrap();
+
+    let mut entries_after_restore: Vec<String> = fs::read_dir(&dest_dir)
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .collect();
+    entries_after_restore.sort();
+    assert_eq!(
+        entries_after_restore,
+        vec!["chat.db"],
+        "expected zero .sqlite-restore-* / -wal / -shm orphan files immediately after restore, found: {entries_after_restore:?}"
+    );
+
+    {
+        let check = Connection::open(&target).unwrap();
+        let val: String = check
+            .query_row("SELECT val FROM items LIMIT 1", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(val, "restored-wal-bytes");
+    }
+
+    let mut entries_after_close: Vec<String> = fs::read_dir(&dest_dir)
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .collect();
+    entries_after_close.sort();
+    assert_eq!(
+        entries_after_close,
+        vec!["chat.db"],
+        "expected zero .sqlite-restore-* / -wal / -shm orphan files after reopen/close, found: {entries_after_close:?}"
+    );
+}
+
+#[test]
+fn restore_entry_bytes_preserves_sidecars_when_atomic_replace_fails() {
+    let dir = tempdir().unwrap();
+    let src_db = dir.path().join("src.db");
+    {
+        let conn = Connection::open(&src_db).unwrap();
+        conn.execute_batch("CREATE TABLE kv (v TEXT); INSERT INTO kv VALUES ('ok');")
+            .unwrap();
+    }
+    let db_bytes = fs::read(&src_db).unwrap();
+
+    let dest_dir = dir.path().join("dest");
+    let target = dest_dir.join("chat.db");
+    // Make `target` a directory so SQLite online restore fails and atomic rename over `target` fails.
+    fs::create_dir_all(&target).unwrap();
+    let wal_sidecar = dest_dir.join("chat.db-wal");
+    let shm_sidecar = dest_dir.join("chat.db-shm");
+    fs::write(&wal_sidecar, b"live-wal-bytes").unwrap();
+    fs::write(&shm_sidecar, b"live-shm-bytes").unwrap();
+
+    let err = restore_entry_bytes(&target, &dest_dir, &db_bytes)
+        .expect_err("restoring over an unreplaceable target path must fail");
+    let _ = err;
+    assert_eq!(
+        fs::read(&wal_sidecar).unwrap(),
+        b"live-wal-bytes",
+        "-wal sidecar must NOT be deleted if atomic replacement fails"
+    );
+    assert_eq!(
+        fs::read(&shm_sidecar).unwrap(),
+        b"live-shm-bytes",
+        "-shm sidecar must NOT be deleted if atomic replacement fails"
+    );
 }

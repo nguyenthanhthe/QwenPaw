@@ -76,11 +76,36 @@ pub fn write_bytes_atomic(path: &Path, bytes: &[u8]) -> Result<()> {
         return Err(QwenPawError::Io(err));
     }
 
-    if let Err(err) = fs::rename(&tmp_path, path) {
+    if let Err(err) = rename_with_retry(&tmp_path, path) {
         let _ = fs::remove_file(&tmp_path);
         return Err(QwenPawError::Io(err));
     }
     Ok(())
+}
+
+/// Rename `src` to `dst`, retrying briefly on Windows sharing/access violations (`5` / `32`).
+pub fn rename_with_retry(src: &Path, dst: &Path) -> std::io::Result<()> {
+    #[cfg(windows)]
+    {
+        const RETRY_DELAYS_MS: &[u64] = &[10, 25, 50, 100, 200];
+        for delay_ms in RETRY_DELAYS_MS {
+            match fs::rename(src, dst) {
+                Ok(()) => return Ok(()),
+                Err(err)
+                    if err.kind() == std::io::ErrorKind::PermissionDenied
+                        || matches!(err.raw_os_error(), Some(5 | 32)) =>
+                {
+                    std::thread::sleep(std::time::Duration::from_millis(*delay_ms));
+                }
+                Err(err) => return Err(err),
+            }
+        }
+        fs::rename(src, dst)
+    }
+    #[cfg(not(windows))]
+    {
+        fs::rename(src, dst)
+    }
 }
 
 /// Serialize `value` as pretty-printed UTF-8 JSON and atomically replace `path`.

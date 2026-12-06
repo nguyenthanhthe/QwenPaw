@@ -23,10 +23,11 @@ use bytes::Bytes;
 use chrono::Utc;
 use flate2::write::GzEncoder;
 use flate2::Compression;
+use qwenpaw_storage::backup::restore_entry_bytes;
 use qwenpaw_storage::{
     BackupJobPhase, BackupJobSnapshot, BackupJobStatus, BackupMeta, BackupScope, BackupSource,
 };
-use qwenpaw_types::constants::PROJECT_NAME;
+use qwenpaw_types::constants::{normalize_resolved_path, PROJECT_NAME};
 use qwenpaw_types::QwenPawError;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -917,11 +918,15 @@ fn parse_pending_token(backup_dir: &Path, token: &str) -> ApiResult<(PathBuf, Op
     if token.is_empty() || token.contains('/') || token.contains('\\') || token.contains("..") {
         return Err(ApiError::bad_request("Invalid or expired pending_token"));
     }
-    let canon_dir = fs::canonicalize(backup_dir)
-        .map_err(|_| ApiError::bad_request("Invalid or expired pending_token"))?;
+    let canon_dir = normalize_resolved_path(
+        fs::canonicalize(backup_dir)
+            .map_err(|_| ApiError::bad_request("Invalid or expired pending_token"))?,
+    );
     let candidate = backup_dir.join(token);
-    let canon_file = fs::canonicalize(&candidate)
-        .map_err(|_| ApiError::bad_request("Invalid or expired pending_token"))?;
+    let canon_file = normalize_resolved_path(
+        fs::canonicalize(&candidate)
+            .map_err(|_| ApiError::bad_request("Invalid or expired pending_token"))?,
+    );
     if canon_file.parent() != Some(canon_dir.as_path()) || !canon_file.is_file() {
         return Err(ApiError::bad_request("Invalid or expired pending_token"));
     }
@@ -1227,16 +1232,40 @@ async fn import_backup_route(
 // Backup Restore
 // ---------------------------------------------------------------------------
 
-fn copy_dir_recursive(src: &Path, dst: &Path) -> std::io::Result<()> {
+fn is_sqlite_file(path: &Path) -> bool {
+    path.extension()
+        .and_then(|s| s.to_str())
+        .is_some_and(|ext| {
+            ext.eq_ignore_ascii_case("db")
+                || ext.eq_ignore_ascii_case("sqlite")
+                || ext.eq_ignore_ascii_case("sqlite3")
+        })
+}
+
+fn is_sqlite_sidecar(path: &Path) -> bool {
+    path.file_name()
+        .and_then(|s| s.to_str())
+        .is_some_and(|name| name.ends_with("-wal") || name.ends_with("-shm"))
+}
+
+fn copy_dir_recursive(src: &Path, dst: &Path, scratch_dir: &Path) -> qwenpaw_types::Result<()> {
     fs::create_dir_all(dst)?;
     for entry in fs::read_dir(src)? {
         let entry = entry?;
         let p = entry.path();
         let target = dst.join(entry.file_name());
         if p.is_dir() {
-            copy_dir_recursive(&p, &target)?;
+            copy_dir_recursive(&p, &target, scratch_dir)?;
         } else if p.is_file() {
-            fs::copy(&p, &target)?;
+            if is_sqlite_sidecar(&p) {
+                continue;
+            }
+            if is_sqlite_file(&p) {
+                let bytes = fs::read(&p)?;
+                restore_entry_bytes(&target, scratch_dir, &bytes)?;
+            } else {
+                fs::copy(&p, &target)?;
+            }
         }
     }
     Ok(())
@@ -1393,12 +1422,19 @@ async fn execute_restore_inner(
 
     if req.include_skill_pool && stage_dir.join("skill_pool").is_dir() {
         let dst = state.working_dir.join("skill_pool");
-        copy_dir_recursive(&stage_dir.join("skill_pool"), &dst).map_err(QwenPawError::from)?;
+        if let Err(err) = copy_dir_recursive(&stage_dir.join("skill_pool"), &dst, &stage_dir) {
+            let _ = fs::remove_dir_all(&stage_dir);
+            return Err(ApiError::from(err));
+        }
     }
 
     if req.include_secrets && stage_dir.join("secrets").is_dir() {
-        copy_dir_recursive(&stage_dir.join("secrets"), &state.secret_dir)
-            .map_err(QwenPawError::from)?;
+        if let Err(err) =
+            copy_dir_recursive(&stage_dir.join("secrets"), &state.secret_dir, &stage_dir)
+        {
+            let _ = fs::remove_dir_all(&stage_dir);
+            return Err(ApiError::from(err));
+        }
     }
 
     if req.include_agents && stage_dir.join("workspaces").is_dir() {
@@ -1420,7 +1456,10 @@ async fn execute_restore_inner(
                     continue;
                 }
                 let dst = base_ws_dir.join(&aid);
-                copy_dir_recursive(&entry.path(), &dst).map_err(QwenPawError::from)?;
+                if let Err(err) = copy_dir_recursive(&entry.path(), &dst, &stage_dir) {
+                    let _ = fs::remove_dir_all(&stage_dir);
+                    return Err(ApiError::from(err));
+                }
                 let _ = state.multi_agent_manager.reload_agent(&aid).await;
             }
         }
@@ -1435,4 +1474,57 @@ async fn execute_restore_inner(
             "preserved_local_keys": preserved_local_keys,
         }),
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rusqlite::Connection;
+    use tempfile::tempdir;
+
+    #[test]
+    fn copy_dir_recursive_restores_open_sqlite_db_online() {
+        let tmp = tempdir().unwrap();
+        let src_dir = tmp.path().join("stage");
+        let dst_dir = tmp.path().join("target");
+        let scratch = tmp.path().join("scratch");
+        fs::create_dir_all(&src_dir).unwrap();
+        fs::create_dir_all(&dst_dir).unwrap();
+        fs::create_dir_all(&scratch).unwrap();
+
+        // Prepare staged backup DB with restored row.
+        let src_db = src_dir.join("transcripts.db");
+        {
+            let conn = Connection::open(&src_db).unwrap();
+            conn.execute_batch(
+                "CREATE TABLE items (id INTEGER PRIMARY KEY, val TEXT);
+                 INSERT INTO items (id, val) VALUES (1, 'from-backup');",
+            )
+            .unwrap();
+        }
+        fs::write(src_dir.join("transcripts.db-wal"), b"stale-wal-ignored").unwrap();
+        fs::write(src_dir.join("notes.txt"), b"hello").unwrap();
+
+        // Open target DB in WAL mode and keep connection alive during restore.
+        let dst_db = dst_dir.join("transcripts.db");
+        let live_conn = Connection::open(&dst_db).unwrap();
+        live_conn
+            .execute_batch(
+                "PRAGMA journal_mode=WAL;
+                 CREATE TABLE items (id INTEGER PRIMARY KEY, val TEXT);
+                 INSERT INTO items (id, val) VALUES (1, 'old-live');",
+            )
+            .unwrap();
+
+        copy_dir_recursive(&src_dir, &dst_dir, &scratch).unwrap();
+
+        let restored_val: String = live_conn
+            .query_row("SELECT val FROM items WHERE id = 1", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(restored_val, "from-backup");
+        assert_eq!(
+            fs::read_to_string(dst_dir.join("notes.txt")).unwrap(),
+            "hello"
+        );
+    }
 }

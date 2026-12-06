@@ -217,31 +217,45 @@ pub fn lookup_passwd_home(username: Option<&str>) -> Option<String> {
     None
 }
 
-/// Expand leading `~` or `~user` matching Python `os.path.expanduser`.
-pub fn expand_user(path: &str) -> String {
+/// Pure variant of [`expand_user`] accepting an explicit env lookup and platform toggle.
+pub fn expand_user_with<F>(path: &str, lookup: F, windows: bool) -> String
+where
+    F: Fn(&str) -> Option<std::ffi::OsString>,
+{
     if !path.starts_with('~') {
         return path.to_string();
     }
     let sep_idx = path.find(['/', '\\']).unwrap_or(path.len());
     let home = if sep_idx == 1 {
-        env::var("HOME")
-            .ok()
-            .filter(|s| !s.is_empty())
-            .or_else(|| env::var("USERPROFILE").ok().filter(|s| !s.is_empty()))
-            .or_else(|| lookup_passwd_home(None))
-    } else {
+        current_home_dir_with(lookup, windows).map(|p| p.to_string_lossy().into_owned())
+    } else if !windows {
         lookup_passwd_home(Some(&path[1..sep_idx]))
+    } else {
+        None
     };
     let Some(userhome) = home else {
         return path.to_string();
     };
+    let is_posix_home = userhome.starts_with('/')
+        && !userhome.starts_with("//")
+        && !is_windows_style_path(&userhome);
     let trimmed = userhome.trim_end_matches(['/', '\\']);
-    let combined = format!("{trimmed}{}", &path[sep_idx..]);
+    let tail = &path[sep_idx..];
+    let combined = if is_posix_home {
+        format!("{trimmed}{}", tail.replace('\\', "/"))
+    } else {
+        format!("{trimmed}{tail}")
+    };
     if combined.is_empty() {
         "/".to_string()
     } else {
         combined
     }
+}
+
+/// Expand leading `~` or `~user` matching Python `os.path.expanduser`.
+pub fn expand_user(path: &str) -> String {
+    expand_user_with(path, |k| env::var_os(k), cfg!(windows))
 }
 
 /// Expand `$VAR`, `${VAR}`, and `%VAR%` environment variables matching Python `os.path.expandvars`.
@@ -307,21 +321,43 @@ pub fn expand_vars(path: &str) -> String {
     out
 }
 
+pub(crate) fn has_windows_verbatim_prefix(raw: &str) -> bool {
+    let b = raw.as_bytes();
+    b.len() >= 4
+        && matches!(b[0], b'\\' | b'/')
+        && matches!(b[1], b'\\' | b'/')
+        && b[2] == b'?'
+        && matches!(b[3], b'\\' | b'/')
+}
+
+pub(crate) fn has_double_slash_unc_shape(s: &str) -> bool {
+    if !s.starts_with("//") || s.starts_with("///") || has_windows_verbatim_prefix(s) {
+        return false;
+    }
+    let rest = &s[2..];
+    let mut parts = rest.split(['\\', '/']).filter(|p| !p.is_empty());
+    parts.next().is_some() && parts.next().is_some()
+}
+
 /// Strip Windows verbatim prefixes (`\\?\`, `\\?\UNC\`, `//?/`, `//?/UNC/`)
 /// across all host platforms so Windows rules/paths compare uniformly.
 pub fn strip_windows_verbatim(raw: &str) -> Cow<'_, str> {
-    if raw.len() >= 8
-        && (raw[..8].eq_ignore_ascii_case(r"\\?\unc\") || raw[..8].eq_ignore_ascii_case("//?/unc/"))
+    let b = raw.as_bytes();
+    if b.len() >= 8
+        && matches!(b[0], b'\\' | b'/')
+        && matches!(b[1], b'\\' | b'/')
+        && b[2] == b'?'
+        && matches!(b[3], b'\\' | b'/')
+        && b[4..7].eq_ignore_ascii_case(b"unc")
+        && matches!(b[7], b'\\' | b'/')
     {
-        if raw.starts_with("//?/") {
+        if b[0] == b'/' && b[1] == b'/' && b[3] == b'/' && b[7] == b'/' {
             return Cow::Owned(format!("//{}", &raw[8..]));
         }
         return Cow::Owned(format!(r"\\{}", &raw[8..]));
     }
-    if let Some(rest) = raw
-        .strip_prefix(r"\\?\")
-        .or_else(|| raw.strip_prefix("//?/"))
-    {
+    if has_windows_verbatim_prefix(raw) {
+        let rest = &raw[4..];
         let bytes = rest.as_bytes();
         if bytes.len() >= 2
             && bytes[0].is_ascii_alphabetic()
@@ -364,10 +400,13 @@ pub fn is_windows_style_path(raw: &str) -> bool {
     if raw.is_empty() {
         return false;
     }
-    if raw.starts_with(r"\\?\") || raw.starts_with("//?/") {
+    if has_windows_verbatim_prefix(raw) {
         return true;
     }
     let s = strip_windows_verbatim(raw);
+    if !cfg!(windows) && s.starts_with('/') && !s.starts_with("//") {
+        return false;
+    }
     is_windows_drive_prefix(&s)
         || is_windows_unc_prefix(&s)
         || s.starts_with(r".\")
@@ -379,7 +418,7 @@ pub fn is_windows_style_path(raw: &str) -> bool {
 /// Return `true` when `raw` is a POSIX-rooted path (`/etc/shadow`, `/tmp/ws`),
 /// excluding Windows verbatim (`//?/...`) and UNC (`\\...`, or `//server/share` on Windows).
 pub fn is_posix_absolute_path(raw: &str) -> bool {
-    if raw.is_empty() || raw.starts_with("//?/") || is_windows_style_path(raw) {
+    if raw.is_empty() || has_windows_verbatim_prefix(raw) || is_windows_style_path(raw) {
         return false;
     }
     raw.starts_with('/')
@@ -390,7 +429,7 @@ pub fn is_anchored_path(raw: &str) -> bool {
     if raw.is_empty() {
         return false;
     }
-    if raw.starts_with(r"\\?\") || raw.starts_with("//?/") {
+    if has_windows_verbatim_prefix(raw) {
         return true;
     }
     let s = strip_windows_verbatim(raw);
@@ -538,13 +577,19 @@ pub fn resolve_posix_realpath(path: &Path) -> io::Result<PathBuf> {
         }
     };
 
+    let mut root = if abs_str.starts_with("//") && !abs_str.starts_with("///") {
+        "//"
+    } else {
+        "/"
+    };
     let mut stack: Vec<String> = abs_str
         .split('/')
         .rev()
         .filter(|s| !s.is_empty())
         .map(str::to_string)
         .collect();
-    let mut resolved = PathBuf::from("/");
+    let mut segments: Vec<String> = Vec::new();
+    let mut resolved = PathBuf::from(root);
     let mut active_links: HashSet<PathBuf> = HashSet::new();
     let mut link_depth = 0usize;
 
@@ -553,9 +598,15 @@ pub fn resolve_posix_realpath(path: &Path) -> io::Result<PathBuf> {
             continue;
         }
         if comp == ".." {
-            resolved.pop();
+            if segments.pop().is_some() {
+                resolved = PathBuf::from(root);
+                for seg in &segments {
+                    resolved.push(seg);
+                }
+            }
             continue;
         }
+        segments.push(comp.clone());
         resolved.push(&comp);
         if let Ok(meta) = fs::symlink_metadata(&resolved) {
             if meta.file_type().is_symlink() {
@@ -566,9 +617,19 @@ pub fn resolve_posix_realpath(path: &Path) -> io::Result<PathBuf> {
                 let target = fs::read_link(&resolved)?;
                 let target_str = target.to_string_lossy().into_owned();
                 if target_str.starts_with('/') {
-                    resolved = PathBuf::from("/");
+                    root = if target_str.starts_with("//") && !target_str.starts_with("///") {
+                        "//"
+                    } else {
+                        "/"
+                    };
+                    segments.clear();
+                    resolved = PathBuf::from(root);
                 } else {
-                    resolved.pop();
+                    segments.pop();
+                    resolved = PathBuf::from(root);
+                    for seg in &segments {
+                        resolved.push(seg);
+                    }
                 }
                 for part in target_str.split('/').rev().filter(|s| !s.is_empty()) {
                     stack.push(part.to_string());
@@ -719,8 +780,9 @@ pub fn resolve_cross_platform_realpath(path: &Path) -> io::Result<PathBuf> {
             "embedded null byte",
         ));
     }
+    let is_verbatim = has_windows_verbatim_prefix(&raw);
     let stripped = strip_windows_verbatim(&raw);
-    if is_posix_absolute_path(&stripped) {
+    if !is_verbatim && !has_double_slash_unc_shape(&stripped) && is_posix_absolute_path(&stripped) {
         #[cfg(unix)]
         {
             return resolve_posix_realpath(Path::new(stripped.as_ref()));
@@ -730,7 +792,7 @@ pub fn resolve_cross_platform_realpath(path: &Path) -> io::Result<PathBuf> {
             return Ok(PathBuf::from(posix_normpath(&stripped)));
         }
     }
-    if is_windows_style_path(&stripped) {
+    if is_verbatim || is_windows_style_path(&stripped) || has_double_slash_unc_shape(&stripped) {
         #[cfg(windows)]
         {
             return resolve_windows_realpath(Path::new(stripped.as_ref()));
@@ -754,6 +816,7 @@ pub fn resolve_cross_platform_realpath(path: &Path) -> io::Result<PathBuf> {
 /// Join `candidate` onto `base` respecting `base`'s path syntax (POSIX `/` vs Windows `\`)
 /// when `candidate` is relative, and leaving anchored paths independent of `base`.
 pub fn join_with_base(base: &Path, candidate: &str) -> PathBuf {
+    let cand_is_verbatim = has_windows_verbatim_prefix(candidate);
     let cand_stripped = strip_windows_verbatim(candidate);
     if is_anchored_path(&cand_stripped) {
         if cand_stripped.starts_with('\\') && !cand_stripped.starts_with(r"\\") {
@@ -763,12 +826,16 @@ pub fn join_with_base(base: &Path, candidate: &str) -> PathBuf {
                 return PathBuf::from(format!("{}{}", &base_stripped[..2], cand_stripped));
             }
         }
+        if cand_is_verbatim {
+            return PathBuf::from(candidate);
+        }
         return PathBuf::from(cand_stripped.into_owned());
     }
 
     let base_raw = base.to_string_lossy();
     let base_stripped = strip_windows_verbatim(&base_raw);
-    if is_posix_absolute_path(&base_stripped) {
+    let base_is_unc = has_double_slash_unc_shape(&base_stripped);
+    if !base_is_unc && is_posix_absolute_path(&base_stripped) {
         let rel = if cfg!(windows) {
             Cow::Owned(cand_stripped.replace('\\', "/"))
         } else {
@@ -779,7 +846,7 @@ pub fn join_with_base(base: &Path, candidate: &str) -> PathBuf {
         }
         return PathBuf::from(format!("{}/{rel}", base_stripped.trim_end_matches('/')));
     }
-    if is_windows_style_path(&base_stripped) {
+    if base_is_unc || is_windows_style_path(&base_stripped) {
         let sep = if cfg!(windows) { '\\' } else { '/' };
         return PathBuf::from(format!(
             "{}{}{}",
@@ -800,11 +867,15 @@ pub fn normalize_guard_like_path(raw_path: &str, base_root: &Path) -> String {
         return String::new();
     }
     let expanded = expand_user(&expand_vars(raw));
+    let is_verbatim = has_windows_verbatim_prefix(&expanded);
     let stripped = strip_windows_verbatim(&expanded);
 
-    if is_windows_style_path(&stripped) {
-        let joined = join_with_base(base_root, &stripped);
-        let resolved = resolve_cross_platform_realpath(&joined).unwrap_or(joined);
+    if is_verbatim || is_windows_style_path(&stripped) || has_double_slash_unc_shape(&stripped) {
+        let joined = join_with_base(base_root, &expanded);
+        #[cfg(windows)]
+        let resolved = resolve_windows_realpath(&joined).unwrap_or(joined);
+        #[cfg(not(windows))]
+        let resolved = PathBuf::from(windows_normpath_forward(&joined.to_string_lossy()));
         return windows_normpath_forward(&resolved.to_string_lossy()).to_ascii_lowercase();
     }
 
@@ -827,6 +898,7 @@ pub fn normalize_guard_like_path(raw_path: &str, base_root: &Path) -> String {
     let base_stripped = strip_windows_verbatim(&base_raw);
     let joined = join_with_base(base_root, &stripped);
     if is_windows_style_path(&base_stripped)
+        || has_double_slash_unc_shape(&base_stripped)
         || (cfg!(windows) && !is_posix_absolute_path(&base_stripped))
     {
         let resolved = resolve_cross_platform_realpath(&joined).unwrap_or(joined);
@@ -852,13 +924,14 @@ pub fn dir_dedupe_key_str(raw: &str) -> String {
         return String::new();
     }
     let expanded = expand_user(raw);
+    let is_win = is_windows_style_path(&expanded) || has_double_slash_unc_shape(&expanded);
     let stripped = strip_windows_verbatim(&expanded);
-    let resolved = resolve_cross_platform_realpath(Path::new(stripped.as_ref()))
+    let resolved = resolve_cross_platform_realpath(Path::new(&expanded))
         .unwrap_or_else(|_| PathBuf::from(stripped.as_ref()));
     let res_raw = resolved.to_string_lossy();
     let res_stripped = strip_windows_verbatim(&res_raw);
 
-    if is_windows_style_path(&res_stripped) {
+    if is_win || is_windows_style_path(&res_stripped) || has_double_slash_unc_shape(&res_stripped) {
         return windows_normpath_forward(&res_stripped).to_ascii_lowercase();
     }
     if is_posix_absolute_path(&res_stripped) {
@@ -877,15 +950,23 @@ pub fn dir_dedupe_key_str(raw: &str) -> String {
     }
 }
 
+/// Pure variant of [`current_home_dir`] accepting an explicit env lookup and platform toggle.
+pub fn current_home_dir_with<F>(lookup: F, windows: bool) -> Option<PathBuf>
+where
+    F: Fn(&str) -> Option<std::ffi::OsString>,
+{
+    qwenpaw_types::resolve_home_dir_with(lookup, windows).or_else(|| {
+        if windows {
+            None
+        } else {
+            lookup_passwd_home(None).map(PathBuf::from)
+        }
+    })
+}
+
 /// Return current user's home directory if determinable.
 pub fn current_home_dir() -> PathBuf {
-    env::var("HOME")
-        .ok()
-        .filter(|s| !s.is_empty())
-        .or_else(|| env::var("USERPROFILE").ok().filter(|s| !s.is_empty()))
-        .or_else(|| lookup_passwd_home(None))
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("."))
+    current_home_dir_with(|k| env::var_os(k), cfg!(windows)).unwrap_or_else(|| PathBuf::from("."))
 }
 
 #[cfg(test)]
@@ -935,5 +1016,118 @@ mod tests {
         // Non-POSIX shell split keeps Windows backslashes intact
         let toks = shlex_split_non_posix(r#"cat <"C:\Users\a b\master.key""#).unwrap();
         assert_eq!(toks, vec!["cat", r#"<"C:\Users\a b\master.key""#]);
+    }
+
+    #[test]
+    fn strip_windows_verbatim_handles_non_ascii_utf8_byte_8_boundaries() {
+        assert_eq!(
+            strip_windows_verbatim(r"\\?\C:\中文\secret.key"),
+            r"C:\中文\secret.key"
+        );
+        assert_eq!(strip_windows_verbatim(r"\\?\C:\é"), r"C:\é");
+        assert_eq!(strip_windows_verbatim(r"\\?\ab中"), r"\\?\ab中");
+        assert_eq!(
+            strip_windows_verbatim(r"\\?\UNC\服务器\共享\file.txt"),
+            r"\\服务器\共享\file.txt"
+        );
+        assert_eq!(
+            strip_windows_verbatim("//?/unc/服务器/共享/file.txt"),
+            "//服务器/共享/file.txt"
+        );
+        assert_eq!(
+            normalize_guard_like_path(r"\\?\C:\中文\secret.key", Path::new(r"C:\ws")),
+            "c:/中文/secret.key"
+        );
+        assert_eq!(
+            normalize_guard_like_path(r"\\?\UNC\服务器\共享\file.txt", Path::new(r"C:\ws")),
+            "//服务器/共享/file.txt"
+        );
+    }
+
+    #[test]
+    fn expand_user_and_home_dir_windows_precedence_over_msys_home() {
+        use std::collections::HashMap;
+        use std::ffi::OsString;
+
+        let make_lookup = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, OsString> = pairs
+                .iter()
+                .map(|(k, v)| ((*k).to_string(), OsString::from(*v)))
+                .collect();
+            move |key: &str| map.get(key).cloned()
+        };
+
+        // On Windows, USERPROFILE beats MSYS HOME; whitespace-only USERPROFILE falls through to HOMEDRIVE+HOMEPATH.
+        let msys_env = make_lookup(&[
+            ("HOME", "/tmp/msys_home"),
+            ("USERPROFILE", r"C:\Users\win_alice"),
+            ("HOMEDRIVE", "D:"),
+            ("HOMEPATH", r"\Users\other"),
+        ]);
+        assert_eq!(
+            current_home_dir_with(&msys_env, true),
+            Some(PathBuf::from(r"C:\Users\win_alice"))
+        );
+        assert_eq!(
+            expand_user_with(r"~\.qwenpaw\secret.key", &msys_env, true),
+            r"C:\Users\win_alice\.qwenpaw\secret.key"
+        );
+
+        // On Unix, HOME beats USERPROFILE.
+        assert_eq!(
+            current_home_dir_with(&msys_env, false),
+            Some(PathBuf::from("/tmp/msys_home"))
+        );
+        assert_eq!(
+            expand_user_with("~/.qwenpaw/secret.key", &msys_env, false),
+            "/tmp/msys_home/.qwenpaw/secret.key"
+        );
+
+        // Whitespace-only USERPROFILE falls back to HOMEDRIVE + HOMEPATH on Windows.
+        let blank_profile = make_lookup(&[
+            ("USERPROFILE", "   "),
+            ("HOMEDRIVE", "C:"),
+            ("HOMEPATH", r"\Users\bob"),
+            ("HOME", "/home/msys_bob"),
+        ]);
+        assert_eq!(
+            expand_user_with("~/notes.md", &blank_profile, true),
+            r"C:\Users\bob/notes.md"
+        );
+
+        // Uppercase POSIX HOME normalizes `~\` tail separators to `/` without losing case.
+        let upper_posix_env = make_lookup(&[("HOME", "/tmp/UpperHome")]);
+        assert_eq!(
+            expand_user_with(r"~\.qwenpaw.secret\master.key", &upper_posix_env, false),
+            "/tmp/UpperHome/.qwenpaw.secret/master.key"
+        );
+        assert_eq!(
+            expand_user_with("~/.qwenpaw.secret/master.key", &upper_posix_env, false),
+            "/tmp/UpperHome/.qwenpaw.secret/master.key"
+        );
+        assert!(!is_windows_style_path(
+            "/tmp/UpperHome/.qwenpaw.secret/master.key"
+        ));
+        #[cfg(not(windows))]
+        assert!(!is_windows_style_path(
+            r"/tmp/UpperHome\.qwenpaw.secret\master.key"
+        ));
+
+        // Preserves leading `//` on UNC paths in resolve_cross_platform_realpath & join_with_base.
+        let unc_base = Path::new(r"\\?\UNC\服务器\共享");
+        let joined_unc = join_with_base(unc_base, "//?/unc/服务器/共享/sub/f.txt");
+        assert_eq!(
+            resolve_cross_platform_realpath(&joined_unc).unwrap(),
+            PathBuf::from(if cfg!(windows) {
+                r"\\服务器\共享\sub\f.txt"
+            } else {
+                "//服务器/共享/sub/f.txt"
+            })
+        );
+        #[cfg(unix)]
+        assert_eq!(
+            resolve_posix_realpath(Path::new("//服务器/共享/sub/../f.txt")).unwrap(),
+            PathBuf::from("//服务器/共享/f.txt")
+        );
     }
 }

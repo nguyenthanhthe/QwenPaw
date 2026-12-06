@@ -203,20 +203,48 @@ impl CommandPolicyHook for NoopCommandPolicyHook {
     }
 }
 
-/// Expand a leading `~` or `~/` using `HOME` (or `USERPROFILE` on Windows).
+fn expand_tilde_with_home(path: &Path, home: Option<&Path>) -> PathBuf {
+    let Some(text) = path.to_str() else {
+        return path.to_path_buf();
+    };
+    if let Some(home_dir) = home {
+        if text == "~" {
+            return home_dir.to_path_buf();
+        }
+        if let Some(rest) = text.strip_prefix("~/").or_else(|| text.strip_prefix("~\\")) {
+            return if rest.is_empty() {
+                home_dir.to_path_buf()
+            } else {
+                home_dir.join(rest)
+            };
+        }
+    }
+    path.to_path_buf()
+}
+
+#[cfg(test)]
+fn expand_tilde_with<F>(path: &Path, lookup: F, windows: bool) -> PathBuf
+where
+    F: Fn(&str) -> Option<std::ffi::OsString>,
+{
+    let Some(text) = path.to_str() else {
+        return path.to_path_buf();
+    };
+    if text == "~" || text.starts_with("~/") || text.starts_with("~\\") {
+        let home = qwenpaw_types::resolve_home_dir_with(lookup, windows);
+        return expand_tilde_with_home(path, home.as_deref());
+    }
+    path.to_path_buf()
+}
+
+/// Expand a leading `~`, `~/`, or `~\` using [`qwenpaw_types::current_home_dir`].
 pub fn expand_tilde(path: &Path) -> PathBuf {
     let Some(text) = path.to_str() else {
         return path.to_path_buf();
     };
     if text == "~" || text.starts_with("~/") || text.starts_with("~\\") {
-        let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE"));
-        if let Some(home_dir) = home {
-            let mut out = PathBuf::from(home_dir);
-            if text.len() > 2 {
-                out.push(&text[2..]);
-            }
-            return out;
-        }
+        let home = qwenpaw_types::current_home_dir();
+        return expand_tilde_with_home(path, home.as_deref());
     }
     path.to_path_buf()
 }
@@ -354,17 +382,14 @@ fn is_executable_file(path: &Path) -> bool {
     let Ok(meta) = std::fs::metadata(path) else {
         return false;
     };
-    if !meta.is_file() {
-        return false;
-    }
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        meta.permissions().mode() & 0o111 != 0
+        meta.is_file() && (meta.permissions().mode() & 0o111 != 0)
     }
     #[cfg(not(unix))]
     {
-        true
+        meta.is_file()
     }
 }
 
@@ -1072,5 +1097,66 @@ mod tests {
             assert!(out.contains_key(expected), "missing {expected}");
         }
         assert!(!out.contains_key("SECRET_TOKEN"));
+    }
+
+    #[test]
+    fn expand_tilde_aligns_windows_and_unix_home_precedence() {
+        use std::ffi::OsString;
+
+        let make_lookup = |pairs: &'static [(&'static str, &'static str)]| {
+            move |key: &str| {
+                pairs
+                    .iter()
+                    .find(|(k, _)| *k == key)
+                    .map(|(_, v)| OsString::from(v))
+            }
+        };
+
+        // Windows: USERPROFILE > HOMEDRIVE+HOMEPATH > HOME (even when MSYS HOME is set).
+        let win_all = make_lookup(&[
+            ("HOME", "/c/Users/msys"),
+            ("USERPROFILE", r"C:\Users\alice"),
+            ("HOMEDRIVE", "D:"),
+            ("HOMEPATH", r"\Users\drive_user"),
+        ]);
+        assert_eq!(
+            expand_tilde_with(Path::new("~/.qwenpaw"), win_all, true),
+            PathBuf::from(r"C:\Users\alice").join(".qwenpaw")
+        );
+        assert_eq!(
+            expand_tilde_with(Path::new("~"), win_all, true),
+            PathBuf::from(r"C:\Users\alice")
+        );
+
+        // Windows: blank USERPROFILE falls back to HOMEDRIVE + HOMEPATH.
+        let win_drive = make_lookup(&[
+            ("HOME", "/c/Users/msys"),
+            ("USERPROFILE", "   "),
+            ("HOMEDRIVE", "C:"),
+            ("HOMEPATH", r"\Users\bob"),
+        ]);
+        assert_eq!(
+            expand_tilde_with(Path::new(r"~\secret"), win_drive, true),
+            PathBuf::from(r"C:\Users\bob").join("secret")
+        );
+
+        // Windows: synthetic HOME fallback when USERPROFILE and HOMEPATH are absent.
+        let win_home_only = make_lookup(&[("HOME", r"C:\Users\synth")]);
+        assert_eq!(
+            expand_tilde_with(Path::new("~/"), win_home_only, true),
+            PathBuf::from(r"C:\Users\synth")
+        );
+
+        // Unix: only HOME is consulted; USERPROFILE is ignored.
+        let unix_env = make_lookup(&[("HOME", "/home/alice"), ("USERPROFILE", r"C:\Users\alice")]);
+        assert_eq!(
+            expand_tilde_with(Path::new("~/ws"), unix_env, false),
+            PathBuf::from("/home/alice").join("ws")
+        );
+        let unix_missing_home = make_lookup(&[("USERPROFILE", r"C:\Users\alice")]);
+        assert_eq!(
+            expand_tilde_with(Path::new("~/ws"), unix_missing_home, false),
+            PathBuf::from("~/ws")
+        );
     }
 }

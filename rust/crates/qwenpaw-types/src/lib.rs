@@ -30,7 +30,8 @@ pub use chats::{
     CRON_CHAT_GROUP_ID, DEFAULT_CHAT_GROUP_ID, SUBAGENT_CHAT_GROUP_ID,
 };
 pub use constants::{
-    resolve_backup_dir, resolve_secret_dir, resolve_working_dir, EnvVarLoader, RuntimePaths,
+    current_home_dir, normalize_resolved_path, normalize_resolved_path_with, resolve_backup_dir,
+    resolve_home_dir_with, resolve_secret_dir, resolve_working_dir, EnvVarLoader, RuntimePaths,
     BUILTIN_QA_AGENT_ID, LEGACY_QA_AGENT_ID, PROJECT_NAME, TRUNCATION_NOTICE_MARKER,
 };
 pub use crons::{

@@ -13,9 +13,10 @@ use qwenpaw_types::constants::resolve_working_dir;
 use regex::Regex;
 
 use crate::shell_norm::{
-    expand_user, expand_vars, is_posix_absolute_path, is_windows_drive_prefix,
-    is_windows_style_path, join_with_base, posix_normpath, resolve_cross_platform_realpath,
-    shlex_split_posix, strip_windows_verbatim, windows_normpath_forward,
+    expand_user, expand_vars, has_double_slash_unc_shape, has_windows_verbatim_prefix,
+    is_posix_absolute_path, is_windows_drive_prefix, is_windows_style_path, join_with_base,
+    posix_normpath, resolve_cross_platform_realpath, shlex_split_posix, strip_windows_verbatim,
+    windows_normpath_forward,
 };
 use crate::tool_guard::models::DestructiveKind;
 
@@ -870,8 +871,9 @@ enum NormalizedBoundaryPath {
 
 fn to_boundary_path(path: &Path) -> NormalizedBoundaryPath {
     let raw = path.to_string_lossy();
+    let is_verbatim = has_windows_verbatim_prefix(&raw);
     let stripped = strip_windows_verbatim(&raw);
-    if is_windows_style_path(&stripped) {
+    if is_verbatim || is_windows_style_path(&stripped) || has_double_slash_unc_shape(&stripped) {
         let norm = windows_normpath_forward(&stripped).to_ascii_lowercase();
         if is_windows_drive_prefix(&norm) {
             let root = norm[..2].to_string();
@@ -932,7 +934,7 @@ pub fn is_path_outside_boundary(
     let cwd_str = cwd.as_ref().to_string_lossy();
 
     let cwd_resolved = if cwd_is_resolved {
-        PathBuf::from(strip_windows_verbatim(cwd_str.as_ref()).into_owned())
+        PathBuf::from(cwd_str.as_ref())
     } else {
         match resolve_cross_platform_realpath(Path::new(cwd_str.as_ref())) {
             Ok(p) => p,
@@ -941,7 +943,7 @@ pub fn is_path_outside_boundary(
     };
 
     let resolved = if path_is_resolved {
-        PathBuf::from(strip_windows_verbatim(path_str.as_ref()).into_owned())
+        PathBuf::from(path_str.as_ref())
     } else {
         let expanded = expand_user(path_str.as_ref());
         let joined = join_with_base(&cwd_resolved, &expanded);
@@ -1118,5 +1120,25 @@ mod tests {
             true,
             true
         ));
+        for (cwd_res, path_res) in [(false, false), (true, true), (true, false), (false, true)] {
+            assert!(!is_path_outside_boundary(
+                "//?/unc/服务器/共享/sub/f.txt",
+                r"\\?\UNC\服务器\共享",
+                cwd_res,
+                path_res
+            ));
+            assert!(!is_path_outside_boundary(
+                r"\\?\UNC\服务器\共享\sub\f.txt",
+                "//?/unc/服务器/共享",
+                cwd_res,
+                path_res
+            ));
+            assert!(is_path_outside_boundary(
+                "//?/unc/服务器/共享_evil/f.txt",
+                r"\\?\UNC\服务器\共享",
+                cwd_res,
+                path_res
+            ));
+        }
     }
 }

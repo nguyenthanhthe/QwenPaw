@@ -184,6 +184,68 @@ async fn skills_frontmatter_zip_install_pool_and_scan_hook() {
     let _ = std::fs::remove_dir_all(&tmp);
 }
 
+#[test]
+fn parse_skill_md_handles_bare_frontmatter_delimiters_without_panicking() {
+    let (fm_bare, body_bare) = parse_skill_md("---").expect("parse bare ---");
+    assert_eq!(fm_bare.name, None);
+    assert_eq!(body_bare, "---");
+
+    let (fm_bom, body_bom) = parse_skill_md("\u{feff}---").expect("parse BOM ---");
+    assert_eq!(fm_bom.name, None);
+    assert_eq!(body_bom, "---");
+
+    let (fm_nl, body_nl) = parse_skill_md("---\n").expect("parse ---\\n");
+    assert_eq!(fm_nl.name, None);
+    assert_eq!(body_nl, "---\n");
+
+    let (fm_crlf, body_crlf) = parse_skill_md("---\r\n").expect("parse ---\\r\\n");
+    assert_eq!(fm_crlf.name, None);
+    assert_eq!(body_crlf, "---\n");
+
+    let (fm_unclosed, body_unclosed) =
+        parse_skill_md("---\n# Unclosed").expect("parse unclosed ---");
+    assert_eq!(fm_unclosed.name, None);
+    assert_eq!(body_unclosed, "---\n# Unclosed");
+
+    let (fm_utf8, body_utf8) =
+        parse_skill_md("---\nname: 中文技能\ndescription: 描述\n---\n正文内容")
+            .expect("parse utf8");
+    assert_eq!(fm_utf8.name.as_deref(), Some("中文技能"));
+    assert_eq!(fm_utf8.description, "描述");
+    assert_eq!(body_utf8, "正文内容");
+}
+
+#[test]
+fn parse_skill_md_handles_empty_frontmatter_and_rejects_non_delimiter_extra_lines() {
+    let (fm_empty, body_empty) = parse_skill_md("---\n---\n正文").expect("parse empty frontmatter");
+    assert_eq!(fm_empty.name, None);
+    assert_eq!(body_empty, "正文");
+
+    let (fm_empty_blank, body_empty_blank) =
+        parse_skill_md("---\n\n---\n正文").expect("parse blank frontmatter");
+    assert_eq!(fm_empty_blank.name, None);
+    assert_eq!(body_empty_blank, "正文");
+
+    let (fm_empty_eof, body_empty_eof) =
+        parse_skill_md("---\n---").expect("parse empty frontmatter at EOF");
+    assert_eq!(fm_empty_eof.name, None);
+    assert_eq!(body_empty_eof, "");
+
+    let (fm_eof, body_eof) =
+        parse_skill_md("---\nname: test\n---").expect("parse closing delimiter at EOF");
+    assert_eq!(fm_eof.name.as_deref(), Some("test"));
+    assert_eq!(body_eof, "");
+
+    let (fm_unclosed_extra, body_unclosed_extra) =
+        parse_skill_md("---\nname: test\n---extra").expect("unclosed extra line");
+    assert_eq!(fm_unclosed_extra.name, None);
+    assert_eq!(body_unclosed_extra, "---\nname: test\n---extra");
+
+    let err = parse_skill_md("---\nname: test\n---extra\n---\nbody")
+        .expect_err("malformed YAML inside ---extra frontmatter should error");
+    assert!(matches!(err, QwenPawError::Skills(_)));
+}
+
 struct MockStdioProcess {
     rx_queue: Arc<Mutex<VecDeque<Vec<u8>>>>,
     alive: bool,

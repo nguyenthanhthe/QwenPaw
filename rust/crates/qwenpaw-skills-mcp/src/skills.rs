@@ -204,25 +204,47 @@ impl SkillScanHook for AllowAllSkillScanHook {
     }
 }
 
+fn is_frontmatter_delimiter_line(line: &str) -> bool {
+    let trimmed = line.trim_end_matches([' ', '\t']);
+    trimmed.len() >= 3 && trimmed.bytes().all(|b| b == b'-')
+}
+
 /// Parse a `SKILL.md` file with optional YAML frontmatter (`--- ... ---`).
 pub fn parse_skill_md(raw: &str) -> Result<(SkillFrontmatter, String)> {
     let text = raw.strip_prefix('\u{feff}').unwrap_or(raw);
     let normalized = text.replace("\r\n", "\n");
-    if !normalized.starts_with("---\n") && normalized != "---" {
+    let Some((first_line, rest)) = normalized.split_once('\n') else {
+        return Ok((SkillFrontmatter::default(), normalized));
+    };
+    if !is_frontmatter_delimiter_line(first_line) {
         return Ok((SkillFrontmatter::default(), normalized));
     }
 
-    let rest = &normalized[4..];
-    let Some(end_idx) = rest.find("\n---") else {
+    let mut closing_span: Option<(usize, usize)> = None;
+    let mut offset = 0usize;
+    for segment in rest.split('\n') {
+        let end = offset + segment.len();
+        if is_frontmatter_delimiter_line(segment) {
+            closing_span = Some((offset, end));
+            break;
+        }
+        offset = end + 1;
+    }
+    let Some((close_start, close_end)) = closing_span else {
         return Ok((SkillFrontmatter::default(), normalized));
     };
-    let yaml_block = &rest[..end_idx];
-    let after_delim = &rest[end_idx + 4..];
-    let body = after_delim
-        .strip_prefix('\n')
-        .unwrap_or(after_delim)
-        .trim_start_matches('\n')
-        .to_string();
+
+    let yaml_block = &rest[..close_start];
+    let after_delim = if close_end < rest.len() {
+        &rest[close_end + 1..]
+    } else {
+        ""
+    };
+    let body = after_delim.trim_start_matches('\n').to_string();
+
+    if yaml_block.trim().is_empty() {
+        return Ok((SkillFrontmatter::default(), body));
+    }
 
     let yaml_val: Value = serde_yaml::from_str(yaml_block)
         .map_err(|e| QwenPawError::Skills(format!("invalid SKILL.md YAML frontmatter: {e}")))?;

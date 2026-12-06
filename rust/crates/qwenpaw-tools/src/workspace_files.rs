@@ -6,6 +6,7 @@ use std::path::{Component, Path, PathBuf};
 
 use chrono::{DateTime, Utc};
 use qwenpaw_storage::io::write_bytes_atomic;
+use qwenpaw_types::constants::{current_home_dir, expand_tilde, normalize_resolved_path};
 use qwenpaw_types::{QwenPawError, Result};
 use qwenpaw_utils::fs_rules::{probe_name_rules, NameRules};
 use serde::{Deserialize, Serialize};
@@ -150,14 +151,15 @@ impl WorkspaceFileService {
             }
         }
 
-        let canonical_root = self
-            .workspace_dir
-            .canonicalize()
-            .unwrap_or_else(|_| self.workspace_dir.clone());
+        let canonical_root = normalize_resolved_path(
+            self.workspace_dir
+                .canonicalize()
+                .unwrap_or_else(|_| self.workspace_dir.clone()),
+        );
         let joined = canonical_root.join(&normalized);
 
         if joined.exists() {
-            let canonical_target = joined.canonicalize()?;
+            let canonical_target = normalize_resolved_path(joined.canonicalize()?);
             if !canonical_target.starts_with(&canonical_root) {
                 return Err(QwenPawError::SandboxViolation(format!(
                     "symlink '{rel_path}' escapes workspace boundary"
@@ -170,7 +172,7 @@ impl WorkspaceFileService {
         let mut cursor = joined.parent();
         while let Some(anc) = cursor {
             if anc.exists() {
-                let can_anc = anc.canonicalize()?;
+                let can_anc = normalize_resolved_path(anc.canonicalize()?);
                 if !can_anc.starts_with(&canonical_root) {
                     return Err(QwenPawError::SandboxViolation(format!(
                         "ancestor of '{rel_path}' escapes workspace boundary"
@@ -267,8 +269,13 @@ impl WorkspaceFileService {
         cursor: Option<&str>,
         limit: Option<usize>,
     ) -> Result<FileTreePage> {
+        let canonical_root = normalize_resolved_path(
+            self.workspace_dir
+                .canonicalize()
+                .unwrap_or_else(|_| self.workspace_dir.clone()),
+        );
         let dir_path = if rel_dir.trim().is_empty() || rel_dir == "." {
-            self.workspace_dir.clone()
+            canonical_root.clone()
         } else {
             self.resolve_inside(rel_dir)?
         };
@@ -278,10 +285,6 @@ impl WorkspaceFileService {
             )));
         }
 
-        let canonical_root = self
-            .workspace_dir
-            .canonicalize()
-            .unwrap_or_else(|_| self.workspace_dir.clone());
         let page_size = limit.unwrap_or(DEFAULT_PAGE_SIZE).clamp(1, MAX_PAGE_SIZE);
         let offset: usize = cursor.and_then(|c| c.parse().ok()).unwrap_or(0);
 
@@ -345,15 +348,24 @@ impl WorkspaceFileService {
 
     /// Inspect a list of configured project directory entries.
     pub fn validate_project_dirs(&self, dirs: &[(String, Option<String>)]) -> Vec<ProjectDirView> {
-        let canonical_ws = self
-            .workspace_dir
-            .canonicalize()
-            .unwrap_or_else(|_| self.workspace_dir.clone());
+        let home = current_home_dir();
+        let canonical_ws = canonicalize_best_effort(&self.workspace_dir);
+        let ws_key = self
+            .name_rules
+            .key(&canonical_ws.to_string_lossy().replace('\\', "/"));
         dirs.iter()
             .map(|(raw_path, label)| {
-                let p = PathBuf::from(raw_path);
-                let exists = p.is_dir();
-                let is_workspace = p.canonicalize().map(|c| c == canonical_ws).unwrap_or(false);
+                let trimmed = raw_path.trim();
+                let canonical_p = if trimmed.is_empty() {
+                    None
+                } else {
+                    let expanded = normalize_resolved_path(expand_tilde(trimmed, home.as_deref()));
+                    Some(canonicalize_best_effort(&expanded))
+                };
+                let exists = canonical_p.as_ref().is_some_and(|p| p.is_dir());
+                let is_workspace = canonical_p.as_ref().is_some_and(|p| {
+                    self.name_rules.key(&p.to_string_lossy().replace('\\', "/")) == ws_key
+                });
                 ProjectDirView {
                     path: raw_path.clone(),
                     label: label.clone(),
@@ -423,4 +435,65 @@ fn is_image_path(path: &Path) -> bool {
     path.extension()
         .and_then(|e| e.to_str())
         .is_some_and(|e| IMAGE_EXTENSIONS.contains(&e.to_ascii_lowercase().as_str()))
+}
+
+fn normalize_lexical(path: &Path) -> PathBuf {
+    let mut out = PathBuf::new();
+    for comp in path.components() {
+        match comp {
+            Component::Prefix(prefix) => out.push(prefix.as_os_str()),
+            Component::RootDir => out.push(comp.as_os_str()),
+            Component::CurDir => {}
+            Component::ParentDir => {
+                let can_pop = matches!(out.components().next_back(), Some(Component::Normal(_)));
+                if can_pop {
+                    out.pop();
+                } else if !out.has_root() {
+                    out.push("..");
+                }
+            }
+            Component::Normal(seg) => out.push(seg),
+        }
+    }
+    if out.as_os_str().is_empty() {
+        PathBuf::from(".")
+    } else {
+        out
+    }
+}
+
+fn canonicalize_best_effort(path: &Path) -> PathBuf {
+    let stripped = normalize_resolved_path(path.to_path_buf());
+    let abs = if stripped.is_absolute() {
+        stripped
+    } else if let Ok(cwd) = std::env::current_dir() {
+        cwd.join(stripped)
+    } else {
+        stripped
+    };
+    let normalized = normalize_lexical(&abs);
+    let mut existing = normalized.as_path();
+    let mut tail: Vec<std::ffi::OsString> = Vec::new();
+    while !existing.exists() {
+        match existing.file_name() {
+            Some(name) => {
+                tail.push(name.to_os_string());
+                match existing.parent() {
+                    Some(parent) => existing = parent,
+                    None => break,
+                }
+            }
+            None => break,
+        }
+    }
+    let resolved = match fs::canonicalize(existing) {
+        Ok(mut canon) => {
+            for part in tail.into_iter().rev() {
+                canon.push(part);
+            }
+            canon
+        }
+        Err(_) => normalized,
+    };
+    normalize_resolved_path(resolved)
 }

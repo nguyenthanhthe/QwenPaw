@@ -1,6 +1,6 @@
 # App replay
 
-Build: `/home/antigravity/nguyenthanhthe/QwenPaw/rust/target/debug/qwenpaw`
+Build: `rust/target/debug/qwenpaw`
 
 Passed: 76/76
 

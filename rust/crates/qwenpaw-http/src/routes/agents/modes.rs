@@ -19,6 +19,7 @@ use qwenpaw_config::{CustomLoopModeConfig, ModelSlotConfig};
 use qwenpaw_sandbox::SpawnSpec;
 use qwenpaw_security::{is_loopback_ip, normalize_ip};
 use qwenpaw_storage::TurnStatus;
+use qwenpaw_types::constants::normalize_resolved_path;
 use qwenpaw_types::schemas::{ContentBlock, Message};
 use qwenpaw_types::{QwenPawError, RuntimeSnapshot, DEFAULT_CHANNEL};
 use serde::{Deserialize, Serialize};
@@ -809,7 +810,9 @@ pub async fn fork_agent(
         .map(PathBuf::from)
         .unwrap_or_else(|| ws_dir.clone());
     let project_dir = if git_candidate.is_dir() && git_candidate.join(".git").exists() {
-        Some(fs::canonicalize(&git_candidate).unwrap_or(git_candidate))
+        Some(normalize_resolved_path(
+            fs::canonicalize(&git_candidate).unwrap_or(git_candidate),
+        ))
     } else {
         None
     };

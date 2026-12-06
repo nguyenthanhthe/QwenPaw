@@ -518,7 +518,11 @@ impl ChromeBridgeHub {
     ) -> String {
         if let Some(header) = authorization_header {
             let trimmed = header.trim();
-            if trimmed.len() >= 7 && trimmed[..7].eq_ignore_ascii_case("bearer ") {
+            if trimmed
+                .as_bytes()
+                .get(..7)
+                .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"bearer "))
+            {
                 return trimmed[7..].trim().to_string();
             }
         }

@@ -18,6 +18,8 @@ use futures_util::{SinkExt, StreamExt};
 use qwenpaw_agent::Workspace;
 use qwenpaw_sandbox::{TerminalInfo, TerminalOutputChunk, MAX_INPUT_BYTES};
 use qwenpaw_security::runtime_token_matches;
+use qwenpaw_types::constants::{expand_tilde, normalize_resolved_path};
+use qwenpaw_types::current_home_dir;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use url::Url;
@@ -237,19 +239,8 @@ async fn resolve_terminal_context(
 
 fn expand_tilde_path(raw: &str) -> PathBuf {
     let trimmed = raw.trim();
-    if let Some(rest) = trimmed
-        .strip_prefix("~/")
-        .or_else(|| trimmed.strip_prefix("~\\"))
-    {
-        if let Some(home) = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")) {
-            return PathBuf::from(home).join(rest);
-        }
-    } else if trimmed == "~" {
-        if let Some(home) = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")) {
-            return PathBuf::from(home);
-        }
-    }
-    PathBuf::from(trimmed)
+    let home = current_home_dir();
+    expand_tilde(trimmed, home.as_deref())
 }
 
 fn extract_first_project_dir_from_meta(meta: &Value) -> Option<PathBuf> {
@@ -303,7 +294,8 @@ async fn resolve_terminal_cwd(headers: &HeaderMap, workspace: &Workspace) -> Api
         .filter(|s| !s.is_empty())
     {
         let pending_path = expand_tilde_path(pending_override);
-        let canonical = pending_path.canonicalize().unwrap_or(pending_path);
+        let canonical =
+            normalize_resolved_path(pending_path.canonicalize().unwrap_or(pending_path));
         if !canonical.is_dir() {
             return Err(ApiError::bad_request(format!(
                 "Project directory is unavailable: {}",

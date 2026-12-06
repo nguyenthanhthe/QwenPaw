@@ -5,6 +5,7 @@
 
 #![forbid(unsafe_code)]
 
+#[cfg(target_os = "linux")]
 use std::env;
 use std::io::Cursor;
 use std::path::{Path, PathBuf};
@@ -151,13 +152,12 @@ pub fn normalize_screenshot_path(path: Option<&str>, base_dir: &Path) -> PathBuf
     }
 }
 
-fn resolve_home_from(
-    home: Option<std::ffi::OsString>,
-    userprofile: Option<std::ffi::OsString>,
-) -> Option<PathBuf> {
-    home.filter(|v| !v.is_empty())
-        .or_else(|| userprofile.filter(|v| !v.is_empty()))
-        .map(PathBuf::from)
+#[cfg(test)]
+fn resolve_home_from<F>(lookup: F, windows: bool) -> Option<PathBuf>
+where
+    F: Fn(&str) -> Option<std::ffi::OsString>,
+{
+    qwenpaw_types::resolve_home_dir_with(lookup, windows)
 }
 
 fn expand_tilde_with(path: &str, home: Option<&Path>) -> PathBuf {
@@ -178,7 +178,7 @@ fn expand_tilde_with(path: &str, home: Option<&Path>) -> PathBuf {
 }
 
 fn expand_tilde(path: &str) -> PathBuf {
-    let home = resolve_home_from(env::var_os("HOME"), env::var_os("USERPROFILE"));
+    let home = qwenpaw_types::current_home_dir();
     expand_tilde_with(path, home.as_deref())
 }
 
@@ -306,26 +306,69 @@ mod tests {
     use std::ffi::OsString;
 
     #[test]
-    fn resolve_home_falls_back_from_home_to_userprofile() {
+    fn resolve_home_follows_windows_and_unix_precedence() {
+        let make_lookup = |pairs: &'static [(&'static str, &'static str)]| {
+            move |key: &str| {
+                pairs
+                    .iter()
+                    .find(|(k, _)| *k == key)
+                    .map(|(_, v)| OsString::from(v))
+            }
+        };
+
+        // Unix: HOME only (ignores USERPROFILE/HOMEDRIVE+HOMEPATH).
         assert_eq!(
             resolve_home_from(
-                Some(OsString::from("/home/u")),
-                Some(OsString::from("C:\\Users\\u"))
+                make_lookup(&[("HOME", "/home/u"), ("USERPROFILE", r"C:\Users\u")]),
+                false
             ),
             Some(PathBuf::from("/home/u"))
         );
         assert_eq!(
-            resolve_home_from(None, Some(OsString::from("C:\\Users\\u"))),
-            Some(PathBuf::from("C:\\Users\\u"))
+            resolve_home_from(
+                make_lookup(&[("HOME", ""), ("USERPROFILE", r"C:\Users\u")]),
+                false
+            ),
+            None
         );
+
+        // Windows: USERPROFILE beats MSYS HOME and HOMEDRIVE+HOMEPATH.
         assert_eq!(
             resolve_home_from(
-                Some(OsString::from("")),
-                Some(OsString::from("C:\\Users\\u"))
+                make_lookup(&[
+                    ("HOME", "/c/Users/msys"),
+                    ("USERPROFILE", r"C:\Users\u"),
+                    ("HOMEDRIVE", "D:"),
+                    ("HOMEPATH", r"\Users\drive_u"),
+                ]),
+                true
             ),
-            Some(PathBuf::from("C:\\Users\\u"))
+            Some(PathBuf::from(r"C:\Users\u"))
         );
-        assert_eq!(resolve_home_from(None, Some(OsString::from(""))), None);
+
+        // Windows: blank USERPROFILE falls back to HOMEDRIVE+HOMEPATH.
+        assert_eq!(
+            resolve_home_from(
+                make_lookup(&[
+                    ("HOME", "/c/Users/msys"),
+                    ("USERPROFILE", "   "),
+                    ("HOMEDRIVE", "C:"),
+                    ("HOMEPATH", r"\Users\bob"),
+                ]),
+                true
+            ),
+            Some(PathBuf::from(r"C:\Users\bob"))
+        );
+
+        // Windows: falls back to HOME when USERPROFILE and HOMEPATH are missing/blank.
+        assert_eq!(
+            resolve_home_from(make_lookup(&[("HOME", r"C:\Users\synth")]), true),
+            Some(PathBuf::from(r"C:\Users\synth"))
+        );
+        assert_eq!(
+            resolve_home_from(make_lookup(&[("USERPROFILE", "")]), true),
+            None
+        );
     }
 
     #[test]

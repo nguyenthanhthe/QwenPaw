@@ -28,7 +28,10 @@ use qwenpaw_config::{
 };
 use qwenpaw_sandbox::{find_on_path, probe_sandbox_status};
 use qwenpaw_security::{load_rules_from_directory, BlockedHistoryStore, BlockedSkillRecord};
-use qwenpaw_types::constants::{HEARTBEAT_DEFAULT_TIMEOUT_SECONDS, HEARTBEAT_MAX_TIMEOUT_SECONDS};
+use qwenpaw_types::constants::{
+    normalize_resolved_path, HEARTBEAT_DEFAULT_TIMEOUT_SECONDS, HEARTBEAT_MAX_TIMEOUT_SECONDS,
+};
+use qwenpaw_types::current_home_dir;
 
 const SECRET_DIR_LEGACY_NAME: &str = ".copaw.secret";
 const SECRET_DIR_CURRENT_NAME: &str = ".qwenpaw.secret";
@@ -1653,18 +1656,12 @@ fn with_trailing_sep(path: &Path) -> String {
 }
 
 fn current_home_path() -> PathBuf {
-    if let Some(home) = std::env::var_os("HOME").filter(|s| !s.is_empty()) {
-        return PathBuf::from(home);
-    }
-    #[cfg(windows)]
-    if let Some(profile) = std::env::var_os("USERPROFILE").filter(|s| !s.is_empty()) {
-        return PathBuf::from(profile);
-    }
-    PathBuf::from(".")
+    current_home_dir().unwrap_or_else(|| PathBuf::from("."))
 }
 
 fn ensure_file_guard_paths_for(existing: &[String], secret_dir: &Path) -> Vec<String> {
     let home = current_home_path();
+    let norm_secret = normalize_resolved_path(secret_dir.to_path_buf());
     let mut out = Vec::new();
     let mut seen = HashSet::new();
     for p in existing {
@@ -1673,7 +1670,7 @@ fn ensure_file_guard_paths_for(existing: &[String], secret_dir: &Path) -> Vec<St
         }
     }
     let compat = [
-        with_trailing_sep(secret_dir),
+        with_trailing_sep(&norm_secret),
         with_trailing_sep(&home.join(SECRET_DIR_LEGACY_NAME)),
         with_trailing_sep(&home.join(SECRET_DIR_CURRENT_NAME)),
     ];
